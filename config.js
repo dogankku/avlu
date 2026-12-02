@@ -21,5 +21,6 @@ window.AVLU_MUSTERILER = {
     url: 'https://yukkgvwcfevmujusyhfx.supabase.co',
     key: 'sb_publishable_yUQmvoDhUXf-_BmRmcwpng_XihzkdFE'
   }
-  // 'ege-tasi': { ad: 'Ege Taşı Pansiyon', url: 'https://<ref>.supabase.co', key: 'sb_publishable_…' },
+  // 'ege-tasi': { ad: 'Ege Taşı Pansiyon', url: 'https://<ref>.supabase.co', key: 'sb_publishable_…', plan: 'pansiyon' },
+  // plan: 'menu' | 'pansiyon' | 'pro'  (yazılmazsa 'pro')
 };

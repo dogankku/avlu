@@ -69,11 +69,25 @@ Her pansiyon kendi Supabase projesini kullanır; uygulama tek adreste kalır, `?
 2. **Veritabanını kur:** `python3 tools/kurulum_sql.py --url https://<ref>.supabase.co --ad "Pansiyon Adı" > kurulum.sql` çıktısını projenin SQL Editor'ünde bir kez çalıştır. (`--ornek-veri-yok` ile örnek oda/menü eklenmez.)
 3. **Sunucu fonksiyonlarını yükle:** `supabase/functions/kanal` ve `supabase/functions/odeme`, ikisi de **JWT doğrulaması kapalı** (CLI: `supabase functions deploy kanal --no-verify-jwt --project-ref <ref>`, aynısı `odeme` için).
 4. **Giriş adresi:** Authentication → URL Configuration → Site URL: `https://dogankku.github.io/avlu/?p=<kısa-ad>`
-5. **Uygulamaya tanıt:** `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key }` ekle (key: Settings → API Keys → publishable). Push et.
+5. **Uygulamaya tanıt:** `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key, plan }` ekle (key: Settings → API Keys → publishable; plan: `'menu'`, `'pansiyon'` ya da `'pro'`, yazılmazsa `pro`). Push et.
 6. **Teslim:** Pansiyon sahibi `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar; ilk hesap otomatik yönetici olur. Odaları, menüyü ve Ayarlar'ı kendisi düzenler.
 7. İsterse: Ayarlar → Kanallar (Booking/Airbnb) ve Ayarlar → Online ödeme.
 
 Maliyet kabaca: Pro plan ayda 25 $ (organizasyon başına) + her proje için yaklaşık 10 $ sunucu ücreti; planla gelen 10 $ kredi bir projeyi karşılar. Güncel fiyat için supabase.com/pricing.
+
+## Satış planları
+
+| Plan | Aylık | Yıllık (2 ay bedava) | Kimin için | Açılan ekranlar |
+|---|---|---|---|---|
+| Menü | 890 ₺ | 8.900 ₺ | Kafe, restoran, plaj barı | Menü ve QR (yalnız masalar), Siparişler, Masalar, Ayarlar; 3 personel |
+| Pansiyon | 1.790 ₺ | 17.900 ₺ | 20 odaya kadar | + Bugün, Takvim, Odalar, Rezervasyonlar, Fiyatlar, Raporlar, oda QR'ı; 8 personel |
+| Pro | 2.790 ₺ | 27.900 ₺ | 40 odaya kadar | + Booking.com/Airbnb senkronu, QR'dan online ödeme; sınırsız personel, öncelikli destek |
+
+Kurulum 2.500 ₺ (yıllıkta ücretsiz), 14 gün deneme, fiyatlara KDV dahil değil. Fiyatlar 2026 sonu Türkiye pazarına göre (QR menü abonelikleri ayda yaklaşık 300–1.500 ₺; pansiyon programları ayda 10–15 $ / oda bandında) ve müşteri başına ~10 $/ay Supabase maliyeti düşülerek konuldu; değiştirmek için `src/app.html` içindeki `#fiyat` bölümü.
+
+Plan, `config.js`'teki `plan` alanıyla müşteri başına seçilir. Kapalı ekranlar yöneticiye kilitli görünür ("Pansiyon" / "Pro" etiketi) ve yükseltme kartı gösterir; mutfak ve resepsiyon rolleri hiç görmez. Kısıt tarayıcı tarafındadır: veritabanı kurulumu her planda aynıdır, bu yüzden yükseltme yalnızca `plan` değerini değiştirip push etmektir. Oda ve personel sayısı sınırı yazılımda zorlanmaz, sözleşmede yer alır.
+
+Demo: `?demo&plan=menu`, `?demo&plan=pansiyon`, `?demo&plan=pro` ya da paneldeki "Demo planı" seçimi.
 
 ## Online ödemeyi açmadan önce
 

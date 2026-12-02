@@ -7,7 +7,7 @@
 <title>Avlu · Pansiyon ve QR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm, warm, Aegean guesthouse; the software stays out of the way
    IDEA   the courtyard (avlu) of a small pension: one place where the stay is run
@@ -287,6 +287,122 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
  .tbl.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}
  .tbl.stack td.r{text-align:start}.tbl.stack .acts{justify-content:flex-start}
 }
+
+/* ---------- v9 · premium pass ----------
+   one bold move: deep Aegean "night" surfaces (panel sidebar, journey stage, featured plan, guest cart);
+   display type in Instrument Serif roman; quiet hairline-and-depth cards everywhere else */
+:root{--bg:light-dark(#ede7dc,#0b0d11);--card:light-dark(#f9f6f0,#14171d);--card2:light-dark(#e4dccd,#1b1f27);
+ --night:light-dark(#0f2a3d,#0b1a26);--night2:light-dark(#173a52,#122638);--on-night:#eef3f6;--on-night-mute:rgba(238,243,246,.64);--sky:#8cc3ea;
+ --lift:0 0 0 1px var(--line),0 1px 2px rgba(23,20,15,.04),0 22px 44px -30px rgba(23,20,15,.32)}
+.mono{font-family:var(--sans);font-size:13px;font-weight:500;text-transform:none;letter-spacing:0}
+.hero h1,.band h2,.stage h2,.closing h2,.head h1,.guest h1,.login h1,dialog h2,.plan .price b,.stat b,.phead h2{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
+.hero h1{font-size:clamp(54px,6.6vw,92px);line-height:.92;margin:18px 0 24px}
+.hero h1 .serif{font-size:1em}
+.hero p.lead{font-size:19px;line-height:1.6}
+.hero .facts{gap:36px;padding-top:28px;border-top:1px solid var(--line);max-width:34em}
+.hero .facts b{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:0;line-height:1.1}
+.hero .facts .mono{font-size:13px}
+.band h2{font-size:clamp(40px,5.4vw,72px);line-height:.98}
+.stage h2{font-size:clamp(40px,6vw,80px)}
+.stage__pin{background:var(--night);color:var(--on-night)}
+.stage__pin .mono{color:var(--on-night-mute)}
+.stepbox p{color:var(--on-night-mute)}
+.bars i{background:rgba(238,243,246,.18)}.bars i.on{background:var(--sky)}
+.route .legs{stroke:var(--sky)}.route .rider circle{fill:var(--sky)}
+.closing h2{font-size:clamp(40px,5.4vw,72px)!important;line-height:.98!important}
+.card{border-radius:24px;box-shadow:var(--lift)}
+.pill{transition:transform .2s var(--e1),background .2s,box-shadow .2s}
+.pill.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+.pill.sm.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.nav{border-bottom:1px solid transparent}
+.brand i{border-radius:2px 2px 0 0;width:9px;height:12px}
+/* pricing */
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.phead .intro{margin:0}
+.bill button em{font-style:normal;font-size:12px;color:var(--accent);margin-left:6px;font-weight:600}
+.bill button[aria-pressed=true] em{color:var(--accent)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 28px 28px;border-radius:24px;background:var(--card);box-shadow:var(--lift)}
+.plan h3{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.plan .for{margin:4px 0 22px;color:var(--mute);font-size:15px}
+.plan .price{display:flex;align-items:baseline;gap:8px}
+.plan .price b{font-size:clamp(52px,5vw,68px);line-height:1;font-variant-numeric:tabular-nums;transition:opacity .25s}
+.plan .price b.swap{opacity:0}
+.plan .price span{color:var(--mute);font-size:15px}
+.plan .bn{margin:8px 0 22px;font-size:14px;color:var(--mute);min-height:1.5em}
+.plan .pill{width:100%}
+.plan ul{list-style:none;margin:24px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:11px;font-size:15px}
+.plan ul li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+.plan ul li::before{content:'';width:10px;height:5px;margin:7px 0 0 3px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.plan ul li.inh{color:var(--mute)}.plan ul li.inh::before{border:0;width:6px;height:6px;border-radius:50%;background:currentColor;margin:8px 0 0 5px;transform:none}
+.plan.top{background:var(--night);color:var(--on-night);box-shadow:0 30px 60px -30px rgba(15,42,61,.7);transform:translateY(-10px)}
+.plan.top .for,.plan.top .price span,.plan.top .bn,.plan.top ul li.inh{color:var(--on-night-mute)}
+.plan.top ul{border-color:rgba(238,243,246,.14)}
+.plan.top ul li::before{border-color:var(--sky)}
+.plan.top .pill.pri{background:var(--sky);color:var(--night)}
+.plan .tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(140,195,234,.16);color:var(--sky)}
+.pfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+.pfoot b{display:block;margin-bottom:4px}.pfoot p{margin:0;color:var(--mute)}
+/* panel */
+.side{background:var(--night);color:var(--on-night);border-right:0;gap:2px;padding:24px 14px;overflow-y:auto;scrollbar-width:none}
+.side .brand{color:var(--on-night);margin:0 10px 18px}.side .brand i{background:var(--sky)}
+.side .grp{font-size:12px;font-weight:500;color:var(--on-night-mute);margin:16px 14px 6px;opacity:.8}
+.side a.tab{position:relative;color:var(--on-night-mute);border-radius:12px;padding:10px 14px}
+.side a.tab:hover{background:rgba(255,255,255,.06);color:var(--on-night)}
+.side a.tab[aria-current=page]{background:rgba(255,255,255,.1);color:#fff}
+.side a.tab[aria-current=page]::before{content:'';position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--sky)}
+.side a.tab.locked{opacity:.55}
+.side a.tab .lk{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid rgba(238,243,246,.25);color:var(--on-night-mute)}
+.side .badge{background:var(--sky);color:var(--night);font-weight:600}
+.side .foot{color:var(--on-night-mute);padding:0 10px}.side .foot a{color:var(--on-night-mute)}
+.side .foot .mono{color:var(--on-night)}
+.side .pill{background:transparent;color:var(--on-night);border-color:rgba(238,243,246,.22)}
+.side select.txt{background:var(--night2);border-color:rgba(238,243,246,.16);color:var(--on-night);border-radius:12px}
+.side .demo-role .mono{color:var(--on-night-mute)!important;font-size:12px!important}
+.side .who-am-i{color:var(--on-night-mute)}
+.planchip{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:rgba(140,195,234,.15);color:var(--sky);font-size:12px;font-weight:600}
+.head{margin-bottom:28px}
+.head h1{font-size:clamp(40px,4.4vw,58px);line-height:1;margin-top:8px}
+.stat{padding:22px 24px}
+.stat b{font-size:clamp(42px,3.8vw,56px);line-height:1;margin-top:10px}
+.stats .stat:first-child{background:var(--night);color:var(--on-night);box-shadow:0 22px 44px -28px rgba(15,42,61,.8)}
+.stats .stat:first-child .mono,.stats .stat:first-child .sub{color:var(--on-night-mute)}
+.card h2{font-size:19px}
+.cal{border-radius:24px;box-shadow:var(--lift)}
+.kcol{border-radius:24px}
+.ord{border-radius:16px;box-shadow:0 0 0 1px var(--line),0 8px 20px -16px rgba(23,20,15,.3)}
+input.txt,select.txt,textarea.txt{background:var(--card);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input.txt:focus,select.txt:focus,textarea.txt:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+dialog{border-radius:24px}
+dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
+.upsell{max-width:640px}
+.upsell ul{margin:14px 0 20px;padding-left:20px;color:var(--mute)}
+/* guest */
+.guest h1{font-size:44px;line-height:1;margin:14px 0 10px}
+.ghead .brand{font-family:var(--serif);font-weight:400;font-size:24px!important;letter-spacing:-.01em}
+.gitem{padding:16px 0}
+.gitem b{font-size:17px}
+.cats a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.cartbar{left:12px;right:12px;bottom:12px;padding:12px 12px 12px 20px;margin-bottom:env(safe-area-inset-bottom);border-radius:22px;border:0;background:var(--night);color:var(--on-night);box-shadow:0 24px 48px -20px rgba(15,42,61,.6);max-width:520px;margin-inline:auto}
+.cartbar span[style]{color:var(--on-night-mute)!important}
+.cartbar .pill.pri{background:var(--sky);color:var(--night);box-shadow:none}
+.cartbar .pill.pri[disabled]{background:rgba(238,243,246,.14);color:var(--on-night-mute);opacity:1}
+@media (max-width:980px){
+ .plans{grid-template-columns:minmax(0,1fr);max-width:560px}
+ .plan.top{transform:none}
+ .pfoot{grid-template-columns:minmax(0,1fr);gap:16px}
+ .side{flex-direction:row;padding:10px 12px;background:var(--night);border-bottom:0;overflow-y:hidden}
+ .side .grp{display:none}
+ .side a.tab[aria-current=page]::before{display:none}
+ .side a.tab .lk{display:none}
+}
+@media (max-width:600px){
+ .hero h1{font-size:clamp(50px,14vw,64px)}
+ .hero .facts{gap:22px}.hero .facts b{font-size:26px}
+ .head h1{font-size:40px}
+ .plan{padding:26px 22px}
+}
+
 @media (prefers-reduced-motion:reduce){
  .js [data-reveal]{opacity:1;transform:none;transition:none}
  *{animation:none!important;transition:none!important}
@@ -302,6 +418,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
  <nav class="links" aria-label="Tanıtım">
   <a href="#yolculuk" data-glide>Nasıl çalışır</a>
   <a href="#ozellikler" data-glide>Özellikler</a>
+  <a href="#fiyat" data-glide>Fiyatlar</a>
   <a class="pill sm pri" href="?demo#panel">Demo paneli aç</a>
  </nav>
 </header>
@@ -419,6 +536,67 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
  </div>
 </section>
 
+<section class="band" id="fiyat" aria-labelledby="fy">
+ <div class="phead">
+  <div>
+   <div class="mono" data-reveal>Fiyatlar</div>
+   <h2 id="fy" data-reveal>İşletmenin ihtiyacı kadar.</h2>
+   <p class="intro" data-reveal>Her işletmeye ayrı kurulum ve ayrı veritabanı. Barındırma, günlük yedek ve güncellemeler fiyata dahil; siparişten ya da rezervasyondan komisyon alınmaz.</p>
+  </div>
+  <div class="seg bill" role="group" aria-label="Ödeme dönemi" data-reveal><button type="button" aria-pressed="true" data-bill="ay">Aylık</button><button type="button" aria-pressed="false" data-bill="yil">Yıllık<em>2 ay bedava</em></button></div>
+ </div>
+ <div class="plans">
+  <article class="plan" data-reveal style="--i:0">
+   <h3>Menü</h3><p class="for">Kafe, restoran, plaj barı</p>
+   <div class="price"><b data-ay="890" data-yil="742">890</b><span>₺ / ay</span></div>
+   <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 8.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
+   <a class="pill" href="?demo&amp;plan=menu#siparisler">Menü planını dene</a>
+   <ul>
+    <li>QR menü, Türkçe ve İngilizce</li>
+    <li>Mutfak panosu, anlık sipariş</li>
+    <li>Masa adisyonu ve hesap bölme</li>
+    <li>Garson çağır, hesap iste</li>
+    <li>3 personel hesabı</li>
+   </ul>
+  </article>
+  <article class="plan top" data-reveal style="--i:1">
+   <span class="tag">En çok seçilen</span>
+   <h3>Pansiyon</h3><p class="for">20 odaya kadar pansiyon ve butik otel</p>
+   <div class="price"><b data-ay="1.790" data-yil="1.492">1.790</b><span>₺ / ay</span></div>
+   <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 17.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
+   <a class="pill pri" href="?demo&amp;plan=pansiyon#panel">Pansiyon planını dene</a>
+   <ul>
+    <li class="inh">Menü planındaki her şey</li>
+    <li>Rezervasyon takvimi, çakışma kontrolü</li>
+    <li>Oda durumu ve temizlik takibi</li>
+    <li>Check-in, check-out, hesap dökümü</li>
+    <li>Odadan QR sipariş, oda hesabına</li>
+    <li>Sezon ve hafta sonu fiyatları</li>
+    <li>Aylık raporlar, CSV</li>
+    <li>8 personel hesabı</li>
+   </ul>
+  </article>
+  <article class="plan" data-reveal style="--i:2">
+   <h3>Pro</h3><p class="for">40 odaya kadar, kanallarda satış yapanlar</p>
+   <div class="price"><b data-ay="2.790" data-yil="2.325">2.790</b><span>₺ / ay</span></div>
+   <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 27.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
+   <a class="pill" href="?demo&amp;plan=pro#panel">Pro planını dene</a>
+   <ul>
+    <li class="inh">Pansiyon planındaki her şey</li>
+    <li>Booking.com ve Airbnb takvim senkronu</li>
+    <li>QR'dan kartla online ödeme (PayTR ya da iyzico)</li>
+    <li>Sınırsız personel hesabı</li>
+    <li>Öncelikli destek, aynı gün yanıt</li>
+   </ul>
+  </article>
+ </div>
+ <div class="pfoot">
+  <div><b>Kurulum 2.500 ₺, yıllık planda ücretsiz</b><p>Odalar, menü ve fiyatlar girilir; QR'ların baskı dosyaları hazırlanır, personele bir saatlik eğitim verilir.</p></div>
+  <div><b>14 gün ücretsiz deneme</b><p>Kart bilgisi istenmez. Deneme bitince plan seçmezsen panel salt okunur kalır, verin silinmez.</p></div>
+  <div><b>Fiyatlara KDV dahil değildir</b><p>Online ödemede PayTR ya da iyzico komisyonu kendi üye işyeri sözleşmene göre ayrıca kesilir.</p></div>
+ </div>
+</section>
+
 <footer class="closing">
  <div class="mono" style="color:inherit;opacity:.75">Demo hazır</div>
  <h2 style="font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.02">Paneli kurcala, QR'ı okut.</h2>
@@ -433,17 +611,21 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 <div id="app" class="app" hidden>
  <nav class="side" aria-label="Panel">
   <a class="brand" href="#giris"><i></i>Avlu</a>
-  <a class="tab" href="#panel" data-need="res">Bugün</a>
-  <a class="tab" href="#takvim" data-need="res">Takvim</a>
-  <a class="tab" href="#odalar" data-need="res">Odalar</a>
-  <a class="tab" href="#rezervasyonlar" data-need="res">Rezervasyonlar</a>
+  <div class="grp">Konaklama</div>
+  <a class="tab" href="#panel" data-need="res" data-feat="pms">Bugün</a>
+  <a class="tab" href="#takvim" data-need="res" data-feat="pms">Takvim</a>
+  <a class="tab" href="#odalar" data-need="res" data-feat="pms">Odalar</a>
+  <a class="tab" href="#rezervasyonlar" data-need="res" data-feat="pms">Rezervasyonlar</a>
+  <a class="tab" href="#fiyatlar" data-need="admin" data-feat="pms">Fiyatlar</a>
+  <div class="grp">Restoran</div>
   <a class="tab" href="#menu-qr">Menü ve QR</a>
   <a class="tab" href="#siparisler">Siparişler <span class="badge" id="obadge" hidden>0</span></a>
   <a class="tab" href="#masalar">Masalar <span class="badge" id="cbadge" hidden>0</span></a>
-  <a class="tab" href="#fiyatlar" data-need="admin">Fiyatlar</a>
-  <a class="tab" href="#raporlar" data-need="admin">Raporlar</a>
+  <div class="grp">Yönetim</div>
+  <a class="tab" href="#raporlar" data-need="admin" data-feat="rapor">Raporlar</a>
   <a class="tab" href="#ayarlar" data-need="admin">Ayarlar</a>
   <label class="demo-role" id="drole-wrap" hidden><span class="mono" style="font-size:10px">Demo rolü</span><select class="txt" id="drole" aria-label="Demo rolü"><option value="yonetici">Yönetici</option><option value="resepsiyon">Resepsiyon</option><option value="mutfak">Mutfak</option></select></label>
+  <label class="demo-role" id="dplan-wrap" hidden><span class="mono" style="font-size:10px">Demo planı</span><select class="txt" id="dplan" aria-label="Demo planı"><option value="menu">Menü</option><option value="pansiyon">Pansiyon</option><option value="pro">Pro</option></select></label>
   <div class="foot"><div class="mono" style="font-size:11px" id="fhotel"></div><div id="fmode"></div><a href="#giris">← Tanıtım</a></div>
  </nav>
  <main class="main" id="view"></main>
@@ -536,7 +718,17 @@ let ROLE=CLOUD?null:(()=>{try{return localStorage.getItem('avlu-demo-role')||'yo
 const CAN={res:['yonetici','resepsiyon'],menu:['yonetici','mutfak'],admin:['yonetici']};
 const can=k=>CAN[k].includes(ROLE);
 const VIEW_NEED={panel:'res',takvim:'res',odalar:'res',rezervasyonlar:'res',ayarlar:'admin',fiyatlar:'admin',raporlar:'admin'};
-const allowed=v=>!VIEW_NEED[v]||can(VIEW_NEED[v]);
+/* planlar: config.js'te müşteri başına plan:'menu'|'pansiyon'|'pro' (yazılmazsa pro). Demo: ?plan= ya da sol menü */
+const PLANS={menu:{ad:'Menü',f:['menu']},pansiyon:{ad:'Pansiyon',f:['menu','pms','rapor']},pro:{ad:'Pro',f:['menu','pms','rapor','kanal','odeme']}};
+const FEAT_PLAN={pms:'pansiyon',rapor:'pansiyon',kanal:'pro',odeme:'pro'};
+let PLAN=(()=>{if(!DEMO)return PLANS[CFG.plan]?CFG.plan:'pro';const q=QS.get('plan');
+ if(PLANS[q]){try{localStorage.setItem('avlu-demo-plan',q)}catch(_){}return q}
+ try{const v=localStorage.getItem('avlu-demo-plan');if(PLANS[v])return v}catch(_){}return 'pro'})();
+const has=f=>PLANS[PLAN].f.includes(f);
+const VIEW_FEAT={panel:'pms',takvim:'pms',odalar:'pms',rezervasyonlar:'pms',fiyatlar:'pms',raporlar:'rapor'};
+const roleOk=v=>!VIEW_NEED[v]||can(VIEW_NEED[v]);
+const allowed=v=>roleOk(v)&&(!VIEW_FEAT[v]||has(VIEW_FEAT[v]));
+const home=()=>has('pms')&&can('res')?'#panel':'#siparisler';
 const ROLES={yonetici:'Yönetici',resepsiyon:'Resepsiyon',mutfak:'Mutfak'};
 let S=CLOUD?EMPTY():load();
 function save(){if(!CLOUD)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -659,14 +851,20 @@ addEventListener('resize',fitWord);document.fonts?.ready.then(fitWord);
 {const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
  $$('[data-reveal]').forEach(el=>io?io.observe(el):el.classList.add('is-in'));setTimeout(()=>$$('[data-reveal]').forEach(el=>el.classList.add('is-in')),4000)}
 $$('[data-glide]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(lenis)lenis.scrollTo(t,{duration:1.6});else t.scrollIntoView()}));
+// pricing: monthly / yearly toggle — prices cross-fade when the reader switches
+$$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.bill;
+ $$('[data-bill]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ $$('.plan .price b').forEach(n=>{n.classList.add('swap');setTimeout(()=>{n.textContent=n.dataset[k];n.classList.remove('swap')},reduced?0:180)});
+ $$('.plan .bn').forEach(n=>n.textContent=n.dataset[k]);
+ $$('.plan .price span').forEach(n=>n.textContent=k==='yil'?'₺ / ay, yıllık':'₺ / ay')}));
 
 /* ---------------- router ---------------- */
 const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',masalar:'Masalar',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar'};
 let view='giris';
 function route(){
  const h=location.hash.slice(1);
- if((TENANT||DEMO)&&!h){location.replace('#panel');return}
- if(h==='yolculuk'||h==='ozellikler')return;
+ if((TENANT||DEMO)&&!h){location.replace(home());return}
+ if(h==='yolculuk'||h==='ozellikler'||h==='fiyat')return;
  view=VIEWS[h]?h:h.startsWith('misafir-')?h:'giris';
  const isLand=view==='giris',isGuest=view.startsWith('misafir-');
  $('#landing').hidden=!isLand;$('#app').hidden=isLand||isGuest;$('#guest').hidden=!isGuest;
@@ -688,15 +886,17 @@ function render(fresh){
  if(CLOUD&&!session)return vLogin();
  if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
  if(!ready){V().innerHTML='<p class="loading">Yükleniyor…</p>';return}
- $$('.side a.tab').forEach(a=>{a.hidden=!!a.dataset.need&&!can(a.dataset.need)});
- if(!allowed(view)){location.replace('#siparisler');return}
+ $$('.side a.tab').forEach(a=>{const f=a.dataset.feat,lock=!!f&&!has(f);a.hidden=(!!a.dataset.need&&!can(a.dataset.need))||(lock&&!can('admin'));
+  a.classList.toggle('locked',lock);let k=a.querySelector('.lk');if(lock&&!k)a.insertAdjacentHTML('beforeend',`<span class="lk">${PLANS[FEAT_PLAN[f]].ad}</span>`);else if(!lock&&k)k.remove()});
+ $$('.side .grp').forEach(g=>{let n=g.nextElementSibling,vis=false;while(n&&n.classList.contains('tab')){if(!n.hidden)vis=true;n=n.nextElementSibling}g.hidden=!vis});
+ if(!allowed(view)){if(roleOk(view)&&can('admin')){$$('.side a.tab').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));vUpsell(view);return}location.replace(home()==='#'+view?'#siparisler':home());return}
  $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders,masalar:vTables,fiyatlar:vRates,raporlar:vReports,ayarlar:vSettings})[view](fresh);
  document.title=VIEWS[view]+' · Avlu';
 }
 const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
 const V=()=>$('#view');
-function foot(){$('#fhotel').textContent=S.hotel||'';$('#drole-wrap').hidden=CLOUD;if(!CLOUD)$('#drole').value=ROLE;
+function foot(){$('#fhotel').innerHTML=`<span class="planchip">${PLANS[PLAN].ad} planı</span><br>${esc(S.hotel||'')}`;$('#drole-wrap').hidden=CLOUD;$('#dplan-wrap').hidden=!DEMO;if(!CLOUD)$('#drole').value=ROLE;if(DEMO)$('#dplan').value=PLAN;
  $('#fmode').innerHTML=CLOUD?(session?`<p class="who-am-i">${esc(session.user.email)}${ROLE?' · '+ROLES[ROLE]:''}</p><button class="pill sm ghost" data-logout type="button">Çıkış yap</button>`:'')
   :`<p>Demo · veriler bu tarayıcıda. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p>`}
 function vLogin(){
@@ -714,6 +914,11 @@ function vLogin(){
   if(btn.value==='up'&&!r.data.session){err.style.color='var(--accent)';err.textContent='Hesap oluşturuldu. E-postana gelen bağlantıyla onayla, sonra giriş yap.'}})}
 
 /* ---------------- views ---------------- */
+const PLAN_GAIN={pansiyon:['Rezervasyon takvimi ve çakışma kontrolü','Oda durumu, check-in/out ve hesap dökümü','Odadan QR sipariş, tutarı oda hesabına','Sezon ve hafta sonu fiyatları','Aylık raporlar ve CSV'],pro:['Booking.com ve Airbnb takvim senkronu','QR\'dan kartla online ödeme (PayTR ya da iyzico)','Sınırsız personel, öncelikli destek']};
+function vUpsell(v){const p=FEAT_PLAN[VIEW_FEAT[v]];document.title=VIEWS[v]+' · Avlu';
+ V().innerHTML=head(PLANS[p].ad+' planında',VIEWS[v])+`<div class="card upsell"><h2>Bu ekran ${PLANS[p].ad} planıyla açılır</h2><p style="color:var(--mute);margin:0">Şu an ${PLANS[PLAN].ad} planındasın. Yükseltince verilerin olduğu gibi kalır; yalnızca yeni ekranlar açılır.</p>
+ <ul>${PLAN_GAIN[p].map(x=>`<li>${x}</li>`).join('')}</ul>${DEMO?`<button class="pill pri" type="button" data-setplan="${p}">Demoda ${PLANS[p].ad} planına geç</button>`:'<p class="sample" style="margin:0">Planını yükseltmek için Avlu ile iletişime geç.</p>'}</div>`}
+const lockCard=(title,f)=>`<div class="card" style="margin-top:16px"><div class="head" style="margin:0 0 6px;align-items:center"><h2 style="margin:0">${title}</h2><span class="chip">${PLANS[FEAT_PLAN[f]].ad} planında</span></div><p style="color:var(--mute);font-size:14px;margin:0">${PLAN_GAIN.pro[f==='kanal'?0:1]}. ${DEMO?`<button class="pill sm" type="button" data-setplan="pro" style="margin-left:6px">Demoda Pro'ya geç</button>`:'Yükseltmek için Avlu ile iletişime geç.'}</p></div>`;
 function vToday(){
  const occ=S.rooms.filter(r=>inHouse(r.no)).length;
  const arr=S.res.filter(r=>r.in===TODAY&&r.status==='bekliyor'), dep=S.res.filter(r=>r.out<=TODAY&&r.status==='iceride');
@@ -776,7 +981,7 @@ function baseUrl(){return (S.base||location.href.split('#')[0]).replace(/#.*$/,'
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<span class="mono">QR yüklenemedi</span>'}}
 function vMenu(){
  const cats=[...new Set(S.menu.map(m=>m.cat))];
- const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map(t=>({code:t.code,label:t.label}))];
+ const targets=[...(has('pms')?S.rooms:[]).map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map(t=>({code:t.code,label:t.label}))];
  V().innerHTML=head(S.menu.length+' ürün · '+targets.length+' QR','Menü ve QR',can('menu')?`<button class="pill pri" data-additem>Ürün ekle</button>`:'')+`
  <div class="cols2" style="align-items:start">
  <div class="card"><h2>Menü</h2><p style="color:var(--mute);margin:0;font-size:14px">Anahtarı kapatınca ürün misafir menüsünden kalkar (bitti, mevsimi değil…).</p>
@@ -800,8 +1005,8 @@ function vSettings(){
  <label class="f" style="margin-top:12px"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(S.taxinfo||'')}"></label>
  <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres (boşsa bu sayfanın adresi)</span><input class="txt" name="base" value="${esc(S.base||'')}" placeholder="${esc(location.href.split('#')[0])}"></label>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>
- <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${chanCard()}${payCard()}`;
- $('#chanadd').onsubmit=addChannel;
+ <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${has('kanal')?chanCard():lockCard('Kanallar: Booking.com ve Airbnb','kanal')}${has('odeme')?payCard():lockCard('Online ödeme (QR\'dan kartla)','odeme')}`;
+ if($('#chanadd'))$('#chanadd').onsubmit=addChannel;
  if(CLOUD)loadPay();
  $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
   Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
@@ -1079,7 +1284,7 @@ function drawGuest(){
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1>${acts}<div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
   <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
   ${o.paid?`<div class="paid" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.paid} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</div>`
-   :CLOUD&&ctx.pay?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
+   :CLOUD&&ctx.pay&&has('odeme')?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
    :`<p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p>`}
   <button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
  const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
@@ -1283,6 +1488,7 @@ document.addEventListener('click',e=>{
  else if('csv' in d)repCSV();
  else if(d.copy!==undefined){const txt=d.copy;(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Link kopyalandı'),()=>{const i=t.previousElementSibling;if(i&&i.select){i.select();toast('Link seçildi, kopyala (Ctrl+C)')}})}
  else if('syncnow' in d){t.disabled=true;syncNow().finally(()=>{t.disabled=false})}
+ else if(d.setplan)setPlan(d.setplan);
  else if(d.chdel){const c=(S.channels||[]).find(x=>x.id===d.chdel);if(!c)return;
   openDlg(`<h2>Kanalı kaldır</h2><p>Oda ${esc(c.room)} için ${SRC[c.kind]} takvimi artık okunmayacak. Bu kanaldan daha önce gelen rezervasyonlar silinmez, olduğu gibi kalır.</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaldır</button></div>`,
    ()=>{S.channels=S.channels.filter(x=>x.id!==c.id);removeRow('chan',c.id).then(ok=>ok&&toast('Kanal kaldırıldı'))})}
@@ -1293,7 +1499,9 @@ function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y)}
 document.addEventListener('change',e=>{const t=e.target,id=t.dataset?.toggle;
  if(id){const m=item(id);m.on=t.checked;persist('item',m)}
  else if(t.dataset?.srole){sb.rpc('staff_set',{p_email:t.dataset.srole,p_role:t.value}).then(({error})=>{toast(error?staffErr(error):'Rol güncellendi');loadStaff()})}
- else if(t.id==='drole'){ROLE=t.value;try{localStorage.setItem('avlu-demo-role',ROLE)}catch(_){}render()}});
+ else if(t.id==='drole'){ROLE=t.value;try{localStorage.setItem('avlu-demo-role',ROLE)}catch(_){}render()}
+ else if(t.id==='dplan')setPlan(t.value)});
+function setPlan(p){if(!DEMO||!PLANS[p])return;PLAN=p;try{localStorage.setItem('avlu-demo-plan',p)}catch(_){}toast(PLANS[p].ad+' planı açık');render()}
 setInterval(()=>{if(view==='siparisler'||view==='panel')render()},60000);
 // canlı güncelleme koparsa diye yedek: panel açıkken 30 sn'de bir tazele
 setInterval(()=>{if(CLOUD&&ready&&VIEWS[view]&&!document.hidden&&!dlg.open)loadAll()},30000);
