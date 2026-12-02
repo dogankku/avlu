@@ -206,6 +206,9 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:100;transition:transform .4s var(--e1);pointer-events:none}
 .toast.on{transform:translate(-50%,0)}
 .sample{font-size:13px;color:var(--mute);margin-top:28px}
+.login{max-width:420px;margin:8vh auto 0}.login .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.loading{color:var(--mute);padding:40px 0}
+.who-am-i{font-size:13px;color:var(--mute);word-break:break-all;margin:0 0 8px}
 
 @media (max-width:980px){
  .hero{grid-template-columns:minmax(0,1fr)}
@@ -362,7 +365,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 <footer class="closing">
  <div class="mono" style="color:inherit;opacity:.75">Demo hazır</div>
  <h2 style="font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.02">Paneli kurcala, QR'ı okut.</h2>
- <p>Örnek bir pansiyonun verileriyle açılır. Yaptığın değişiklikler bu tarayıcıda saklanır.</p>
+ <p>Personel e-posta ile giriş yapar; misafir hiçbir şey indirmeden QR'dan sipariş verir.</p>
  <a class="pill" href="#panel">Demo paneli aç</a>
  <span class="word" aria-hidden="true">AVLU</span>
  <small>Avlu ve örnek pansiyon "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
@@ -379,7 +382,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
   <a class="tab" href="#rezervasyonlar">Rezervasyonlar</a>
   <a class="tab" href="#menu-qr">Menü ve QR</a>
   <a class="tab" href="#siparisler">Siparişler <span class="badge" id="obadge" hidden>0</span></a>
-  <div class="foot"><div class="mono" style="font-size:11px">Ege Taşı Pansiyon</div><p>Örnek veri. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p><a href="#giris">← Tanıtım</a></div>
+  <div class="foot"><div class="mono" style="font-size:11px" id="fhotel"></div><div id="fmode"></div><a href="#giris">← Tanıtım</a></div>
  </nav>
  <main class="main" id="view"></main>
 </div>
@@ -390,6 +393,8 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 <dialog id="dlg" data-lenis-prevent></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
 <script>function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let i=!1;if(this.duration&&this.easing){this.currentTime+=e;const s=t(0,this.currentTime/this.duration,1);i=s>=1;const o=i?1:this.easing(s);this.value=this.from+(this.to-this.from)*o}else this.lerp?(this.value=function(t,e,i,s){return function(t,e,i){return(1-i)*t+i*e}(t,e,1-Math.exp(-i*s))}(this.value,this.to,60*this.lerp,e),Math.round(this.value)===this.to&&(this.value=this.to,i=!0)):(this.value=this.to,i=!0);i&&this.stop(),this.onUpdate?.(this.value,i)}stop(){this.isRunning=!1}fromTo(t,e,{lerp:i,duration:s,easing:o,onStart:n,onUpdate:r}){this.from=this.value=t,this.to=e,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,n?.(),this.onUpdate=r}};var i=class{constructor(t,e,{autoResize:i=!0,debounce:s=250}={}){this.wrapper=t,this.content=e,i&&(this.debouncedResize=function(t,e){let i;return function(...s){let o=this;clearTimeout(i),i=setTimeout((()=>{i=void 0,t.apply(o,s)}),e)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},s=class{events={};emit(t,...e){let i=this.events[t]||[];for(let t=0,s=i.length;t<s;t++)i[t]?.(...e)}on(t,e){return this.events[t]?.push(e)||(this.events[t]=[e]),()=>{this.events[t]=this.events[t]?.filter((t=>e!==t))}}off(t,e){this.events[t]=this.events[t]?.filter((t=>e!==t))}destroy(){this.events={}}},o=100/6,n={passive:!1},r=class{constructor(t,e={wheelMultiplier:1,touchMultiplier:1}){this.element=t,this.options=e,window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,n),this.element.addEventListener("touchstart",this.onTouchStart,n),this.element.addEventListener("touchmove",this.onTouchMove,n),this.element.addEventListener("touchend",this.onTouchEnd,n)}touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new s;on(t,e){return this.emitter.on(t,e)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,n),this.element.removeEventListener("touchstart",this.onTouchStart,n),this.element.removeEventListener("touchmove",this.onTouchMove,n),this.element.removeEventListener("touchend",this.onTouchEnd,n)}onTouchStart=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})};onTouchMove=t=>{const{clientX:e,clientY:i}=t.targetTouches?t.targetTouches[0]:t,s=-(e-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=e,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})};onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})};onWheel=t=>{let{deltaX:e,deltaY:i,deltaMode:s}=t;e*=1===s?o:2===s?this.window.width:1,i*=1===s?o:2===s?this.window.height:1,e*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:i,event:t})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}},l=t=>Math.min(1,1.001-Math.pow(2,-10*t)),Lenis=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;__rafID=null;isTouching;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new e;emitter=new s;dimensions;virtualScroll;constructor({wrapper:t=window,content:e=document.documentElement,eventsTarget:s=t,smoothWheel:o=!0,syncTouch:n=!1,syncTouchLerp:h=.075,touchInertiaExponent:a=1.7,duration:c,easing:p,lerp:d=.1,infinite:u=!1,orientation:m="vertical",gestureOrientation:v=("horizontal"===m?"both":"vertical"),touchMultiplier:g=1,wheelMultiplier:S=1,autoResize:w=!0,prevent:f,virtualScroll:y,overscroll:E=!0,autoRaf:T=!1,anchors:b=!1,autoToggle:z=!1,allowNestedScroll:_=!1,__experimental__naiveDimensions:L=!1}={}){window.lenisVersion="1.3.11",t&&t!==document.documentElement||(t=window),"number"==typeof c&&"function"!=typeof p?p=l:"function"==typeof p&&"number"!=typeof c&&(c=1),this.options={wrapper:t,content:e,eventsTarget:s,smoothWheel:o,syncTouch:n,syncTouchLerp:h,touchInertiaExponent:a,duration:c,easing:p,lerp:d,infinite:u,gestureOrientation:v,orientation:m,touchMultiplier:g,wheelMultiplier:S,autoResize:w,prevent:f,virtualScroll:y,overscroll:E,autoRaf:T,anchors:b,autoToggle:z,allowNestedScroll:_,__experimental__naiveDimensions:L},this.dimensions=new i(t,e,{autoResize:w}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.addEventListener("click",this.onClick,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new r(s,{touchMultiplier:g,wheelMultiplier:S}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoToggle&&this.rootElement.addEventListener("transitionend",this.onTransitionEnd,{passive:!0}),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.options.anchors&&this.options.wrapper===window&&this.options.wrapper.removeEventListener("click",this.onClick,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this.__rafID&&cancelAnimationFrame(this.__rafID)}on(t,e){return this.emitter.on(t,e)}off(t,e){return this.emitter.off(t,e)}onScrollEnd=t=>{t instanceof CustomEvent||"smooth"!==this.isScrolling&&!1!==this.isScrolling||t.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent("scrollend",{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};onTransitionEnd=t=>{if(t.propertyName.includes("overflow")){const t=this.isHorizontal?"overflow-x":"overflow-y",e=getComputedStyle(this.rootElement)[t];["hidden","clip"].includes(e)?this.internalStop():this.internalStart()}};setScroll(t){this.isHorizontal?this.options.wrapper.scrollTo({left:t,behavior:"instant"}):this.options.wrapper.scrollTo({top:t,behavior:"instant"})}onClick=t=>{const e=t.composedPath().find((t=>t instanceof HTMLAnchorElement&&(t.getAttribute("href")?.startsWith("#")||t.getAttribute("href")?.startsWith("/#")||t.getAttribute("href")?.startsWith("./#"))));if(e){const t=e.getAttribute("href");if(t){const e="object"==typeof this.options.anchors&&this.options.anchors?this.options.anchors:void 0;let i=`#${t.split("#")[1]}`;["#","/#","./#","#top","/#top","./#top"].includes(t)&&(i=0),this.scrollTo(i,e)}}};onPointerDown=t=>{1===t.button&&this.reset()};onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:e,deltaY:i,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:e,deltaY:i,event:s}),s.ctrlKey)return;if(s.lenisStopPropagation)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;const r=0===e&&0===i;if(this.options.syncTouch&&o&&"touchstart"===s.type&&r&&!this.isStopped&&!this.isLocked)return void this.reset();const l="vertical"===this.options.gestureOrientation&&0===i||"horizontal"===this.options.gestureOrientation&&0===e;if(r||l)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>t instanceof HTMLElement&&("function"==typeof a&&a?.(t)||t.hasAttribute?.("data-lenis-prevent")||o&&t.hasAttribute?.("data-lenis-prevent-touch")||n&&t.hasAttribute?.("data-lenis-prevent-wheel")||this.options.allowNestedScroll&&this.checkNestedScroll(t,{deltaX:e,deltaY:i})))))return;if(this.isStopped||this.isLocked)return void(s.cancelable&&s.preventDefault());if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",this.animate.stop(),void(s.lenisStopPropagation=!0);let c=i;"both"===this.options.gestureOrientation?c=Math.abs(i)>Math.abs(e)?i:e:"horizontal"===this.options.gestureOrientation&&(c=e),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||0===this.animatedScroll&&i>0||this.animatedScroll===this.limit&&i<0))&&(s.lenisStopPropagation=!0),s.cancelable&&s.preventDefault();const p=o&&this.options.syncTouch,d=o&&"touchend"===s.type;d&&(c=Math.sign(this.velocity)*Math.pow(Math.abs(this.velocity),this.options.touchInertiaExponent)),this.scrollTo(this.targetScroll+c,{programmatic:!1,...p?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.options.autoToggle?this.rootElement.style.removeProperty("overflow"):this.internalStart())}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){this.isStopped||(this.options.autoToggle?this.rootElement.style.setProperty("overflow","clip"):this.internalStop())}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=t=>{const e=t-(this.time||t);this.time=t,this.animate.advance(.001*e),this.options.autoRaf&&(this.__rafID=requestAnimationFrame(this.raf))};scrollTo(e,{offset:i=0,immediate:s=!1,lock:o=!1,duration:n=this.options.duration,easing:r=this.options.easing,lerp:h=this.options.lerp,onStart:a,onComplete:c,force:p=!1,programmatic:d=!0,userData:u}={}){if(!this.isStopped&&!this.isLocked||p){if("string"==typeof e&&["top","left","start"].includes(e))e=0;else if("string"==typeof e&&["bottom","right","end"].includes(e))e=this.limit;else{let t;if("string"==typeof e?t=document.querySelector(e):e instanceof HTMLElement&&e?.nodeType&&(t=e),t){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();i-=this.isHorizontal?t.left:t.top}const s=t.getBoundingClientRect();e=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof e){if(e+=i,e=Math.round(e),this.options.infinite){if(d){this.targetScroll=this.animatedScroll=this.scroll;const t=e-this.animatedScroll;t>this.limit/2?e-=this.limit:t<-this.limit/2&&(e+=this.limit)}}else e=t(0,e,this.limit);if(e===this.targetScroll)return a?.(this),void c?.(this);if(this.userData=u??{},s)return this.animatedScroll=this.targetScroll=e,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),c?.(this),this.userData={},void requestAnimationFrame((()=>{this.dispatchScrollendEvent()}));d||(this.targetScroll=e),"number"==typeof n&&"function"!=typeof r?r=l:"function"==typeof r&&"number"!=typeof n&&(n=1),this.animate.fromTo(this.animatedScroll,e,{duration:n,easing:r,lerp:h,onStart:()=>{o&&(this.isLocked=!0),this.isScrolling="smooth",a?.(this)},onUpdate:(t,e)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),d&&(this.targetScroll=t),e||this.emit(),e&&(this.reset(),this.emit(),c?.(this),this.userData={},requestAnimationFrame((()=>{this.dispatchScrollendEvent()})),this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}checkNestedScroll(t,{deltaX:e,deltaY:i}){const s=Date.now(),o=t._lenis??={};let n,r,l,h,a,c,p,d;const u=this.options.gestureOrientation;if(s-(o.time??0)>2e3){o.time=Date.now();const e=window.getComputedStyle(t);o.computedStyle=e;const i=e.overflowX,s=e.overflowY;if(n=["auto","overlay","scroll"].includes(i),r=["auto","overlay","scroll"].includes(s),o.hasOverflowX=n,o.hasOverflowY=r,!n&&!r)return!1;if("vertical"===u&&!r)return!1;if("horizontal"===u&&!n)return!1;a=t.scrollWidth,c=t.scrollHeight,p=t.clientWidth,d=t.clientHeight,l=a>p,h=c>d,o.isScrollableX=l,o.isScrollableY=h,o.scrollWidth=a,o.scrollHeight=c,o.clientWidth=p,o.clientHeight=d}else l=o.isScrollableX,h=o.isScrollableY,n=o.hasOverflowX,r=o.hasOverflowY,a=o.scrollWidth,c=o.scrollHeight,p=o.clientWidth,d=o.clientHeight;if(!n&&!r||!l&&!h)return!1;if(!("vertical"!==u||r&&h))return!1;if(!("horizontal"!==u||n&&l))return!1;let m,v,g,S,w,f;if("horizontal"===u)m="x";else if("vertical"===u)m="y";else{0!==e&&n&&l&&(m="x"),0!==i&&r&&h&&(m="y")}if(!m)return!1;if("x"===m)v=t.scrollLeft,g=a-p,S=e,w=n,f=l;else{if("y"!==m)return!1;v=t.scrollTop,g=c-d,S=i,w=r,f=h}return(S>0?v<g:v>0)&&w&&f}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){const t=this.options.wrapper;return this.isHorizontal?t.scrollX??t.scrollLeft:t.scrollY??t.scrollTop}get scroll(){return this.options.infinite?(t=this.animatedScroll,e=this.limit,(t%e+e)%e):this.animatedScroll;var t,e}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.options.autoToggle&&(t+=" lenis-autoToggle"),this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}};globalThis.Lenis=Lenis,globalThis.Lenis.prototype=Lenis.prototype;</script>
 <script>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));</script>
 <script>
@@ -406,12 +411,12 @@ const nights=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const TODAY=iso(new Date());
 const money=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
 const dshort=s=>parse(s).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
-const uid=()=>Math.random().toString(36).slice(2,9);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'x'+Math.random().toString(36).slice(2,12);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
 
 /* ---------------- data ---------------- */
-const KEY='avlu-demo-v1';
+const KEY='avlu-demo-v2';
 function seed(){
  const rooms=[['101','Bahçe katı · çift',2400],['102','Bahçe katı · çift',2400],['103','Bahçe katı · üç kişilik',2900],['104','Bahçe katı · çift',2400],
   ['201','Deniz manzaralı · çift',3200],['202','Deniz manzaralı · çift',3200],['203','Aile odası · 4 kişi',3800],['204','Deniz manzaralı · balkonlu',3500]]
@@ -436,28 +441,74 @@ function seed(){
   M('Soğuk içecekler','Taze sıkma portakal','Fresh orange juice',130),M('Soğuk içecekler','Ayran','Ayran (yogurt drink)',50),M('Soğuk içecekler','Su 0,5 L','Water 0.5 L',25),
   M('Atıştırmalık','Peynirli gözleme','Cheese gözleme',190),M('Atıştırmalık','Meyve tabağı','Fruit plate',210),
   M('Akşam','Izgara levrek','Grilled sea bass',620),M('Akşam','Mevsim salata','Seasonal salad',180),M('Akşam','Ev yapımı baklava','Homemade baklava',230)];
- const tables=['Bahçe 1','Bahçe 2','Bahçe 3','Teras 1'];
- const now=Date.now(), find=n=>menu.find(m=>m.name.startsWith(n)).id;
+ const tables=[['masa-1','Bahçe 1'],['masa-2','Bahçe 2'],['masa-3','Bahçe 3'],['masa-4','Teras 1']].map(([code,label],i)=>({code,label,sort:i}));
+ const now=Date.now(), find=(n,q)=>{const m=menu.find(m=>m.name.startsWith(n));return {id:m.id,name:m.name,en:m.en,price:m.price,q}};
  const orders=[
-  {id:uid(),src:'oda-201',items:[{id:find('Serpme'),q:2},{id:find('Türk'),q:1}],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
-  {id:uid(),src:'masa-2',items:[{id:find('Ayran'),q:3},{id:find('Peynirli'),q:1}],note:'',t:now-11*6e4,status:'hazirlaniyor'},
-  {id:uid(),src:'oda-202',items:[{id:find('Menemen'),q:1}],note:'',t:now-40*6e4,status:'teslim',billed:true},
+  {id:uid(),src:'oda-201',items:[find('Serpme',2),find('Türk',1)],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
+  {id:uid(),src:'masa-2',items:[find('Ayran',3),find('Peynirli',1)],note:'',t:now-11*6e4,status:'hazirlaniyor'},
+  {id:uid(),src:'oda-202',items:[find('Menemen',1)],note:'',t:now-40*6e4,status:'teslim',billed:true},
  ];
  res[1].extras.push({name:'Menemen',q:1,price:220});
- return {v:1,hotel:'Ege Taşı Pansiyon',rooms,res,menu,tables,orders,base:''};
+ return {v:2,hotel:'Ege Taşı Pansiyon',rooms,res,menu,tables,orders,base:''};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return seed()}
-let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
+const CFG=window.AVLU_CONFIG||{};
+const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
+const CLOUD=!!sb;
+const EMPTY=()=>({v:2,hotel:'',rooms:[],res:[],menu:[],tables:[],orders:[],base:''});
+let session=null,ready=!CLOUD,staffDenied=false;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2)return s}catch(e){}return seed()}
+let S=CLOUD?EMPTY():load();
+function save(){if(!CLOUD)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const MAP={
+ room:{t:'rooms',k:'no',to:r=>({no:r.no,type:r.type,price:r.price,clean:r.clean,sort:r.sort||0}),from:r=>({...r,price:+r.price})},
+ res:{t:'reservations',k:'id',to:r=>({id:r.id,guest:r.guest,phone:r.phone||'',idno:r.idno||'',nation:r.nation||'',room:r.room,check_in:r.in,check_out:r.out,pax:r.pax,status:r.status,note:r.note||'',extras:r.extras||[]}),
+  from:r=>({...r,in:r.check_in,out:r.check_out,extras:r.extras||[]})},
+ item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
+ table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
+ order:{t:'orders',k:'id',to:o=>({id:o.id,src:o.src,items:o.items,note:o.note||'',status:o.status,billed:!!o.billed,total:orderTotal(o)}),from:o=>({...o,total:+o.total,t:Date.parse(o.created_at)})},
+};
+function dbErr(e){if(!e)return true;
+ toast(e.code==='23P01'?'Bu oda o tarihlerde dolu (başka bir cihazdan kaydedilmiş olabilir).':e.code==='23503'?'Bu kayda bağlı rezervasyon var, silinemez.':e.code==='42501'?'Yetkin yok.':'Kaydedilemedi: '+e.message);
+ loadAll();return false}
+async function persist(kind,obj){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).upsert(m.to(obj));return dbErr(error)}
+async function removeRow(kind,key){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
+async function saveSettings(){save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').upsert({id:1,hotel:S.hotel,base:S.base});return dbErr(error)}
+let beepCtx=null;
+function beep(){try{beepCtx=beepCtx||new AudioContext();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,beepCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,beepCtx.currentTime+.5);o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.5)}catch(e){}}
+async function loadAll(){
+ if(!CLOUD||!session)return;
+ const since=addD(TODAY,-3),q=t=>sb.from(t).select('*');
+ const rs=await Promise.all([q('settings'),q('rooms').order('sort').order('no'),q('reservations').gte('check_out',addD(TODAY,-60)).order('check_in'),
+  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at')]);
+ const bad=rs.find(x=>x.error);if(bad){toast('Veri alınamadı: '+bad.error.message);return}
+ const [st,rm,re,mi,se,or]=rs.map(x=>x.data);
+ const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1;
+ S={v:2,hotel:st[0]?.hotel||'',base:st[0]?.base||'',rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),orders:or.map(MAP.order.from)};
+ ready=true;const now=S.orders.filter(o=>o.status==='yeni').length;
+ if(before>=0&&now>before)beep();
+ if(!dlg.open)render(before>=0&&now>before)}
+let chan=null;
+function subscribe(){if(chan)return;let t;chan=sb.channel('avlu-panel').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(t);t=setTimeout(loadAll,300)}).subscribe()}
+async function onLogin(){
+ const {data,error}=await sb.from('staff').select('user_id').eq('user_id',session.user.id);
+ staffDenied=!error&&!data?.length;if(staffDenied){render();return}
+ await loadAll();subscribe()}
+if(CLOUD){let who=null;
+ sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;
+  if(id&&id!==who){who=id;setTimeout(onLogin,0)}
+  else if(!id){who=null;ready=false;S=EMPTY();if(chan){sb.removeChannel(chan);chan=null}render()}})}
 
 const roomOf=no=>S.rooms.find(r=>r.no===no);
 const inHouse=no=>S.res.find(r=>r.room===no&&r.status==='iceride');
 const roomState=no=>inHouse(no)?'dolu':roomOf(no).clean?'bos':'temizlik';
 const stLabel={dolu:'Dolu',bos:'Boş',temizlik:'Temizlik bekliyor'};
 const resLabel={bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı'};
-const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables[+s.slice(5)-1]||'Masa');
+const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables.find(t=>t.code===s)?.label||'Masa');
 const item=id=>S.menu.find(m=>m.id===id);
-const orderTotal=o=>o.items.reduce((t,i)=>t+(item(i.id)?.price||0)*i.q,0);
+const orderTotal=o=>o.items.reduce((t,i)=>t+(i.price??item(i.id)?.price??0)*i.q,0);
+const iname=i=>i.name||item(i.id)?.name||'Silinmiş ürün';
 const folio=r=>nights(r.in,r.out)*(roomOf(r.room)?.price||0)+r.extras.reduce((t,e)=>t+e.price*e.q,0);
 const overlaps=(room,a,b,skip)=>S.res.find(r=>r.id!==skip&&r.room===room&&r.status!=='cikti'&&a<r.out&&r.in<b);
 
@@ -511,20 +562,41 @@ function route(){
  if(isLand){startScroll();requestAnimationFrame(fitWord)}else stopScroll();
  if(!isLand)scrollTo(0,0);
  render();
+ if(CLOUD&&ready&&!isGuest&&!isLand)loadAll();
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY){const old=S.orders.length;S=load();render(S.orders.length>old)}});
+addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){const old=S.orders.length;S=load();if(sentId)gorder=S.orders.find(x=>x.id===sentId)||gorder;render(S.orders.length>old)}});
 
 function render(fresh){
  const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
  if(view==='giris')return;
  if(view.startsWith('misafir-'))return guest();
+ foot();
+ if(CLOUD&&!session)return vLogin();
+ if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
+ if(!ready){V().innerHTML='<p class="loading">Yükleniyor…</p>';return}
  $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders})[view](fresh);
  document.title=VIEWS[view]+' · Avlu';
 }
 const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
 const V=()=>$('#view');
+function foot(){$('#fhotel').textContent=S.hotel||'';
+ $('#fmode').innerHTML=CLOUD?(session?`<p class="who-am-i">${esc(session.user.email)}</p><button class="pill sm ghost" data-logout type="button">Çıkış yap</button>`:'')
+  :`<p>Demo · veriler bu tarayıcıda. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p>`}
+function vLogin(){
+ V().innerHTML=`<div class="login card"><div class="mono">Personel girişi</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Panele gir</h1>
+ <form id="lf" novalidate><label class="f"><span>E-posta</span><input class="txt" name="email" type="email" autocomplete="username" required></label>
+ <label class="f" style="margin-top:12px"><span>Şifre</span><input class="txt" name="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+ <p class="err" id="lerr"></p><div class="acts"><button class="pill pri" value="in">Giriş yap</button><button class="pill" value="up">Hesap oluştur</button></div></form>
+ <p class="sample">İlk oluşturulan hesap otomatik olarak yönetici olur. Sonraki hesapların personel listesine eklenmesi gerekir.</p></div>`;
+ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),err=$('#lerr'),btn=e.submitter;
+  if(!v.email||v.pw.length<8){err.textContent='E-posta ve en az 8 karakterli şifre gir.';return}
+  btn.disabled=true;err.textContent='';
+  const r=btn.value==='up'?await sb.auth.signUp({email:v.email,password:v.pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}}):await sb.auth.signInWithPassword({email:v.email,password:v.pw});
+  btn.disabled=false;
+  if(r.error){err.textContent=r.error.message==='Invalid login credentials'?'E-posta ya da şifre hatalı.':r.error.message==='Email not confirmed'?'E-postanı onaylaman gerekiyor: gelen kutuna bak.':r.error.message;return}
+  if(btn.value==='up'&&!r.data.session){err.style.color='var(--accent)';err.textContent='Hesap oluşturuldu. E-postana gelen bağlantıyla onayla, sonra giriş yap.'}})}
 
 /* ---------------- views ---------------- */
 function vToday(){
@@ -534,7 +606,7 @@ function vToday(){
  const d=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
  V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
  <div class="stats">
-  <div class="card stat"><span class="mono">Doluluk</span><b>%${Math.round(occ/S.rooms.length*100)}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
+  <div class="card stat"><span class="mono">Doluluk</span><b>%${S.rooms.length?Math.round(occ/S.rooms.length*100):0}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
   <div class="card stat"><span class="mono">Giriş</span><b>${arr.length}</b><span class="sub">bugün gelecek</span></div>
   <div class="card stat"><span class="mono">Çıkış</span><b>${dep.length}</b><span class="sub">bugün çıkacak</span></div>
   <div class="card stat"><span class="mono">Açık sipariş</span><b>${open.length}</b><span class="sub">QR'dan gelen</span></div>
@@ -543,7 +615,7 @@ function vToday(){
   <div class="card"><h2>Bugün gelecekler</h2><ul class="list">${arr.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · ${nights(r.in,r.out)} gece · ${r.pax} kişi</span></span><button class="pill sm pri" data-ci="${r.id}">Check-in</button></li>`).join('')||'<li class="empty">Bugün giriş yok.</li>'}</ul></div>
   <div class="card"><h2>Bugün çıkacaklar</h2><ul class="list">${dep.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · hesap ${money(folio(r))}</span></span><button class="pill sm" data-co="${r.id}">Check-out</button></li>`).join('')||'<li class="empty">Bugün çıkış yok.</li>'}</ul></div>
   <div class="card"><h2>Temizlik bekleyen odalar</h2><ul class="list">${dirty.map(r=>`<li><span class="who"><b>Oda ${esc(r.no)}</b><span>${esc(r.type)}</span></span><button class="pill sm" data-clean="${esc(r.no)}">Temizlendi</button></li>`).join('')||'<li class="empty">Tüm boş odalar hazır.</li>'}</ul></div>
-  <div class="card"><h2>Açık siparişler</h2><ul class="list">${open.map(o=>`<li><span class="who"><b>${esc(srcLabel(o.src))}</b><span>${o.items.map(i=>i.q+' '+esc(item(i.id)?.name||'?')).join(', ')} · ${ago(o.t)}</span></span><a class="pill sm" href="#siparisler">${o.status==='yeni'?'Yeni':'Hazırlanıyor'}</a></li>`).join('')||'<li class="empty">Bekleyen sipariş yok.</li>'}</ul></div>
+  <div class="card"><h2>Açık siparişler</h2><ul class="list">${open.map(o=>`<li><span class="who"><b>${esc(srcLabel(o.src))}</b><span>${o.items.map(i=>i.q+' '+esc(iname(i))).join(', ')} · ${ago(o.t)}</span></span><a class="pill sm" href="#siparisler">${o.status==='yeni'?'Yeni':'Hazırlanıyor'}</a></li>`).join('')||'<li class="empty">Bekleyen sipariş yok.</li>'}</ul></div>
  </div>`;
 }
 
@@ -589,7 +661,7 @@ function baseUrl(){return (S.base||location.href.split('#')[0]).replace(/#.*$/,'
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<span class="mono">QR yüklenemedi</span>'}}
 function vMenu(){
  const cats=[...new Set(S.menu.map(m=>m.cat))];
- const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map((t,i)=>({code:'masa-'+(i+1),label:t}))];
+ const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map(t=>({code:t.code,label:t.label}))];
  V().innerHTML=head(S.menu.length+' ürün · '+targets.length+' QR','Menü ve QR',`<button class="pill pri" data-additem>Ürün ekle</button>`)+`
  <div class="cols2" style="align-items:start">
  <div class="card"><h2>Menü</h2><p style="color:var(--mute);margin:0;font-size:14px">Anahtarı kapatınca ürün misafir menüsünden kalkar (bitti, mevsimi değil…).</p>
@@ -597,23 +669,25 @@ function vMenu(){
  <span style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="switch" data-toggle="${m.id}" ${m.on?'checked':''} aria-label="${esc(m.name)} menüde"><button class="pill sm ghost" data-edititem="${m.id}">Düzenle</button></span></div>`).join('')}`).join('')}
  </div>
  <div>
- <div class="card" style="margin-bottom:14px"><h2>QR adresi</h2><p style="color:var(--mute);margin:0 0 10px;font-size:14px">QR'lar bu adrese gider. Uygulamayı kendi alan adında yayınlayınca buraya o adresi yaz, kodlar kendiliğinden yenilenir.</p>
- <div style="display:flex;gap:8px"><input class="txt" id="base" value="${esc(baseUrl())}" aria-label="Menü adresi"><button class="pill" id="savebase">Kaydet</button></div></div>
+ <div class="card" style="margin-bottom:14px"><h2>Pansiyon ve QR adresi</h2>
+ <label class="f"><span>Pansiyon adı (misafir menüsünde görünür)</span><input class="txt" id="hname" value="${esc(S.hotel)}"></label>
+ <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres. Boş bırakırsan bu sayfanın adresi kullanılır.</span><input class="txt" id="base" value="${esc(S.base)}" placeholder="${esc(location.href.split('#')[0])}"></label>
+ <div style="margin-top:12px"><button class="pill" id="savebase">Kaydet</button></div></div>
  <div class="qrs">${targets.map(t=>`<div class="card qr"><div class="code">${qrSvg(baseUrl()+'#misafir-'+t.code)}</div><b>${esc(t.label)}</b><span class="mono" style="font-size:10px">${esc(S.hotel)}</span>
  <div class="acts"><a class="pill sm" href="#misafir-${t.code}">Menüyü aç</a><button class="pill sm ghost" data-copyqr="${t.code}">SVG kopyala</button></div></div>`).join('')}
  <div class="card qr" style="display:grid;place-items:center"><button class="pill" data-addtable>Masa ekle</button></div></div>
  </div></div>`;
- $('#savebase').onclick=()=>{S.base=$('#base').value.trim();save();vMenu();toast('QR adresi güncellendi')};
+ $('#savebase').onclick=async()=>{S.hotel=$('#hname').value.trim()||S.hotel;S.base=$('#base').value.trim();if(await saveSettings())toast('Kaydedildi')};
 }
 
 const OST=[['yeni','Yeni'],['hazirlaniyor','Hazırlanıyor'],['teslim','Teslim edildi']];
 function vOrders(fresh){
  const today=S.orders.filter(o=>o.status==='teslim'&&new Date(o.t).toDateString()===new Date().toDateString());
- V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',`<a class="pill" href="#misafir-masa-1">Test siparişi ver</a>`)+
+ V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
  `<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
  return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
  ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
- <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(item(i.id)?.name||'Silinmiş ürün')}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
+ <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(iname(i))}</span><span class="num">${money((i.price??item(i.id)?.price??0)*i.q)}</span></li>`).join('')}</ul>
  ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
  <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
 }
@@ -623,26 +697,51 @@ let cart={},lang='tr',sentId=null;
 const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.'},
  en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.'}};
 const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk içecekler':'Cold drinks','Atıştırmalık':'Snacks','Akşam':'Dinner'};
+let gctx={code:null,data:undefined},gorder=null,gpoll=0;
+async function loadGuest(code){
+ if(!CLOUD){const room=code.startsWith('oda-')&&roomOf(code.slice(4)),tab=code.startsWith('masa-')&&S.tables.find(t=>t.code===code);
+  return room||tab?{hotel:S.hotel,kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
+ const {data,error}=await sb.rpc('guest_menu',{p_code:code});if(error)throw error;
+ return data&&{...data,items:data.items.map(i=>({...i,price:+i.price}))}}
+async function pollOrder(){
+ if(!sentId)return;
+ if(!CLOUD)gorder=S.orders.find(x=>x.id===sentId)||null;
+ else{const {data}=await sb.rpc('order_status',{p_id:sentId});if(data)gorder=data}
+ if(view.startsWith('misafir-'))drawGuest()}
 function guest(){
- const code=view.slice(8),L=T[lang],g=$('#guest');
- const ok=code.startsWith('oda-')?!!roomOf(code.slice(4)):code.startsWith('masa-')&&!!S.tables[+code.slice(5)-1];
- const label=code.startsWith('oda-')?L.room+' '+code.slice(4):S.tables[+code.slice(5)-1];
- const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(S.hotel)}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
- if(!ok){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1><p><a href="#panel">Panel</a></p></div>`;return}
- const o=sentId&&S.orders.find(x=>x.id===sentId);
- if(o){const si=OST.findIndex(([k])=>k===o.status);
+ const code=view.slice(8);
+ if(gctx.code!==code){gctx={code,data:undefined};cart={};sentId=null;gorder=null;clearInterval(gpoll)}
+ if(!CLOUD){loadGuest(code).then(d=>{gctx.data=d;if(sentId)gorder=S.orders.find(x=>x.id===sentId)||gorder;drawGuest()});return}
+ if(gctx.data===undefined){$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yükleniyor…</p></div>';
+  loadGuest(code).then(d=>{if(gctx.code===code){gctx.data=d;drawGuest()}},()=>{$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></div>'});return}
+ drawGuest()}
+function drawGuest(){
+ const code=gctx.code,ctx=gctx.data,L=T[lang],g=$('#guest');
+ const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(ctx?.hotel||'')}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
+ if(!ctx){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1></div>`;return}
+ const label=ctx.kind==='oda'?L.room+' '+ctx.label:ctx.label, gi=id=>ctx.items.find(m=>m.id===id);
+ if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1><div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
-  <p style="font-size:18px;font-weight:600;margin:0">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?item(i.id)?.en:item(i.id)?.name)}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
-  <p style="color:var(--mute)">${code.startsWith('oda-')?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button><p class="sample">Demo: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p></div>`;return}
- const menu=S.menu.filter(m=>m.on),cats=[...new Set(menu.map(m=>m.cat))];
- const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(item(id)?.price||0)*q,0);
+  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
+  <p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
+ const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
+ const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
+ const note=$('#gnote')?.value||'';
  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>
- <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${code}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
- ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?m.en:m.name)}</b><span class="num">${money(m.price)}</span></div>
- <div class="qty">${cart[m.id]?`<button data-dec="${m.id}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${m.id}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
- <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote"></textarea></label>
- </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`;
-}
+ <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
+ ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?(m.en||m.name):m.name)}</b><span class="num">${money(m.price)}</span></div>
+ <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
+ <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
+ </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
+async function sendOrder(btn){
+ const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([id,q])=>({id,q}));
+ if(!lines.length)return;btn.disabled=true;
+ if(!CLOUD){const o={id:uid(),src:code,items:lines.map(({id,q})=>{const m=ctx.items.find(x=>x.id===id);return {id,name:m.name,en:m.en,price:m.price,q}}),note,t:Date.now(),status:'yeni'};
+  S.orders.push(o);save();sentId=o.id;gorder=o}
+ else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
+  if(error){btn.disabled=false;$('#gerr').textContent=lang==='en'?'The order could not be sent. Please try again.':error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
+  sentId=data;gorder=null;await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
+ cart={};drawGuest();scrollTo(0,0)}
 
 /* ---------------- dialogs ---------------- */
 const dlg=$('#dlg');
@@ -672,15 +771,15 @@ function resForm(r){
  <p class="err" id="ferr"></p>
  <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel" formnovalidate>Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  (f,act)=>{
-  if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);save();render();toast('Rezervasyon silindi');return}
+  if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);removeRow('res',r.id).then(ok=>ok&&toast('Rezervasyon silindi'));return}
   const v=Object.fromEntries(new FormData(f));const err=$('#ferr');
   if(!v.guest.trim()){err.textContent='Misafir adını yaz.';return false}
   if(!v.in||!v.out||v.out<=v.in){err.textContent='Çıkış tarihi girişten sonra olmalı.';return false}
   const c=v.status!=='cikti'&&overlaps(v.room,v.in,v.out,r.id);if(c){err.textContent=`Oda ${v.room} bu tarihlerde dolu: ${c.guest}, ${dshort(c.in)}–${dshort(c.out)}.`;return false}
   if(v.status==='iceride'){const other=S.res.find(x=>x.id!==r.id&&x.room===v.room&&x.status==='iceride');if(other){err.textContent=`Oda ${v.room}'de şu an ${other.guest} kalıyor.`;return false}}
   const data={guest:v.guest.trim(),phone:v.phone,idno:v.idno,nation:v.nation,room:v.room,in:v.in,out:v.out,pax:+v.pax||1,note:v.note,status:v.status};
-  if(isNew)S.res.push({id:uid(),extras:[],...data});else Object.assign(S.res.find(x=>x.id===r.id),data);
-  save();render();toast(isNew?'Rezervasyon eklendi':'Kaydedildi');
+  let obj;if(isNew){obj={id:uid(),extras:[],...data};S.res.push(obj)}else{obj=Object.assign(S.res.find(x=>x.id===r.id),data)}
+  persist('res',obj).then(ok=>ok&&toast(isNew?'Rezervasyon eklendi':'Kaydedildi'));
  });
  const f=$('form',dlg),upd=()=>{const v=Object.fromEntries(new FormData(f)),n=v.in&&v.out?Math.max(0,nights(v.in,v.out)):0,p=roomOf(v.room)?.price||0;
   $('#fn').textContent=`${n} gece × ${money(p)}`;$('#fp').textContent=money(n*p);$('#ft').textContent=money(n*p+r.extras.reduce((t,e)=>t+e.price*e.q,0))};
@@ -689,14 +788,14 @@ function resForm(r){
 function checkIn(id){const r=S.res.find(x=>x.id===id);const o=S.res.find(x=>x.id!==id&&x.room===r.room&&x.status==='iceride');
  if(o)return toast(`Oda ${r.room}'de hâlâ ${o.guest} var`);if(roomState(r.room)==='temizlik')toast(`Not: Oda ${r.room} temizlik bekliyordu`);
  if(!r.idno)return resForm(r),$('#ferr').textContent='Check-in için kimlik/pasaport no gir, durumu "İçeride" yap.';
- r.status='iceride';roomOf(r.room).clean=true;save();render();toast(`${r.guest} odaya yerleşti`)}
+ r.status='iceride';const rm=roomOf(r.room);rm.clean=true;Promise.all([persist('res',r),persist('room',rm)]).then(([a,b])=>a&&b&&toast(`${r.guest} odaya yerleşti`))}
 function checkOut(id){const r=S.res.find(x=>x.id===id),n=nights(r.in,r.out),p=roomOf(r.room).price;
  openDlg(`<h2>Check-out · Oda ${esc(r.room)}</h2><p style="margin:0 0 12px;color:var(--mute)">${esc(r.guest)} · ${dshort(r.in)} – ${dshort(r.out)}</p>
  <div class="total"><span>${n} gece × ${money(p)}</span><span class="num">${money(n*p)}</span></div>
  ${r.extras.map(e=>`<div class="total"><span>${e.q} × ${esc(e.name)} <span class="mono" style="font-size:10px">QR</span></span><span class="num">${money(e.price*e.q)}</span></div>`).join('')}
  <div class="total big"><span>Ödenecek</span><span class="num">${money(folio(r))}</span></div>
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Ödeme alındı, çıkış yap</button></div>`,
- ()=>{r.status='cikti';if(r.out>TODAY)r.out=TODAY>r.in?TODAY:r.out;roomOf(r.room).clean=false;save();render();toast(`Oda ${r.room} temizliğe düştü`)})}
+ ()=>{r.status='cikti';if(r.out>TODAY)r.out=TODAY>r.in?TODAY:r.out;const rm=roomOf(r.room);rm.clean=false;Promise.all([persist('res',r),persist('room',rm)]).then(([a,b])=>a&&b&&toast(`Oda ${r.room} temizliğe düştü`))})}
 function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'',en:'',price:0};const cats=[...new Set(S.menu.map(x=>x.cat))];
  openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
  <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
@@ -704,10 +803,10 @@ function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'
  <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
  <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div><p class="err" id="ferr"></p>
  <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
- (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);save();render();return}
+ (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);removeRow('item',m.id);return}
   const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
   const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),cat:v.cat.trim(),price:+v.price||0};
-  if(isNew)S.menu.push({id:uid(),on:true,...d});else Object.assign(S.menu.find(x=>x.id===m.id),d);save();render();toast('Menü güncellendi')})}
+  let obj;if(isNew){obj={id:uid(),on:true,sort:S.menu.length+1,...d};S.menu.push(obj)}else obj=Object.assign(S.menu.find(x=>x.id===m.id),d);persist('item',obj).then(ok=>ok&&toast('Menü güncellendi'))})}
 function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  openDlg(`<h2>${isNew?'Oda ekle':'Oda '+esc(r.no)}</h2><div class="fgrid">
  <label class="f"><span>Oda no</span><input class="txt" name="no" value="${esc(r.no)}" ${isNew?'':'readonly'}></label>
@@ -716,7 +815,8 @@ function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  f=>{const v=Object.fromEntries(new FormData(f));if(!v.no.trim()){$('#ferr').textContent='Oda no gerekli.';return false}
   if(isNew&&roomOf(v.no.trim())){$('#ferr').textContent='Bu oda zaten var.';return false}
-  if(isNew)S.rooms.push({no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true});else Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});save();render()})}
+  if(isNew&&!/^[A-Za-z0-9-]{1,10}$/.test(v.no.trim())){$('#ferr').textContent='Oda no yalnızca harf, rakam ve - içerebilir (en çok 10).';return false}
+  let obj;if(isNew){obj={no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true,sort:S.rooms.length+1};S.rooms.push(obj)}else obj=Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});persist('room',obj)})}
 
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
@@ -726,30 +826,32 @@ document.addEventListener('click',e=>{
  else if(d.edit)resForm(S.res.find(r=>r.id===d.edit));
  else if(d.ci)checkIn(d.ci);
  else if(d.co)checkOut(d.co);
- else if(d.clean){roomOf(d.clean).clean=true;save();render();toast(`Oda ${d.clean} satışa hazır`)}
- else if(d.dirty){roomOf(d.dirty).clean=false;save();render()}
+ else if(d.clean){const rm=roomOf(d.clean);rm.clean=true;persist('room',rm).then(ok=>ok&&toast(`Oda ${d.clean} satışa hazır`))}
+ else if(d.dirty){const rm=roomOf(d.dirty);rm.clean=false;persist('room',rm)}
  else if(d.editroom)roomForm(roomOf(d.editroom));
  else if('addroom' in d)roomForm();
  else if(d.rf){rf=d.rf;vRes()}
  else if('additem' in d)itemForm();
  else if(d.edititem)itemForm(item(d.edititem));
- else if('addtable' in d){S.tables.push('Masa '+(S.tables.length+1));save();render()}
+ else if('addtable' in d){const n=Math.max(0,...S.tables.map(t=>+t.code.slice(5)||0))+1,tb={code:'masa-'+n,label:'Masa '+n,sort:n};S.tables.push(tb);persist('table',tb)}
  else if(d.copyqr){const svg=qrSvg(baseUrl()+'#misafir-'+d.copyqr);navigator.clipboard?.writeText(svg).then(()=>toast('SVG panoya kopyalandı'),()=>toast('Kopyalanamadı'))}
  else if(d.adv){const o=S.orders.find(x=>x.id===d.adv);o.status=o.status==='yeni'?'hazirlaniyor':'teslim';
-  if(o.status==='teslim'&&o.src.startsWith('oda-')){const r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>{const m=item(i.id);if(m)r.extras.push({name:m.name,q:i.q,price:m.price})});o.billed=true}}
-  o.t2=Date.now();save();render();if(o.billed&&o.status==='teslim')toast('Tutar oda hesabına yazıldı')}
- else if(d.lang){lang=d.lang;guest()}
- else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(guest)}
- else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(guest)}
+  let r=null;if(o.status==='teslim'&&o.src.startsWith('oda-')&&!o.billed){r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>r.extras.push({name:iname(i),q:i.q,price:i.price??item(i.id)?.price??0}));o.billed=true}}
+  persist('order',o).then(ok=>{if(ok&&r)persist('res',r).then(k=>k&&toast('Tutar oda hesabına yazıldı'))})}
+ else if(d.lang){lang=d.lang;drawGuest()}
+ else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(drawGuest)}
+ else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(drawGuest)}
  else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
- else if('send' in d){const code=view.slice(8),note=$('#gnote')?.value.trim()||'';const o={id:uid(),src:code,items:Object.entries(cart).map(([id,q])=>({id,q})),note,t:Date.now(),status:'yeni'};
-  S.orders.push(o);save();cart={};sentId=o.id;guest();scrollTo(0,0)}
- else if('again' in d){sentId=null;guest()}
- else if(t.id==='reset'){S=seed();save();render();toast('Örnek veriler yüklendi')}
+ else if('send' in d)sendOrder(t);
+ else if('again' in d){sentId=null;gorder=null;clearInterval(gpoll);drawGuest()}
+ else if(t.id==='reset'&&!CLOUD){S=seed();save();render();toast('Örnek veriler yüklendi')}
+ else if('logout' in d)sb?.auth.signOut();
 });
-function keepScroll(fn){const y=scrollY,n=$('#gnote')?.value;fn();scrollTo(0,y);if(n&&$('#gnote'))$('#gnote').value=n}
-document.addEventListener('change',e=>{const id=e.target.dataset?.toggle;if(id){const m=item(id);m.on=e.target.checked;save();vMenu()}});
+function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y)}
+document.addEventListener('change',e=>{const id=e.target.dataset?.toggle;if(id){const m=item(id);m.on=e.target.checked;persist('item',m)}});
 setInterval(()=>{if(view==='siparisler'||view==='panel')render()},60000);
+// canlı güncelleme koparsa diye yedek: panel açıkken 30 sn'de bir tazele
+setInterval(()=>{if(CLOUD&&ready&&VIEWS[view]&&!document.hidden&&!dlg.open)loadAll()},30000);
 route();
 }
 </script>

@@ -205,6 +205,9 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:100;transition:transform .4s var(--e1);pointer-events:none}
 .toast.on{transform:translate(-50%,0)}
 .sample{font-size:13px;color:var(--mute);margin-top:28px}
+.login{max-width:420px;margin:8vh auto 0}.login .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.loading{color:var(--mute);padding:40px 0}
+.who-am-i{font-size:13px;color:var(--mute);word-break:break-all;margin:0 0 8px}
 
 @media (max-width:980px){
  .hero{grid-template-columns:minmax(0,1fr)}
@@ -361,7 +364,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 <footer class="closing">
  <div class="mono" style="color:inherit;opacity:.75">Demo hazır</div>
  <h2 style="font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.02">Paneli kurcala, QR'ı okut.</h2>
- <p>Örnek bir pansiyonun verileriyle açılır. Yaptığın değişiklikler bu tarayıcıda saklanır.</p>
+ <p>Personel e-posta ile giriş yapar; misafir hiçbir şey indirmeden QR'dan sipariş verir.</p>
  <a class="pill" href="#panel">Demo paneli aç</a>
  <span class="word" aria-hidden="true">AVLU</span>
  <small>Avlu ve örnek pansiyon "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
@@ -378,7 +381,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
   <a class="tab" href="#rezervasyonlar">Rezervasyonlar</a>
   <a class="tab" href="#menu-qr">Menü ve QR</a>
   <a class="tab" href="#siparisler">Siparişler <span class="badge" id="obadge" hidden>0</span></a>
-  <div class="foot"><div class="mono" style="font-size:11px">Ege Taşı Pansiyon</div><p>Örnek veri. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p><a href="#giris">← Tanıtım</a></div>
+  <div class="foot"><div class="mono" style="font-size:11px" id="fhotel"></div><div id="fmode"></div><a href="#giris">← Tanıtım</a></div>
  </nav>
  <main class="main" id="view"></main>
 </div>
@@ -389,6 +392,8 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 <dialog id="dlg" data-lenis-prevent></dialog>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
 <script>/*@LENIS@*/</script>
 <script>/*@QR@*/</script>
 <script>
@@ -405,12 +410,12 @@ const nights=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const TODAY=iso(new Date());
 const money=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
 const dshort=s=>parse(s).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
-const uid=()=>Math.random().toString(36).slice(2,9);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'x'+Math.random().toString(36).slice(2,12);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
 
 /* ---------------- data ---------------- */
-const KEY='avlu-demo-v1';
+const KEY='avlu-demo-v2';
 function seed(){
  const rooms=[['101','Bahçe katı · çift',2400],['102','Bahçe katı · çift',2400],['103','Bahçe katı · üç kişilik',2900],['104','Bahçe katı · çift',2400],
   ['201','Deniz manzaralı · çift',3200],['202','Deniz manzaralı · çift',3200],['203','Aile odası · 4 kişi',3800],['204','Deniz manzaralı · balkonlu',3500]]
@@ -435,28 +440,74 @@ function seed(){
   M('Soğuk içecekler','Taze sıkma portakal','Fresh orange juice',130),M('Soğuk içecekler','Ayran','Ayran (yogurt drink)',50),M('Soğuk içecekler','Su 0,5 L','Water 0.5 L',25),
   M('Atıştırmalık','Peynirli gözleme','Cheese gözleme',190),M('Atıştırmalık','Meyve tabağı','Fruit plate',210),
   M('Akşam','Izgara levrek','Grilled sea bass',620),M('Akşam','Mevsim salata','Seasonal salad',180),M('Akşam','Ev yapımı baklava','Homemade baklava',230)];
- const tables=['Bahçe 1','Bahçe 2','Bahçe 3','Teras 1'];
- const now=Date.now(), find=n=>menu.find(m=>m.name.startsWith(n)).id;
+ const tables=[['masa-1','Bahçe 1'],['masa-2','Bahçe 2'],['masa-3','Bahçe 3'],['masa-4','Teras 1']].map(([code,label],i)=>({code,label,sort:i}));
+ const now=Date.now(), find=(n,q)=>{const m=menu.find(m=>m.name.startsWith(n));return {id:m.id,name:m.name,en:m.en,price:m.price,q}};
  const orders=[
-  {id:uid(),src:'oda-201',items:[{id:find('Serpme'),q:2},{id:find('Türk'),q:1}],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
-  {id:uid(),src:'masa-2',items:[{id:find('Ayran'),q:3},{id:find('Peynirli'),q:1}],note:'',t:now-11*6e4,status:'hazirlaniyor'},
-  {id:uid(),src:'oda-202',items:[{id:find('Menemen'),q:1}],note:'',t:now-40*6e4,status:'teslim',billed:true},
+  {id:uid(),src:'oda-201',items:[find('Serpme',2),find('Türk',1)],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
+  {id:uid(),src:'masa-2',items:[find('Ayran',3),find('Peynirli',1)],note:'',t:now-11*6e4,status:'hazirlaniyor'},
+  {id:uid(),src:'oda-202',items:[find('Menemen',1)],note:'',t:now-40*6e4,status:'teslim',billed:true},
  ];
  res[1].extras.push({name:'Menemen',q:1,price:220});
- return {v:1,hotel:'Ege Taşı Pansiyon',rooms,res,menu,tables,orders,base:''};
+ return {v:2,hotel:'Ege Taşı Pansiyon',rooms,res,menu,tables,orders,base:''};
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return seed()}
-let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
+const CFG=window.AVLU_CONFIG||{};
+const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
+const CLOUD=!!sb;
+const EMPTY=()=>({v:2,hotel:'',rooms:[],res:[],menu:[],tables:[],orders:[],base:''});
+let session=null,ready=!CLOUD,staffDenied=false;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2)return s}catch(e){}return seed()}
+let S=CLOUD?EMPTY():load();
+function save(){if(!CLOUD)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const MAP={
+ room:{t:'rooms',k:'no',to:r=>({no:r.no,type:r.type,price:r.price,clean:r.clean,sort:r.sort||0}),from:r=>({...r,price:+r.price})},
+ res:{t:'reservations',k:'id',to:r=>({id:r.id,guest:r.guest,phone:r.phone||'',idno:r.idno||'',nation:r.nation||'',room:r.room,check_in:r.in,check_out:r.out,pax:r.pax,status:r.status,note:r.note||'',extras:r.extras||[]}),
+  from:r=>({...r,in:r.check_in,out:r.check_out,extras:r.extras||[]})},
+ item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
+ table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
+ order:{t:'orders',k:'id',to:o=>({id:o.id,src:o.src,items:o.items,note:o.note||'',status:o.status,billed:!!o.billed,total:orderTotal(o)}),from:o=>({...o,total:+o.total,t:Date.parse(o.created_at)})},
+};
+function dbErr(e){if(!e)return true;
+ toast(e.code==='23P01'?'Bu oda o tarihlerde dolu (başka bir cihazdan kaydedilmiş olabilir).':e.code==='23503'?'Bu kayda bağlı rezervasyon var, silinemez.':e.code==='42501'?'Yetkin yok.':'Kaydedilemedi: '+e.message);
+ loadAll();return false}
+async function persist(kind,obj){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).upsert(m.to(obj));return dbErr(error)}
+async function removeRow(kind,key){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
+async function saveSettings(){save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').upsert({id:1,hotel:S.hotel,base:S.base});return dbErr(error)}
+let beepCtx=null;
+function beep(){try{beepCtx=beepCtx||new AudioContext();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,beepCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,beepCtx.currentTime+.5);o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.5)}catch(e){}}
+async function loadAll(){
+ if(!CLOUD||!session)return;
+ const since=addD(TODAY,-3),q=t=>sb.from(t).select('*');
+ const rs=await Promise.all([q('settings'),q('rooms').order('sort').order('no'),q('reservations').gte('check_out',addD(TODAY,-60)).order('check_in'),
+  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at')]);
+ const bad=rs.find(x=>x.error);if(bad){toast('Veri alınamadı: '+bad.error.message);return}
+ const [st,rm,re,mi,se,or]=rs.map(x=>x.data);
+ const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1;
+ S={v:2,hotel:st[0]?.hotel||'',base:st[0]?.base||'',rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),orders:or.map(MAP.order.from)};
+ ready=true;const now=S.orders.filter(o=>o.status==='yeni').length;
+ if(before>=0&&now>before)beep();
+ if(!dlg.open)render(before>=0&&now>before)}
+let chan=null;
+function subscribe(){if(chan)return;let t;chan=sb.channel('avlu-panel').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(t);t=setTimeout(loadAll,300)}).subscribe()}
+async function onLogin(){
+ const {data,error}=await sb.from('staff').select('user_id').eq('user_id',session.user.id);
+ staffDenied=!error&&!data?.length;if(staffDenied){render();return}
+ await loadAll();subscribe()}
+if(CLOUD){let who=null;
+ sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;
+  if(id&&id!==who){who=id;setTimeout(onLogin,0)}
+  else if(!id){who=null;ready=false;S=EMPTY();if(chan){sb.removeChannel(chan);chan=null}render()}})}
 
 const roomOf=no=>S.rooms.find(r=>r.no===no);
 const inHouse=no=>S.res.find(r=>r.room===no&&r.status==='iceride');
 const roomState=no=>inHouse(no)?'dolu':roomOf(no).clean?'bos':'temizlik';
 const stLabel={dolu:'Dolu',bos:'Boş',temizlik:'Temizlik bekliyor'};
 const resLabel={bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı'};
-const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables[+s.slice(5)-1]||'Masa');
+const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables.find(t=>t.code===s)?.label||'Masa');
 const item=id=>S.menu.find(m=>m.id===id);
-const orderTotal=o=>o.items.reduce((t,i)=>t+(item(i.id)?.price||0)*i.q,0);
+const orderTotal=o=>o.items.reduce((t,i)=>t+(i.price??item(i.id)?.price??0)*i.q,0);
+const iname=i=>i.name||item(i.id)?.name||'Silinmiş ürün';
 const folio=r=>nights(r.in,r.out)*(roomOf(r.room)?.price||0)+r.extras.reduce((t,e)=>t+e.price*e.q,0);
 const overlaps=(room,a,b,skip)=>S.res.find(r=>r.id!==skip&&r.room===room&&r.status!=='cikti'&&a<r.out&&r.in<b);
 
@@ -510,20 +561,41 @@ function route(){
  if(isLand){startScroll();requestAnimationFrame(fitWord)}else stopScroll();
  if(!isLand)scrollTo(0,0);
  render();
+ if(CLOUD&&ready&&!isGuest&&!isLand)loadAll();
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY){const old=S.orders.length;S=load();render(S.orders.length>old)}});
+addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){const old=S.orders.length;S=load();if(sentId)gorder=S.orders.find(x=>x.id===sentId)||gorder;render(S.orders.length>old)}});
 
 function render(fresh){
  const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
  if(view==='giris')return;
  if(view.startsWith('misafir-'))return guest();
+ foot();
+ if(CLOUD&&!session)return vLogin();
+ if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
+ if(!ready){V().innerHTML='<p class="loading">Yükleniyor…</p>';return}
  $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders})[view](fresh);
  document.title=VIEWS[view]+' · Avlu';
 }
 const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
 const V=()=>$('#view');
+function foot(){$('#fhotel').textContent=S.hotel||'';
+ $('#fmode').innerHTML=CLOUD?(session?`<p class="who-am-i">${esc(session.user.email)}</p><button class="pill sm ghost" data-logout type="button">Çıkış yap</button>`:'')
+  :`<p>Demo · veriler bu tarayıcıda. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p>`}
+function vLogin(){
+ V().innerHTML=`<div class="login card"><div class="mono">Personel girişi</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Panele gir</h1>
+ <form id="lf" novalidate><label class="f"><span>E-posta</span><input class="txt" name="email" type="email" autocomplete="username" required></label>
+ <label class="f" style="margin-top:12px"><span>Şifre</span><input class="txt" name="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+ <p class="err" id="lerr"></p><div class="acts"><button class="pill pri" value="in">Giriş yap</button><button class="pill" value="up">Hesap oluştur</button></div></form>
+ <p class="sample">İlk oluşturulan hesap otomatik olarak yönetici olur. Sonraki hesapların personel listesine eklenmesi gerekir.</p></div>`;
+ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),err=$('#lerr'),btn=e.submitter;
+  if(!v.email||v.pw.length<8){err.textContent='E-posta ve en az 8 karakterli şifre gir.';return}
+  btn.disabled=true;err.textContent='';
+  const r=btn.value==='up'?await sb.auth.signUp({email:v.email,password:v.pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}}):await sb.auth.signInWithPassword({email:v.email,password:v.pw});
+  btn.disabled=false;
+  if(r.error){err.textContent=r.error.message==='Invalid login credentials'?'E-posta ya da şifre hatalı.':r.error.message==='Email not confirmed'?'E-postanı onaylaman gerekiyor: gelen kutuna bak.':r.error.message;return}
+  if(btn.value==='up'&&!r.data.session){err.style.color='var(--accent)';err.textContent='Hesap oluşturuldu. E-postana gelen bağlantıyla onayla, sonra giriş yap.'}})}
 
 /* ---------------- views ---------------- */
 function vToday(){
@@ -533,7 +605,7 @@ function vToday(){
  const d=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
  V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
  <div class="stats">
-  <div class="card stat"><span class="mono">Doluluk</span><b>%${Math.round(occ/S.rooms.length*100)}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
+  <div class="card stat"><span class="mono">Doluluk</span><b>%${S.rooms.length?Math.round(occ/S.rooms.length*100):0}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
   <div class="card stat"><span class="mono">Giriş</span><b>${arr.length}</b><span class="sub">bugün gelecek</span></div>
   <div class="card stat"><span class="mono">Çıkış</span><b>${dep.length}</b><span class="sub">bugün çıkacak</span></div>
   <div class="card stat"><span class="mono">Açık sipariş</span><b>${open.length}</b><span class="sub">QR'dan gelen</span></div>
@@ -542,7 +614,7 @@ function vToday(){
   <div class="card"><h2>Bugün gelecekler</h2><ul class="list">${arr.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · ${nights(r.in,r.out)} gece · ${r.pax} kişi</span></span><button class="pill sm pri" data-ci="${r.id}">Check-in</button></li>`).join('')||'<li class="empty">Bugün giriş yok.</li>'}</ul></div>
   <div class="card"><h2>Bugün çıkacaklar</h2><ul class="list">${dep.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · hesap ${money(folio(r))}</span></span><button class="pill sm" data-co="${r.id}">Check-out</button></li>`).join('')||'<li class="empty">Bugün çıkış yok.</li>'}</ul></div>
   <div class="card"><h2>Temizlik bekleyen odalar</h2><ul class="list">${dirty.map(r=>`<li><span class="who"><b>Oda ${esc(r.no)}</b><span>${esc(r.type)}</span></span><button class="pill sm" data-clean="${esc(r.no)}">Temizlendi</button></li>`).join('')||'<li class="empty">Tüm boş odalar hazır.</li>'}</ul></div>
-  <div class="card"><h2>Açık siparişler</h2><ul class="list">${open.map(o=>`<li><span class="who"><b>${esc(srcLabel(o.src))}</b><span>${o.items.map(i=>i.q+' '+esc(item(i.id)?.name||'?')).join(', ')} · ${ago(o.t)}</span></span><a class="pill sm" href="#siparisler">${o.status==='yeni'?'Yeni':'Hazırlanıyor'}</a></li>`).join('')||'<li class="empty">Bekleyen sipariş yok.</li>'}</ul></div>
+  <div class="card"><h2>Açık siparişler</h2><ul class="list">${open.map(o=>`<li><span class="who"><b>${esc(srcLabel(o.src))}</b><span>${o.items.map(i=>i.q+' '+esc(iname(i))).join(', ')} · ${ago(o.t)}</span></span><a class="pill sm" href="#siparisler">${o.status==='yeni'?'Yeni':'Hazırlanıyor'}</a></li>`).join('')||'<li class="empty">Bekleyen sipariş yok.</li>'}</ul></div>
  </div>`;
 }
 
@@ -588,7 +660,7 @@ function baseUrl(){return (S.base||location.href.split('#')[0]).replace(/#.*$/,'
 function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<span class="mono">QR yüklenemedi</span>'}}
 function vMenu(){
  const cats=[...new Set(S.menu.map(m=>m.cat))];
- const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map((t,i)=>({code:'masa-'+(i+1),label:t}))];
+ const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map(t=>({code:t.code,label:t.label}))];
  V().innerHTML=head(S.menu.length+' ürün · '+targets.length+' QR','Menü ve QR',`<button class="pill pri" data-additem>Ürün ekle</button>`)+`
  <div class="cols2" style="align-items:start">
  <div class="card"><h2>Menü</h2><p style="color:var(--mute);margin:0;font-size:14px">Anahtarı kapatınca ürün misafir menüsünden kalkar (bitti, mevsimi değil…).</p>
@@ -596,23 +668,25 @@ function vMenu(){
  <span style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="switch" data-toggle="${m.id}" ${m.on?'checked':''} aria-label="${esc(m.name)} menüde"><button class="pill sm ghost" data-edititem="${m.id}">Düzenle</button></span></div>`).join('')}`).join('')}
  </div>
  <div>
- <div class="card" style="margin-bottom:14px"><h2>QR adresi</h2><p style="color:var(--mute);margin:0 0 10px;font-size:14px">QR'lar bu adrese gider. Uygulamayı kendi alan adında yayınlayınca buraya o adresi yaz, kodlar kendiliğinden yenilenir.</p>
- <div style="display:flex;gap:8px"><input class="txt" id="base" value="${esc(baseUrl())}" aria-label="Menü adresi"><button class="pill" id="savebase">Kaydet</button></div></div>
+ <div class="card" style="margin-bottom:14px"><h2>Pansiyon ve QR adresi</h2>
+ <label class="f"><span>Pansiyon adı (misafir menüsünde görünür)</span><input class="txt" id="hname" value="${esc(S.hotel)}"></label>
+ <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres. Boş bırakırsan bu sayfanın adresi kullanılır.</span><input class="txt" id="base" value="${esc(S.base)}" placeholder="${esc(location.href.split('#')[0])}"></label>
+ <div style="margin-top:12px"><button class="pill" id="savebase">Kaydet</button></div></div>
  <div class="qrs">${targets.map(t=>`<div class="card qr"><div class="code">${qrSvg(baseUrl()+'#misafir-'+t.code)}</div><b>${esc(t.label)}</b><span class="mono" style="font-size:10px">${esc(S.hotel)}</span>
  <div class="acts"><a class="pill sm" href="#misafir-${t.code}">Menüyü aç</a><button class="pill sm ghost" data-copyqr="${t.code}">SVG kopyala</button></div></div>`).join('')}
  <div class="card qr" style="display:grid;place-items:center"><button class="pill" data-addtable>Masa ekle</button></div></div>
  </div></div>`;
- $('#savebase').onclick=()=>{S.base=$('#base').value.trim();save();vMenu();toast('QR adresi güncellendi')};
+ $('#savebase').onclick=async()=>{S.hotel=$('#hname').value.trim()||S.hotel;S.base=$('#base').value.trim();if(await saveSettings())toast('Kaydedildi')};
 }
 
 const OST=[['yeni','Yeni'],['hazirlaniyor','Hazırlanıyor'],['teslim','Teslim edildi']];
 function vOrders(fresh){
  const today=S.orders.filter(o=>o.status==='teslim'&&new Date(o.t).toDateString()===new Date().toDateString());
- V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',`<a class="pill" href="#misafir-masa-1">Test siparişi ver</a>`)+
+ V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
  `<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
  return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
  ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
- <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(item(i.id)?.name||'Silinmiş ürün')}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
+ <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(iname(i))}</span><span class="num">${money((i.price??item(i.id)?.price??0)*i.q)}</span></li>`).join('')}</ul>
  ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
  <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
 }
@@ -622,26 +696,51 @@ let cart={},lang='tr',sentId=null;
 const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.'},
  en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.'}};
 const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk içecekler':'Cold drinks','Atıştırmalık':'Snacks','Akşam':'Dinner'};
+let gctx={code:null,data:undefined},gorder=null,gpoll=0;
+async function loadGuest(code){
+ if(!CLOUD){const room=code.startsWith('oda-')&&roomOf(code.slice(4)),tab=code.startsWith('masa-')&&S.tables.find(t=>t.code===code);
+  return room||tab?{hotel:S.hotel,kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
+ const {data,error}=await sb.rpc('guest_menu',{p_code:code});if(error)throw error;
+ return data&&{...data,items:data.items.map(i=>({...i,price:+i.price}))}}
+async function pollOrder(){
+ if(!sentId)return;
+ if(!CLOUD)gorder=S.orders.find(x=>x.id===sentId)||null;
+ else{const {data}=await sb.rpc('order_status',{p_id:sentId});if(data)gorder=data}
+ if(view.startsWith('misafir-'))drawGuest()}
 function guest(){
- const code=view.slice(8),L=T[lang],g=$('#guest');
- const ok=code.startsWith('oda-')?!!roomOf(code.slice(4)):code.startsWith('masa-')&&!!S.tables[+code.slice(5)-1];
- const label=code.startsWith('oda-')?L.room+' '+code.slice(4):S.tables[+code.slice(5)-1];
- const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(S.hotel)}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
- if(!ok){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1><p><a href="#panel">Panel</a></p></div>`;return}
- const o=sentId&&S.orders.find(x=>x.id===sentId);
- if(o){const si=OST.findIndex(([k])=>k===o.status);
+ const code=view.slice(8);
+ if(gctx.code!==code){gctx={code,data:undefined};cart={};sentId=null;gorder=null;clearInterval(gpoll)}
+ if(!CLOUD){loadGuest(code).then(d=>{gctx.data=d;if(sentId)gorder=S.orders.find(x=>x.id===sentId)||gorder;drawGuest()});return}
+ if(gctx.data===undefined){$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yükleniyor…</p></div>';
+  loadGuest(code).then(d=>{if(gctx.code===code){gctx.data=d;drawGuest()}},()=>{$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></div>'});return}
+ drawGuest()}
+function drawGuest(){
+ const code=gctx.code,ctx=gctx.data,L=T[lang],g=$('#guest');
+ const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(ctx?.hotel||'')}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
+ if(!ctx){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1></div>`;return}
+ const label=ctx.kind==='oda'?L.room+' '+ctx.label:ctx.label, gi=id=>ctx.items.find(m=>m.id===id);
+ if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1><div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
-  <p style="font-size:18px;font-weight:600;margin:0">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?item(i.id)?.en:item(i.id)?.name)}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
-  <p style="color:var(--mute)">${code.startsWith('oda-')?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button><p class="sample">Demo: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p></div>`;return}
- const menu=S.menu.filter(m=>m.on),cats=[...new Set(menu.map(m=>m.cat))];
- const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(item(id)?.price||0)*q,0);
+  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
+  <p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
+ const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
+ const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
+ const note=$('#gnote')?.value||'';
  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>
- <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${code}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
- ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?m.en:m.name)}</b><span class="num">${money(m.price)}</span></div>
- <div class="qty">${cart[m.id]?`<button data-dec="${m.id}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${m.id}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
- <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote"></textarea></label>
- </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`;
-}
+ <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
+ ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?(m.en||m.name):m.name)}</b><span class="num">${money(m.price)}</span></div>
+ <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
+ <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
+ </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
+async function sendOrder(btn){
+ const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([id,q])=>({id,q}));
+ if(!lines.length)return;btn.disabled=true;
+ if(!CLOUD){const o={id:uid(),src:code,items:lines.map(({id,q})=>{const m=ctx.items.find(x=>x.id===id);return {id,name:m.name,en:m.en,price:m.price,q}}),note,t:Date.now(),status:'yeni'};
+  S.orders.push(o);save();sentId=o.id;gorder=o}
+ else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
+  if(error){btn.disabled=false;$('#gerr').textContent=lang==='en'?'The order could not be sent. Please try again.':error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
+  sentId=data;gorder=null;await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
+ cart={};drawGuest();scrollTo(0,0)}
 
 /* ---------------- dialogs ---------------- */
 const dlg=$('#dlg');
@@ -671,15 +770,15 @@ function resForm(r){
  <p class="err" id="ferr"></p>
  <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel" formnovalidate>Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  (f,act)=>{
-  if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);save();render();toast('Rezervasyon silindi');return}
+  if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);removeRow('res',r.id).then(ok=>ok&&toast('Rezervasyon silindi'));return}
   const v=Object.fromEntries(new FormData(f));const err=$('#ferr');
   if(!v.guest.trim()){err.textContent='Misafir adını yaz.';return false}
   if(!v.in||!v.out||v.out<=v.in){err.textContent='Çıkış tarihi girişten sonra olmalı.';return false}
   const c=v.status!=='cikti'&&overlaps(v.room,v.in,v.out,r.id);if(c){err.textContent=`Oda ${v.room} bu tarihlerde dolu: ${c.guest}, ${dshort(c.in)}–${dshort(c.out)}.`;return false}
   if(v.status==='iceride'){const other=S.res.find(x=>x.id!==r.id&&x.room===v.room&&x.status==='iceride');if(other){err.textContent=`Oda ${v.room}'de şu an ${other.guest} kalıyor.`;return false}}
   const data={guest:v.guest.trim(),phone:v.phone,idno:v.idno,nation:v.nation,room:v.room,in:v.in,out:v.out,pax:+v.pax||1,note:v.note,status:v.status};
-  if(isNew)S.res.push({id:uid(),extras:[],...data});else Object.assign(S.res.find(x=>x.id===r.id),data);
-  save();render();toast(isNew?'Rezervasyon eklendi':'Kaydedildi');
+  let obj;if(isNew){obj={id:uid(),extras:[],...data};S.res.push(obj)}else{obj=Object.assign(S.res.find(x=>x.id===r.id),data)}
+  persist('res',obj).then(ok=>ok&&toast(isNew?'Rezervasyon eklendi':'Kaydedildi'));
  });
  const f=$('form',dlg),upd=()=>{const v=Object.fromEntries(new FormData(f)),n=v.in&&v.out?Math.max(0,nights(v.in,v.out)):0,p=roomOf(v.room)?.price||0;
   $('#fn').textContent=`${n} gece × ${money(p)}`;$('#fp').textContent=money(n*p);$('#ft').textContent=money(n*p+r.extras.reduce((t,e)=>t+e.price*e.q,0))};
@@ -688,14 +787,14 @@ function resForm(r){
 function checkIn(id){const r=S.res.find(x=>x.id===id);const o=S.res.find(x=>x.id!==id&&x.room===r.room&&x.status==='iceride');
  if(o)return toast(`Oda ${r.room}'de hâlâ ${o.guest} var`);if(roomState(r.room)==='temizlik')toast(`Not: Oda ${r.room} temizlik bekliyordu`);
  if(!r.idno)return resForm(r),$('#ferr').textContent='Check-in için kimlik/pasaport no gir, durumu "İçeride" yap.';
- r.status='iceride';roomOf(r.room).clean=true;save();render();toast(`${r.guest} odaya yerleşti`)}
+ r.status='iceride';const rm=roomOf(r.room);rm.clean=true;Promise.all([persist('res',r),persist('room',rm)]).then(([a,b])=>a&&b&&toast(`${r.guest} odaya yerleşti`))}
 function checkOut(id){const r=S.res.find(x=>x.id===id),n=nights(r.in,r.out),p=roomOf(r.room).price;
  openDlg(`<h2>Check-out · Oda ${esc(r.room)}</h2><p style="margin:0 0 12px;color:var(--mute)">${esc(r.guest)} · ${dshort(r.in)} – ${dshort(r.out)}</p>
  <div class="total"><span>${n} gece × ${money(p)}</span><span class="num">${money(n*p)}</span></div>
  ${r.extras.map(e=>`<div class="total"><span>${e.q} × ${esc(e.name)} <span class="mono" style="font-size:10px">QR</span></span><span class="num">${money(e.price*e.q)}</span></div>`).join('')}
  <div class="total big"><span>Ödenecek</span><span class="num">${money(folio(r))}</span></div>
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Ödeme alındı, çıkış yap</button></div>`,
- ()=>{r.status='cikti';if(r.out>TODAY)r.out=TODAY>r.in?TODAY:r.out;roomOf(r.room).clean=false;save();render();toast(`Oda ${r.room} temizliğe düştü`)})}
+ ()=>{r.status='cikti';if(r.out>TODAY)r.out=TODAY>r.in?TODAY:r.out;const rm=roomOf(r.room);rm.clean=false;Promise.all([persist('res',r),persist('room',rm)]).then(([a,b])=>a&&b&&toast(`Oda ${r.room} temizliğe düştü`))})}
 function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'',en:'',price:0};const cats=[...new Set(S.menu.map(x=>x.cat))];
  openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
  <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
@@ -703,10 +802,10 @@ function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'
  <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
  <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div><p class="err" id="ferr"></p>
  <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
- (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);save();render();return}
+ (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);removeRow('item',m.id);return}
   const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
   const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),cat:v.cat.trim(),price:+v.price||0};
-  if(isNew)S.menu.push({id:uid(),on:true,...d});else Object.assign(S.menu.find(x=>x.id===m.id),d);save();render();toast('Menü güncellendi')})}
+  let obj;if(isNew){obj={id:uid(),on:true,sort:S.menu.length+1,...d};S.menu.push(obj)}else obj=Object.assign(S.menu.find(x=>x.id===m.id),d);persist('item',obj).then(ok=>ok&&toast('Menü güncellendi'))})}
 function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  openDlg(`<h2>${isNew?'Oda ekle':'Oda '+esc(r.no)}</h2><div class="fgrid">
  <label class="f"><span>Oda no</span><input class="txt" name="no" value="${esc(r.no)}" ${isNew?'':'readonly'}></label>
@@ -715,7 +814,8 @@ function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  f=>{const v=Object.fromEntries(new FormData(f));if(!v.no.trim()){$('#ferr').textContent='Oda no gerekli.';return false}
   if(isNew&&roomOf(v.no.trim())){$('#ferr').textContent='Bu oda zaten var.';return false}
-  if(isNew)S.rooms.push({no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true});else Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});save();render()})}
+  if(isNew&&!/^[A-Za-z0-9-]{1,10}$/.test(v.no.trim())){$('#ferr').textContent='Oda no yalnızca harf, rakam ve - içerebilir (en çok 10).';return false}
+  let obj;if(isNew){obj={no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true,sort:S.rooms.length+1};S.rooms.push(obj)}else obj=Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});persist('room',obj)})}
 
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
@@ -725,30 +825,32 @@ document.addEventListener('click',e=>{
  else if(d.edit)resForm(S.res.find(r=>r.id===d.edit));
  else if(d.ci)checkIn(d.ci);
  else if(d.co)checkOut(d.co);
- else if(d.clean){roomOf(d.clean).clean=true;save();render();toast(`Oda ${d.clean} satışa hazır`)}
- else if(d.dirty){roomOf(d.dirty).clean=false;save();render()}
+ else if(d.clean){const rm=roomOf(d.clean);rm.clean=true;persist('room',rm).then(ok=>ok&&toast(`Oda ${d.clean} satışa hazır`))}
+ else if(d.dirty){const rm=roomOf(d.dirty);rm.clean=false;persist('room',rm)}
  else if(d.editroom)roomForm(roomOf(d.editroom));
  else if('addroom' in d)roomForm();
  else if(d.rf){rf=d.rf;vRes()}
  else if('additem' in d)itemForm();
  else if(d.edititem)itemForm(item(d.edititem));
- else if('addtable' in d){S.tables.push('Masa '+(S.tables.length+1));save();render()}
+ else if('addtable' in d){const n=Math.max(0,...S.tables.map(t=>+t.code.slice(5)||0))+1,tb={code:'masa-'+n,label:'Masa '+n,sort:n};S.tables.push(tb);persist('table',tb)}
  else if(d.copyqr){const svg=qrSvg(baseUrl()+'#misafir-'+d.copyqr);navigator.clipboard?.writeText(svg).then(()=>toast('SVG panoya kopyalandı'),()=>toast('Kopyalanamadı'))}
  else if(d.adv){const o=S.orders.find(x=>x.id===d.adv);o.status=o.status==='yeni'?'hazirlaniyor':'teslim';
-  if(o.status==='teslim'&&o.src.startsWith('oda-')){const r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>{const m=item(i.id);if(m)r.extras.push({name:m.name,q:i.q,price:m.price})});o.billed=true}}
-  o.t2=Date.now();save();render();if(o.billed&&o.status==='teslim')toast('Tutar oda hesabına yazıldı')}
- else if(d.lang){lang=d.lang;guest()}
- else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(guest)}
- else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(guest)}
+  let r=null;if(o.status==='teslim'&&o.src.startsWith('oda-')&&!o.billed){r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>r.extras.push({name:iname(i),q:i.q,price:i.price??item(i.id)?.price??0}));o.billed=true}}
+  persist('order',o).then(ok=>{if(ok&&r)persist('res',r).then(k=>k&&toast('Tutar oda hesabına yazıldı'))})}
+ else if(d.lang){lang=d.lang;drawGuest()}
+ else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(drawGuest)}
+ else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(drawGuest)}
  else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
- else if('send' in d){const code=view.slice(8),note=$('#gnote')?.value.trim()||'';const o={id:uid(),src:code,items:Object.entries(cart).map(([id,q])=>({id,q})),note,t:Date.now(),status:'yeni'};
-  S.orders.push(o);save();cart={};sentId=o.id;guest();scrollTo(0,0)}
- else if('again' in d){sentId=null;guest()}
- else if(t.id==='reset'){S=seed();save();render();toast('Örnek veriler yüklendi')}
+ else if('send' in d)sendOrder(t);
+ else if('again' in d){sentId=null;gorder=null;clearInterval(gpoll);drawGuest()}
+ else if(t.id==='reset'&&!CLOUD){S=seed();save();render();toast('Örnek veriler yüklendi')}
+ else if('logout' in d)sb?.auth.signOut();
 });
-function keepScroll(fn){const y=scrollY,n=$('#gnote')?.value;fn();scrollTo(0,y);if(n&&$('#gnote'))$('#gnote').value=n}
-document.addEventListener('change',e=>{const id=e.target.dataset?.toggle;if(id){const m=item(id);m.on=e.target.checked;save();vMenu()}});
+function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y)}
+document.addEventListener('change',e=>{const id=e.target.dataset?.toggle;if(id){const m=item(id);m.on=e.target.checked;persist('item',m)}});
 setInterval(()=>{if(view==='siparisler'||view==='panel')render()},60000);
+// canlı güncelleme koparsa diye yedek: panel açıkken 30 sn'de bir tazele
+setInterval(()=>{if(CLOUD&&ready&&VIEWS[view]&&!document.hidden&&!dlg.open)loadAll()},30000);
 route();
 }
 </script>
