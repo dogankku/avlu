@@ -220,7 +220,14 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .demo-role select{min-height:38px;padding:4px 12px;font-size:14px}
 .sub-note{display:block;color:var(--mute);font-size:12px;font-weight:400}
 #print{display:none}
-@media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.src{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.14);font-size:11px;font-weight:700;margin-right:6px;flex:none}
+.bar.iceride .src{background:rgba(255,255,255,.25)}
+.alert{margin-bottom:16px;box-shadow:inset 0 0 0 1.5px #b3261e}
+.alert h2{color:#b3261e}
+.alert .list li{display:block}
+.chanadd{margin-top:14px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.explink{display:flex;gap:6px}.explink input{font-size:13px;min-height:36px;padding:6px 10px}
+@media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd .f:nth-child(3),.chanadd button{grid-column:1/-1}}
 @media (max-width:980px){.demo-role{flex-direction:row;align-items:center;margin:0 0 0 8px;flex:none}.demo-role .mono{display:none}}
 @media print{
  html,body{background:#fff!important}
@@ -445,7 +452,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
 
 /* ---------------- data ---------------- */
-const KEY='avlu-demo-v3';
+const KEY='avlu-demo-v4';
 function seed(){
  const rooms=[['101','Bahçe katı · çift',2400],['102','Bahçe katı · çift',2400],['103','Bahçe katı · üç kişilik',2900],['104','Bahçe katı · çift',2400],
   ['201','Deniz manzaralı · çift',3200],['202','Deniz manzaralı · çift',3200],['203','Aile odası · 4 kişi',3800],['204','Deniz manzaralı · balkonlu',3500]]
@@ -460,9 +467,9 @@ function seed(){
   r('Hans Becker','204',-4,0,'iceride',{nation:'DE'}),
   r('Zeynep Demir','104',-3,-1,'cikti'),
   r('Murat Öz','203',2,6,'bekliyor',{pax:4}),
-  r('Anna Rossi','102',3,7,'bekliyor',{nation:'IT'}),
+  r('Anna Rossi','102',3,7,'bekliyor',{nation:'IT',source:'booking'}),
   r('Can Polat','201',4,8,'bekliyor'),
-  r('Deniz Aksoy','202',5,9,'bekliyor'),
+  r('Deniz Aksoy','202',5,9,'bekliyor',{source:'airbnb'}),
  ];
  const M=(cat,name,en,price)=>({id:uid(),cat,name,en,price,on:true});
  const menu=[M('Kahvaltı','Serpme kahvaltı (kişi)','Turkish breakfast (per person)',450),M('Kahvaltı','Menemen','Menemen (scrambled eggs, tomato)',220),M('Kahvaltı','Sahanda sucuklu yumurta','Fried eggs with sucuk',240),
@@ -480,13 +487,13 @@ function seed(){
  res[1].extras.push({name:'Menemen',q:1,price:220});
  const P=(r,amount,method,kind,dago)=>({id:uid(),res_id:r.id,amount,method,kind,note:'',created_at:new Date(now-dago*864e5).toISOString()});
  const pay=[P(res[0],2000,'kart','kapora',20),P(res[2],1500,'havale','kapora',9),P(res[4],8000,'nakit','odeme',1),P(res[6],3000,'havale','kapora',5)];
- return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,base:''};
+ return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],base:''};
 }
 /* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
 const CFG=window.AVLU_CONFIG||{};
 const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 const CLOUD=!!sb;
-const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],base:''});
+const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],base:''});
 let session=null,ready=!CLOUD,staffDenied=false;
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}return seed()}
 /* roller: yonetici her şey; resepsiyon rezervasyon+ödeme; mutfak sipariş+menü (misafir bilgisi görmez) */
@@ -504,6 +511,7 @@ const MAP={
  // extras yalnızca ilk kayıtta yazılır; sonrasını veritabanı (oda siparişi tetikleyicisi) yönetir
  res:{t:'reservations',k:'id',to:(r,isNew)=>({id:r.id,guest:r.guest,phone:r.phone||'',idno:r.idno||'',nation:r.nation||'',room:r.room,check_in:r.in,check_out:r.out,pax:r.pax,status:r.status,note:r.note||'',...(isNew?{extras:r.extras||[]}:{})}),
   from:r=>{const {payments,...x}=r;return {...x,in:r.check_in,out:r.check_out,extras:r.extras||[]}}},
+ chan:{t:'channels',k:'id',to:c=>({id:c.id,room:c.room,kind:c.kind,url:c.url,active:c.active!==false}),from:c=>c},
  pay:{t:'payments',k:'id',to:p=>({id:p.id,res_id:p.res_id,amount:p.amount,method:p.method,kind:p.kind,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
  item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
  table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
@@ -522,11 +530,11 @@ async function loadAll(){
  if(!CLOUD||!session)return;
  const since=addD(TODAY,-3),q=t=>sb.from(t).select('*');
  const rs=await Promise.all([q('settings'),q('rooms').order('sort').order('no'),sb.from('reservations').select('*,payments(*)').gte('check_out',addD(TODAY,-60)).order('check_in'),
-  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at')]);
+  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at'),q('channels').order('created_at')]);
  const bad=rs.find(x=>x.error);if(bad){toast('Veri alınamadı: '+bad.error.message);return}
- const [st,rm,re,mi,se,or]=rs.map(x=>x.data);
+ const [st,rm,re,mi,se,or,ch]=rs.map(x=>x.data);
  const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1;
- S={v:3,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),orders:or.map(MAP.order.from)};
+ S={v:3,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),channels:ch,orders:or.map(MAP.order.from)};
  ready=true;const now=S.orders.filter(o=>o.status==='yeni').length;
  if(before>=0&&now>before)beep();
  const typing=document.activeElement&&$('#view').contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
@@ -548,6 +556,8 @@ const roomState=no=>inHouse(no)?'dolu':roomOf(no).clean?'bos':'temizlik';
 const stLabel={dolu:'Dolu',bos:'Boş',temizlik:'Temizlik bekliyor'};
 const resLabel={bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı',iptal:'İptal',gelmedi:'Gelmedi'};
 const ACT=s=>s==='bekliyor'||s==='iceride';
+const SRC={booking:'Booking.com',airbnb:'Airbnb',diger:'Diğer'},SRC1={booking:'B',airbnb:'A',diger:'K'};
+const srcTag=r=>r.source&&r.source!=='direkt'?`<span class="src" title="${SRC[r.source]}">${SRC1[r.source]}</span>`:'';
 const METHOD={nakit:'Nakit',kart:'Kart',havale:'Havale / EFT',diger:'Diğer'},PKIND={kapora:'Kapora',odeme:'Ödeme',iade:'İade'};
 const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables.find(t=>t.code===s)?.label||'Masa');
 const item=id=>S.menu.find(m=>m.id===id);
@@ -657,7 +667,7 @@ function vToday(){
  const arr=S.res.filter(r=>r.in===TODAY&&r.status==='bekliyor'), dep=S.res.filter(r=>r.out<=TODAY&&r.status==='iceride');
  const dirty=S.rooms.filter(r=>roomState(r.no)==='temizlik'), open=S.orders.filter(o=>o.status!=='teslim');
  const d=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
- V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
+ V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+chanAlerts()+`
  <div class="stats">
   <div class="card stat"><span class="mono">Doluluk</span><b>%${S.rooms.length?Math.round(occ/S.rooms.length*100):0}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
   <div class="card stat"><span class="mono">Giriş</span><b>${arr.length}</b><span class="sub">bugün gelecek</span></div>
@@ -680,7 +690,7 @@ function vCal(){
   const cells=days.map((d,i)=>`<button class="c${d===TODAY?' today':''}" style="grid-column:${i+1}" data-cell="${esc(rm.no)}|${d}" aria-label="Oda ${esc(rm.no)}, ${dshort(d)}: yeni rezervasyon"></button>`).join('');
   const bars=S.res.filter(r=>r.room===rm.no&&r.status!=='iptal'&&r.status!=='gelmedi'&&r.in<end&&r.out>start).map(r=>{
    const a=Math.max(0,nights(start,r.in)),b=Math.min(DAYS,nights(start,r.out));
-   return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}">${esc(r.guest)}</button>`}).join('');
+   return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}">${srcTag(r)}${esc(r.guest)}</button>`}).join('');
   return `<div class="rl"><b>${esc(rm.no)}</b><span>${esc(rm.type)}</span></div><div class="calrow">${cells}${bars}</div>`}).join('');
  V().innerHTML=head(dshort(start)+' – '+dshort(addD(end,-1)),'Takvim',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+
  `<div class="cal"><div class="calg" style="--n:${DAYS}"><div class="h"></div>${hd}${rows}</div></div>
@@ -703,7 +713,7 @@ function vRes(){
  <div class="tools"><div class="seg" role="group" aria-label="Duruma göre">${[['hepsi','Hepsi'],['bekliyor','Gelecek'],['iceride','İçeride'],['cikti','Çıktı'],['iptal','İptal / gelmedi']].map(([k,l])=>`<button aria-pressed="${rf===k}" data-rf="${k}">${l}</button>`).join('')}</div>
  <input class="txt" id="rq" type="search" placeholder="Misafir ya da oda ara" value="${esc(rq)}" style="max-width:280px" aria-label="Ara"></div>
  <div class="card" style="padding:8px 18px"><table class="tbl stack"><thead><tr><th>Misafir</th><th>Oda</th><th>Tarih</th><th>Durum</th><th class="r">Hesap</th><th class="r"></th></tr></thead><tbody>
- ${list.map(r=>`<tr><td><b>${esc(r.guest)}</b><br><span style="color:var(--mute);font-size:13px">${esc(r.nation)} · ${r.pax} kişi</span></td><td>${esc(r.room)}</td><td style="white-space:nowrap">${dshort(r.in)} – ${dshort(r.out)} <span style="color:var(--mute)">(${nights(r.in,r.out)} gece)</span></td>
+ ${list.map(r=>`<tr><td><b>${esc(r.guest)}</b><br><span style="color:var(--mute);font-size:13px">${esc(r.nation)} · ${r.pax} kişi${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}</span></td><td>${esc(r.room)}</td><td style="white-space:nowrap">${dshort(r.in)} – ${dshort(r.out)} <span style="color:var(--mute)">(${nights(r.in,r.out)} gece)</span></td>
  <td><span class="chip ${r.status}">${resLabel[r.status]}</span></td><td class="r num">${money(folio(r))}${(()=>{const b=balance(r),pd=paid(r);return ACT(r.status)||r.status==='cikti'?(b>0?`<span class="sub-note bal due">Kalan ${money(b)}</span>`:pd>0?'<span class="sub-note">Ödendi</span>':''):pd>0?`<span class="sub-note">Alıkonan ${money(pd)}</span>`:''})()}</td>
  <td class="r"><div class="acts">${r.status==='bekliyor'?`<button class="pill sm pri" data-ci="${r.id}">Check-in</button>`:r.status==='iceride'?`<button class="pill sm" data-co="${r.id}">Check-out</button>`:''}<button class="pill sm ghost" data-edit="${r.id}">Aç</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Kayıt yok.</td></tr>'}
  </tbody></table></div>`;
@@ -738,10 +748,44 @@ function vSettings(){
  <label class="f" style="margin-top:12px"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(S.taxinfo||'')}"></label>
  <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres (boşsa bu sayfanın adresi)</span><input class="txt" name="base" value="${esc(S.base||'')}" placeholder="${esc(location.href.split('#')[0])}"></label>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>
- <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>`;
+ <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${chanCard()}`;
+ $('#chanadd').onsubmit=addChannel;
  $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
   Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
  if(CLOUD)loadStaff()}
+const expUrl=no=>CLOUD?`${CFG.url}/functions/v1/kanal?oda=${encodeURIComponent(no)}&t=${roomOf(no)?.ical_token||''}`:'';
+function chanCard(){
+ return `<div class="card" style="margin-top:16px"><div class="head" style="margin:0 0 8px;align-items:center"><h2 style="margin:0">Kanallar: Booking.com ve Airbnb</h2>${CLOUD?'<button class="pill pri" data-syncnow type="button">Şimdi senkronize et</button>':''}</div>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 8px">Takvimler iki yönlü bağlanır (iCal). <b>Avlu'dan kanala:</b> odanın linkini kopyala; Booking.com'da extranet'teki takvim senkronizasyonu (iCal içe aktarma) bölümüne, Airbnb'de ilanın Takvim → Müsaitlik → "Takvimleri bağla / başka bir takvimi içe aktar" bölümüne yapıştır. <b>Kanaldan Avlu'ya:</b> kanalın verdiği "takvimi dışa aktar" linkini aşağıdan ekle.</p>
+ <p class="sample" style="margin:0 0 14px">Senkron 15 dakikada bir kendiliğinden çalışır. Kanallar da Avlu linkini kendi aralıklarıyla (genelde birkaç saatte bir) okur; aradaki kısa sürede çift rezervasyon riski tamamen sıfırlanamaz. Çakışma olursa Bugün ekranında uyarı çıkar.</p>
+ ${CLOUD?'':'<p class="sample" style="margin:0 0 14px;color:#b3261e">Kanal senkronu Supabase bağlıyken çalışır; demo modunda yalnızca görünümü gösterir.</p>'}
+ <table class="tbl stack"><thead><tr><th>Oda</th><th>Avlu takvim linki (kanala verilecek)</th><th>Kanaldan alınan takvimler</th></tr></thead><tbody>
+ ${S.rooms.map(r=>{const chs=(S.channels||[]).filter(c=>c.room===r.no);return `<tr><td><b>${esc(r.no)}</b></td>
+ <td>${CLOUD?`<div class="explink"><input class="txt" readonly value="${esc(expUrl(r.no))}" aria-label="Oda ${esc(r.no)} takvim linki"><button class="pill sm" data-copy="${esc(expUrl(r.no))}" type="button">Kopyala</button></div>`:'<span style="color:var(--mute)">Supabase bağlıyken</span>'}</td>
+ <td>${chs.map(c=>`<div class="payrow"><span><b>${SRC[c.kind]}</b> · ${c.last_sync?ago(Date.parse(c.last_sync)):'henüz okunmadı'}${c.last_status&&c.last_status!=='ok'?` · <span class="bal due">${esc(c.last_status)}</span>`:''}${c.last_status==='ok'?` · ${+(c.last_summary?.events)||0} kayıt`:''}${(c.last_conflicts||[]).length?` · <span class="bal due">${c.last_conflicts.length} çakışma</span>`:''}</span><button class="pill sm ghost" data-chdel="${esc(c.id)}" type="button">Kaldır</button></div>`).join('')||'<span style="color:var(--mute)">Yok</span>'}</td></tr>`}).join('')}
+ </tbody></table>
+ <form id="chanadd" class="chanadd" novalidate>
+ <label class="f"><span>Oda</span><select class="txt" name="room">${S.rooms.map(r=>opt(r.no,r.no)).join('')}</select></label>
+ <label class="f"><span>Kanal</span>${sel('kind',SRC,'booking')}</label>
+ <label class="f"><span>Kanalın iCal linki</span><input class="txt" name="url" inputmode="url" autocomplete="off" placeholder="https://…"></label>
+ <button class="pill" ${CLOUD?'':'disabled'}>Ekle</button></form><p class="err" id="cherr"></p></div>`}
+function chanAlerts(){
+ if(!can('res'))return '';
+ const items=(S.channels||[]).flatMap(c=>[
+  ...(c.last_conflicts||[]).map(x=>`<b>Oda ${esc(c.room)}:</b> ${SRC[c.kind]} kaynaklı ${dshort(x.ci)}–${dshort(x.co)} rezervasyonu${x.with?`, ${esc(x.with.guest)} (${dshort(x.with.ci)}–${dshort(x.with.co)}) ile`:''} çakışıyor. Avlu'ya alınmadı.`),
+  ...(String(c.last_status||'').startsWith('Hata')?[`<b>Oda ${esc(c.room)}:</b> ${SRC[c.kind]} takvimi okunamadı (${esc(c.last_status.slice(6))}).`]:[])]);
+ return items.length?`<div class="card alert" role="alert"><h2>Kanal uyarısı</h2><ul class="list">${items.map(t=>`<li>${t}</li>`).join('')}</ul><p class="sample" style="margin-top:6px">Çakışan misafirlerden birini başka odaya al ya da kanalda tarihi kapat. Ayrıntı: <a href="#ayarlar">Ayarlar → Kanallar</a></p></div>`:''}
+async function addChannel(e){e.preventDefault();if(!CLOUD)return;const v=Object.fromEntries(new FormData(e.target)),err=$('#cherr'),url=v.url.trim();
+ if(!/^https:\/\/\S+$/.test(url)){err.textContent='Kanalın verdiği https:// ile başlayan iCal linkini yapıştır.';return}
+ if((S.channels||[]).some(c=>c.url===url&&c.room===v.room)){err.textContent='Bu link bu oda için zaten ekli.';return}
+ const c={id:uid(),room:v.room,kind:v.kind,url,active:true,last_sync:null,last_status:'',last_summary:{},last_conflicts:[]};S.channels.push(c);
+ if(await persist('chan',c,true)){toast('Kanal eklendi, takvim okunuyor…');syncNow(c.id)}}
+async function syncNow(channelId){
+ const {data,error}=await sb.functions.invoke('kanal',{body:channelId?{action:'sync',channel_id:channelId}:{action:'sync'}});
+ if(error){toast('Senkron yapılamadı: '+(error.message||'bağlantı hatası'));return}
+ const rs=data?.results||[],t=k=>rs.reduce((a,r)=>a+(+r[k]||0),0),bad=rs.filter(r=>r.error).length;
+ toast(rs.length?`${t('added')} yeni, ${t('updated')} güncellenen, ${t('removed')} iptal${t('conflicts')?`, ${t('conflicts')} çakışma`:''}${bad?`, ${bad} kanal okunamadı`:''}`:'Ekli kanal yok');
+ loadAll()}
 const roleHelp='<p class="sample" style="margin-top:12px"><b>Resepsiyon:</b> rezervasyon, check-in/out, ödeme, siparişler. <b>Mutfak:</b> siparişler ve menü; misafir ve ödeme bilgilerini göremez. <b>Yönetici:</b> hepsi, ayrıca silme, oda ve fiyat, ayarlar, personel.</p>';
 const staffErr=e=>/no_user/.test(e.message)?'Bu e-postayla açılmış hesap yok. Kişi önce giriş ekranından "Hesap oluştur" ile kaydolmalı.':/last_admin/.test(e.message)?'Son yöneticinin rolü değiştirilemez.':/self/.test(e.message)?'Kendini çıkaramazsın.':/forbidden/.test(e.message)?'Bunun için yönetici olmalısın.':'Yapılamadı: '+e.message;
 async function loadStaff(){
@@ -828,7 +872,7 @@ const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selec
 
 function resForm(r){
  const isNew=!r;r=r||{guest:'',phone:'',idno:'',nation:'TC',room:S.rooms[0].no,in:TODAY,out:addD(TODAY,1),pax:2,note:'',status:'bekliyor',extras:[]};
- openDlg(`<h2>${isNew?'Yeni rezervasyon':esc(r.guest)}</h2>
+ openDlg(`<h2>${isNew?'Yeni rezervasyon':esc(r.guest)}</h2>${!isNew&&r.source&&r.source!=='direkt'?`<p class="sample" style="margin:-10px 0 14px">${SRC[r.source]} üzerinden geldi. Tarihleri kanal belirler; misafir adı ve bilgilerini buradan tamamlayabilirsin.</p>`:''}
  <div class="fgrid">
   <label class="f full"><span>Misafir adı soyadı</span><input class="txt" name="guest" required value="${esc(r.guest)}" autocomplete="off"></label>
   <label class="f"><span>Telefon</span><input class="txt" name="phone" type="tel" value="${esc(r.phone)}"></label>
@@ -963,6 +1007,11 @@ document.addEventListener('click',e=>{
  else if('again' in d){sentId=null;gorder=null;clearInterval(gpoll);drawGuest()}
  else if(t.id==='reset'&&!CLOUD){S=seed();save();render();toast('Örnek veriler yüklendi')}
  else if('logout' in d)sb?.auth.signOut();
+ else if(d.copy!==undefined){const txt=d.copy;(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Link kopyalandı'),()=>{const i=t.previousElementSibling;if(i&&i.select){i.select();toast('Link seçildi, kopyala (Ctrl+C)')}})}
+ else if('syncnow' in d){t.disabled=true;syncNow().finally(()=>{t.disabled=false})}
+ else if(d.chdel){const c=(S.channels||[]).find(x=>x.id===d.chdel);if(!c)return;
+  openDlg(`<h2>Kanalı kaldır</h2><p>Oda ${esc(c.room)} için ${SRC[c.kind]} takvimi artık okunmayacak. Bu kanaldan daha önce gelen rezervasyonlar silinmez, olduğu gibi kalır.</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaldır</button></div>`,
+   ()=>{S.channels=S.channels.filter(x=>x.id!==c.id);removeRow('chan',c.id).then(ok=>ok&&toast('Kanal kaldırıldı'))})}
  else if(d.sdel){const uidv=d.sdel,mail=d.semail;openDlg(`<h2>Personeli çıkar</h2><p>${esc(mail)} artık panele giremeyecek. Hesabı silinmez; istersen sonra yeniden ekleyebilirsin.</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Çıkar</button></div>`,
   ()=>{sb.rpc('staff_remove',{p_user:uidv}).then(({error})=>{toast(error?staffErr(error):'Personel çıkarıldı');loadStaff()})})}
 });
