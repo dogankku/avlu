@@ -44,7 +44,7 @@ async function exportIcs(u: URL) {
   const rows = await sql`
     select id, to_char(check_in, 'YYYYMMDD') s, to_char(check_out, 'YYYYMMDD') e
     from public.reservations
-    where room = ${oda} and status in ('bekliyor', 'iceride') and check_out >= current_date - 30
+    where room = ${oda} and status in ('talep', 'bekliyor', 'iceride') and check_out >= current_date - 30
     order by check_in`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Avlu//Pansiyon//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:Avlu Oda ${oda}`];
@@ -120,7 +120,7 @@ async function overlapWith(room: string, ci: string, co: string) {
   const [o] = await sql`
     select guest, source, to_char(check_in, 'YYYY-MM-DD') ci, to_char(check_out, 'YYYY-MM-DD') co
     from public.reservations
-    where room = ${room} and status in ('bekliyor', 'iceride') and daterange(check_in, check_out) && daterange(${ci}::date, ${co}::date)
+    where room = ${room} and status in ('talep', 'bekliyor', 'iceride') and daterange(check_in, check_out) && daterange(${ci}::date, ${co}::date)
     limit 1`;
   return o ?? null;
 }
@@ -175,7 +175,7 @@ async function syncOne(c: any) {
     // yankı: aynı oda, aynı tarihler zaten başka kaynaktan var
     const [same] = await sql`
       select 1 from public.reservations
-      where room = ${c.room} and check_in = ${ci} and check_out = ${co} and status in ('bekliyor', 'iceride')`;
+      where room = ${c.room} and check_in = ${ci} and check_out = ${co} and status in ('talep', 'bekliyor', 'iceride')`;
     if (same) { s.echo++; continue; }
 
     try {

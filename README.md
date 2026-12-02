@@ -12,15 +12,19 @@ Küçük pansiyonlar için tarayıcıda çalışan ön büro ve QR sipariş uygu
 |---|---|
 | `#giris` | Tanıtım sayfası, kaydırınca çizilen "misafirin yolu" |
 | `#panel` | Bugün: doluluk, giriş/çıkış, temizlik, açık siparişler |
-| `#takvim` | 14 günlük oda × gün takvimi, boş hücreden rezervasyon |
+| `#takvim` | 14 günlük oda × gün takvimi, boş hücreden rezervasyon, çubuğu sürükleyip başka oda / tarihe taşıma |
 | `#odalar` | Oda durumu (dolu / boş / temizlik), fiyat |
-| `#rezervasyonlar` | Liste, arama, check-in (kimlik no), check-out (hesap) |
-| `#menu-qr` | Menü yönetimi (TR/EN), her oda ve masa için QR kodu |
-| `#siparisler` | Mutfak panosu: yeni → hazırlanıyor → teslim |
+| `#rezervasyonlar` | Liste, arama, online talepleri onaylama, check-in (KBS bilgileri, refakatçiler), check-out (hesap), fatura bilgisi, WhatsApp mesajları |
+| `#misafirler` | Misafir geçmişi: tekrar gelenler, harcama, VIP, not, yaklaşan doğum günleri |
+| `#kbs` | KBS'ye bildirilecek giriş ve çıkışlar (her kişi ayrı), CSV / yazdır, "bildirildi" işareti |
+| `#menu-qr` | Menü yönetimi (TR/EN/DE/RU), her oda ve masa için QR kodu |
+| `#siparisler` | Mutfak panosu: yeni → hazırlanıyor → teslim; 80 mm mutfak fişi, isteğe bağlı otomatik yazdırma |
 | `#masalar` | Masa adisyonları: açık hesaplar, ödeme al (nakit/kart), eşit ya da kalem kalem böl, ikram, kapat, yazdır; garson çağrıları |
 | `#fiyatlar` | Sezon / hafta sonu / oda bazlı fiyat kuralları, 14 günlük fiyat önizlemesi (yönetici) |
 | `#raporlar` | Aylık doluluk, konaklama geliri, ortalama gecelik fiyat, oda başı gelir, kanal dağılımı, tahsilat, QR satışları, CSV (yönetici) |
-| `#misafir-oda-201`, `#misafir-masa-1` | Misafirin QR ile açtığı menü |
+| `#faturalar` | Ay ay çıkışlar; matrah, KDV ve konaklama vergisi ayrımı; e-Arşiv entegratörüne aktarım CSV'si (yönetici) |
+| `#misafir-oda-201`, `#misafir-masa-1` | Misafirin QR ile açtığı menü (TR/EN/DE/RU), altta aydınlatma metni |
+| `#rezervasyon` | Herkese açık online rezervasyon sayfası: müsaitlik, fiyat, talep (Ayarlar'dan açılır) |
 
 Odadan gelen sipariş teslim edilince tutarı misafirin oda hesabına yazılır, check-out'ta gece ücretiyle birlikte görünür.
 
@@ -97,9 +101,27 @@ Demo: `?demo&plan=menu`, `?demo&plan=pansiyon`, `?demo&plan=pro` ya da paneldeki
 4. Bir masa QR'ından küçük bir sipariş verip sağlayıcının test kartıyla öde; panelde "Kartla ödendi" etiketini gör.
 5. Ancak bundan sonra test modunu kapat.
 
+## KVKK, KBS ve fatura
+
+- **Aydınlatma metni:** Ayarlar → KVKK. Boşsa işletme bilgileriyle doldurulan şablon kullanılır; misafir menüsünde, online rezervasyonda ve imzalı yazdırılan formda çıkar. Şablon bir başlangıçtır, hukukçuya kontrol ettirilmeli.
+- **Açık rıza:** Rezervasyonda "aydınlatma iletildi" ve "kampanya mesajı rızası" ayrı işaretlenir. WhatsApp'ta kampanya şablonu yalnızca rıza verenlerde açılır. Toplu ticari ileti göndermeden önce İYS kaydı gerekir.
+- **Saklama süresi:** Ayarlar'daki süre (varsayılan 36 ay) dolan konaklamalarda "Süresi dolanları anonimleştir" kişisel veriyi siler; tutarlar raporlar için kalır, faturası kesilmiş kayıtların fatura bilgisi korunur (VUK).
+- **KBS:** Avlu Emniyet/Jandarma KBS'ye bağlanmaz. Check-in için kimlik no, yabancıda doğum tarihi ve cinsiyet, odadaki diğer kişilerin bilgisi istenir; KBS ekranı bildirilecek herkesi listeler, girdikten sonra "Bildirildi" işaretlenir.
+- **Fatura:** Avlu fatura kesmez. Faturalar ekranı vergiler dahil fiyatlardan matrahı ayırır (geceleme KDV %10, yiyecek %10, konaklama vergisi; 1 Mayıs – 31 Aralık 2026 geceleri için %1) ve entegratöre aktarım CSV'si verir. Fatura no rezervasyona yazılınca liste kapanır.
+
+## Online rezervasyon
+
+Ayarlar → Online rezervasyon'dan açılır; adres `…/?p=<kısa-ad>#rezervasyon`. Misafir tarih ve kişi seçer, aynı tipteki boş odalar tek kartta fiyatıyla görünür (fiyat sunucuda kurallardan hesaplanır). Talep odayı tutar ve panelde "Onay bekleyen online talepler"e düşer; onaylayınca WhatsApp/e-posta ile bildirilir, reddedilince oda açılır. Kötüye kullanıma karşı aynı numaradan günde 3, toplamda saatte 20 talep sınırı vardır. Odaların kişi kapasitesi Odalar → Düzenle'den girilir.
+
+## Telefona kurulum (PWA)
+
+Panel tarayıcıda "Ana ekrana ekle" ile uygulama gibi kurulur; açılınca en son kullanılan işletmeye döner. Uygulama kabuğu önbellekte tutulur, bu yüzden zayıf bağlantıda da açılır; veriler ve siparişler için internet gerekir.
+
 ## Bilinen sınırlar
 
-- Fatura / e-Arşiv ve KBS bildirimi henüz yok.
+- e-Arşiv faturası ve KBS bildirimi doğrudan gönderilmez; Avlu listeyi hazırlar, gönderim entegratör / KBS ekranından yapılır.
+- Misafirler ekranındaki eşleştirme telefon numarasının son 10 hanesine (telefon yoksa ada) göre yapılır.
+- Ürün seçenekleri (porsiyon, şekerli/şekersiz) ve menü fotoğrafları henüz yok.
 - iCal senkronu anlık değildir: Avlu 15 dakikada bir, kanallar kendi aralıklarıyla okur. Fiyat ve müsaitlik aktarımı (gerçek kanal yöneticisi API'si) yoktur; kanaldan gelen kayıtlarda misafir adı genelde bulunmaz.
 - Tek pansiyon içindir; birden çok işletme (abonelik) için tablolara `hotel_id` eklenmesi gerekir.
 - Online ödemede iade/iptal panelden yapılmaz; sağlayıcının kendi panelinden yapılır.

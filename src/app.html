@@ -5,6 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avlu · Pansiyon ve QR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -253,10 +257,17 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .explink{display:flex;gap:6px}.explink input{font-size:13px;min-height:36px;padding:6px 10px}
 @media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd .f:nth-child(3),.chanadd button{grid-column:1/-1}}
 @media (max-width:980px){.demo-role{flex-direction:row;align-items:center;margin:0 0 0 8px;flex:none}.demo-role .mono{display:none}}
+@page ticket{size:80mm 200mm;margin:3mm}
 @media print{
  html,body{background:#fff!important}
  body>*:not(#print){display:none!important}
  #print{display:block;color:#000;font:11pt/1.45 'Inter',Arial,sans-serif}
+ .tk{page:ticket;width:72mm;font:11pt/1.35 'JetBrains Mono',ui-monospace,monospace}
+ .tk .tkh{display:block;font-size:20pt;line-height:1.1}
+ .tk hr{border:0;border-top:1px dashed #000;margin:6px 0}
+ .tk .tkl{display:flex;justify-content:space-between;gap:8px}.tk .tkl b{margin-right:6px}
+ .tk .tkn{font-weight:700}
+ .kv p{margin:0 0 8px;font-size:10pt}
  .pf header{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:16px}
  .pf table{width:100%;border-collapse:collapse;margin-bottom:16px}
  .pf .pt td{padding:4px 8px 4px 0}.pf .pt td:nth-child(odd){color:#555;width:14%}
@@ -403,6 +414,53 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
  .plan{padding:26px 22px}
 }
 
+
+/* ---------- v10 ---------- */
+.bar.talep{background:repeating-linear-gradient(135deg,var(--card) 0 6px,color-mix(in srgb,var(--accent) 14%,var(--card)) 6px 12px);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.calrow .bar{touch-action:none}
+.calrow .bar.dragging{z-index:5;cursor:grabbing;box-shadow:0 14px 30px -10px rgba(15,42,61,.5),inset 0 0 0 1.5px var(--accent);opacity:.92;transition:none}
+.calrow .c.drop{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.calrow .c.drop.bad{background:rgba(179,38,30,.16)}
+.chip.talep{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.chip.vip{background:var(--night);color:var(--sky)}
+.band-alert{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--accent) 9%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.card.talep{margin-bottom:16px;box-shadow:inset 0 0 0 1.5px var(--accent),var(--lift)}
+.card.talep .acts{display:flex;gap:6px}
+.fsec{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.fsec summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.fsec summary::-webkit-details-marker{display:none}
+.fsec summary::before{content:'+';display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--card2);font-weight:500}
+.fsec[open] summary::before{content:'−'}
+.fsec .sample{font-weight:400;margin:0}
+.comp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.fsec .pill{margin-top:10px}
+.consent{margin-top:14px;display:grid;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.chk.sm{font-size:14px;align-items:center;color:var(--mute)}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tkbtn{margin-top:8px}
+.walinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.walinks .sample{margin:0 4px 0 0}
+.copyrow{display:flex;gap:6px}.copyrow .txt{flex:1;min-width:0}
+.privacy{margin-top:20px;font-size:14px;color:var(--mute)}
+.privacy summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.privacy .ptext{margin-top:8px;max-height:300px;overflow:auto;padding:12px 14px;border-radius:12px;background:var(--card);line-height:1.55}
+.privacy .ptext p{margin:0 0 10px}
+.tbl tr.sub td{color:var(--mute);border-top:0}
+.bk h1{margin-bottom:8px}
+.bkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:18px 0 6px}
+.bkf .pill{grid-column:1/-1}.bkf .txt{height:48px}
+.bklist{display:grid;gap:10px;margin:14px 0}
+.bkroom{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 20px}
+.bkroom h3{margin:0;font-size:17px}
+.bkroom .r{display:grid;justify-items:end;gap:4px;text-align:right}
+.bkroom .r b{font-size:22px}
+.bkroom.on{box-shadow:inset 0 0 0 2px var(--accent),var(--lift)}
+.bkform{margin:6px 0 24px}
+.bkform h2{font-size:22px;margin:0 0 14px}
+.bkform .chk{margin-top:12px}
+@media (max-width:600px){.bkf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bkf label:nth-child(3){grid-column:1/-1}.bkroom{flex-direction:column;align-items:stretch}.bkroom .r{justify-items:start;text-align:left}}
 @media (prefers-reduced-motion:reduce){
  .js [data-reveal]{opacity:1;transform:none;transition:none}
  *{animation:none!important;transition:none!important}
@@ -512,7 +570,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 <section class="band">
  <div class="mono" data-reveal>QR tarafı</div>
  <h2 data-reveal>Menü masada, sipariş <span class="serif">mutfakta.</span></h2>
- <p class="intro" data-reveal>Her oda ve masa için ayrı bir QR. Misafir uygulama indirmez, telefonun kamerasıyla okutur, Türkçe ya da İngilizce menüden seçer.</p>
+ <p class="intro" data-reveal>Her oda ve masa için ayrı bir QR. Misafir uygulama indirmez, telefonun kamerasıyla okutur; menüyü Türkçe, İngilizce, Almanca ya da Rusça okur.</p>
  <div class="split">
   <div class="card" data-reveal>
    <div class="phone" aria-label="Misafir menüsü örneği">
@@ -552,8 +610,8 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
    <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 8.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
    <a class="pill" href="?demo&amp;plan=menu#siparisler">Menü planını dene</a>
    <ul>
-    <li>QR menü, Türkçe ve İngilizce</li>
-    <li>Mutfak panosu, anlık sipariş</li>
+    <li>QR menü: Türkçe, İngilizce, Almanca, Rusça</li>
+    <li>Mutfak panosu ve otomatik mutfak fişi</li>
     <li>Masa adisyonu ve hesap bölme</li>
     <li>Garson çağır, hesap iste</li>
     <li>3 personel hesabı</li>
@@ -572,6 +630,9 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
     <li>Check-in, check-out, hesap dökümü</li>
     <li>Odadan QR sipariş, oda hesabına</li>
     <li>Sezon ve hafta sonu fiyatları</li>
+    <li>Komisyonsuz online rezervasyon sayfası</li>
+    <li>KBS listesi, misafir geçmişi, WhatsApp mesajları</li>
+    <li>e-Arşiv'e aktarım listesi, KVKK araçları</li>
     <li>Aylık raporlar, CSV</li>
     <li>8 personel hesabı</li>
    </ul>
@@ -615,7 +676,9 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   <a class="tab" href="#panel" data-need="res" data-feat="pms">Bugün</a>
   <a class="tab" href="#takvim" data-need="res" data-feat="pms">Takvim</a>
   <a class="tab" href="#odalar" data-need="res" data-feat="pms">Odalar</a>
-  <a class="tab" href="#rezervasyonlar" data-need="res" data-feat="pms">Rezervasyonlar</a>
+  <a class="tab" href="#rezervasyonlar" data-need="res" data-feat="pms">Rezervasyonlar <span class="badge" id="rbadge" hidden>0</span></a>
+  <a class="tab" href="#misafirler" data-need="res" data-feat="pms">Misafirler</a>
+  <a class="tab" href="#kbs" data-need="res" data-feat="pms">KBS bildirimi <span class="badge" id="kbadge" hidden>0</span></a>
   <a class="tab" href="#fiyatlar" data-need="admin" data-feat="pms">Fiyatlar</a>
   <div class="grp">Restoran</div>
   <a class="tab" href="#menu-qr">Menü ve QR</a>
@@ -623,6 +686,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   <a class="tab" href="#masalar">Masalar <span class="badge" id="cbadge" hidden>0</span></a>
   <div class="grp">Yönetim</div>
   <a class="tab" href="#raporlar" data-need="admin" data-feat="rapor">Raporlar</a>
+  <a class="tab" href="#faturalar" data-need="admin" data-feat="rapor">Faturalar</a>
   <a class="tab" href="#ayarlar" data-need="admin">Ayarlar</a>
   <label class="demo-role" id="drole-wrap" hidden><span class="mono" style="font-size:10px">Demo rolü</span><select class="txt" id="drole" aria-label="Demo rolü"><option value="yonetici">Yönetici</option><option value="resepsiyon">Resepsiyon</option><option value="mutfak">Mutfak</option></select></label>
   <label class="demo-role" id="dplan-wrap" hidden><span class="mono" style="font-size:10px">Demo planı</span><select class="txt" id="dplan" aria-label="Demo planı"><option value="menu">Menü</option><option value="pansiyon">Pansiyon</option><option value="pro">Pro</option></select></label>
@@ -644,6 +708,9 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 <script>/*@QR@*/</script>
 <script>
 {
+/* ana ekrana eklenen uygulama: son açılan işletmeye dön */
+{const q=new URLSearchParams(location.search);if(q.get('kaynak')==='uygulama'){let s='';try{s=localStorage.getItem('avlu-last-q')||''}catch(_){}location.replace(location.pathname+s+(s?'#panel':''))}}
+if('serviceWorker' in navigator&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---------------- helpers ---------------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -661,7 +728,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
 
 /* ---------------- data ---------------- */
-const KEY='avlu-demo-v6';
+const KEY='avlu-demo-v7';
 function demoRates(){const y=new Date().getFullYear(),c=new Date().toISOString();return [
   {id:uid(),name:'Hafta sonu',date_from:`${y}-01-01`,date_to:`${y+1}-12-31`,room:null,weekdays:[5,6],mode:'yuzde',value:15,priority:0,created_at:c},
   {id:uid(),name:'Yaz sezonu',date_from:`${y+1}-06-15`,date_to:`${y+1}-09-15`,room:null,weekdays:null,mode:'yuzde',value:40,priority:1,created_at:c},
@@ -669,20 +736,22 @@ function demoRates(){const y=new Date().getFullYear(),c=new Date().toISOString()
 function seed(){
  const rooms=[['101','Bahçe katı · çift',2400],['102','Bahçe katı · çift',2400],['103','Bahçe katı · üç kişilik',2900],['104','Bahçe katı · çift',2400],
   ['201','Deniz manzaralı · çift',3200],['202','Deniz manzaralı · çift',3200],['203','Aile odası · 4 kişi',3800],['204','Deniz manzaralı · balkonlu',3500]]
-  .map(([no,type,price])=>({no,type,price,clean:true}));
+  .map(([no,type,price])=>({no,type,price,clean:true,cap:/üç/.test(type)?3:/Aile/.test(type)?4:2}));
  rooms[3].clean=false;
- const r=(guest,room,a,b,status,extra={})=>({id:uid(),guest,phone:'0532 000 00 00',idno:'',nation:'TC',room,in:addD(TODAY,a),out:addD(TODAY,b),pax:2,status,note:'',extras:[],...extra});
+ let ph=10;const r=(guest,room,a,b,status,extra={})=>({id:uid(),guest,phone:'0532 000 00 '+(ph++),idno:'',nation:'TC',room,in:addD(TODAY,a),out:addD(TODAY,b),pax:2,status,note:'',extras:[],...extra});
  const res=[
-  r('Elif Yılmaz','201',-2,2,'iceride',{extras:[{name:'Serpme kahvaltı',q:2,price:450}]}),
-  r('Mark Jensen','202',-1,3,'iceride',{nation:'DK'}),
+  r('Elif Yılmaz','201',-2,2,'iceride',{extras:[{name:'Serpme kahvaltı',q:2,price:450}],idno:'10000000146',birth:'1990-04-12',gender:'K',mkt:true,companions:[{name:'Kerem Yılmaz',idno:'10000000210',nation:'TC',birth:'1988-09-03'}],kbs_in:new Date().toISOString()}),
+  r('Mark Jensen','202',-1,3,'iceride',{nation:'DK',doc_type:'pasaport',idno:'207733451',birth:'1979-12-14',gender:'E',email:'mark@example.com',pax:1}),
   r('Ahmet Kaya','103',0,3,'bekliyor',{pax:3}),
   r('Selin Arslan','101',0,2,'bekliyor'),
-  r('Hans Becker','204',-4,0,'iceride',{nation:'DE'}),
-  r('Zeynep Demir','104',-3,-1,'cikti'),
+  r('Hans Becker','204',-4,0,'iceride',{nation:'DE',doc_type:'pasaport',idno:'C01X00T47',birth:'1966-02-20',gender:'E',pax:1,kbs_in:new Date().toISOString(),inv:{kind:'kurumsal',name:'Becker Reisen GmbH',taxno:'',office:'',address:'Hamburg'}}),
+  r('Zeynep Demir','104',-3,-1,'cikti',{idno:'10000000078',birth:'1995-12-20',pax:1,phone:'0533 111 22 33',kbs_in:new Date().toISOString(),kbs_out:new Date().toISOString()}),
+  r('Zeynep Demir','101',-70,-66,'cikti',{idno:'10000000078',birth:'1995-12-20',pax:1,phone:'0533 111 22 33',kbs_in:'x',kbs_out:'x',inv_no:'GIB2026000000041'}),
   r('Murat Öz','203',2,6,'bekliyor',{pax:4}),
   r('Anna Rossi','102',3,7,'bekliyor',{nation:'IT',source:'booking'}),
   r('Can Polat','201',4,8,'bekliyor'),
   r('Deniz Aksoy','202',5,9,'bekliyor',{source:'airbnb'}),
+  r('Laura Weber','104',8,11,'talep',{nation:'DE',source:'web',email:'laura@example.com',phone:'+49 151 0000000',kvkk:true,stay_price:7560,note:'Geç saatte geliriz'}),
  ];
  const M=(cat,name,en,price)=>({id:uid(),cat,name,en,price,on:true});
  const menu=[M('Kahvaltı','Serpme kahvaltı (kişi)','Turkish breakfast (per person)',450),M('Kahvaltı','Menemen','Menemen (scrambled eggs, tomato)',220),M('Kahvaltı','Sahanda sucuklu yumurta','Fried eggs with sucuk',240),
@@ -700,7 +769,7 @@ function seed(){
  res[1].extras.push({name:'Menemen',q:1,price:220});
  const P=(r,amount,method,kind,dago)=>({id:uid(),res_id:r.id,amount,method,kind,note:'',created_at:new Date(now-dago*864e5).toISOString()});
  const pay=[P(res[0],2000,'kart','kapora',20),P(res[2],1500,'havale','kapora',9),P(res[4],8000,'nakit','odeme',1),P(res[6],3000,'havale','kapora',5)];
- return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),tabs:[{id:'demo-tab-2',src:'masa-2',status:'acik',discount:0,note:'',opened_at:new Date(now-14*6e4).toISOString()}],tabPays:[],calls:[{id:uid(),src:'masa-3',kind:'garson',created_at:new Date(now-2*6e4).toISOString(),done_at:null}],base:''};
+ return {v:3,booking_on:true,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),tabs:[{id:'demo-tab-2',src:'masa-2',status:'acik',discount:0,note:'',opened_at:new Date(now-14*6e4).toISOString()}],tabPays:[],calls:[{id:uid(),src:'masa-3',kind:'garson',created_at:new Date(now-2*6e4).toISOString(),done_at:null}],base:''};
 }
 /* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
 /* Müşteri seçimi: ?p=<kısa ad> → config.js'teki AVLU_MUSTERILER; ?demo → tarayıcıda demo; ikisi de yoksa AVLU_CONFIG */
@@ -710,14 +779,14 @@ const UNKNOWN=!!TENANT&&!TEN&&!DEMO;
 const CFG=DEMO||UNKNOWN?{}:TENANT?TEN:(window.AVLU_CONFIG||{});
 const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 const CLOUD=!!sb;
-const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
+const EMPTY=()=>({v:3,email:'',kvkk_text:'',retention_mo:36,wa_tpl:{},booking_on:false,booking_note:'',kdv_room:10,kdv_food:10,acc_tax:2,profiles:[],hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
 let session=null,ready=!CLOUD,staffDenied=false;
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}return seed()}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return {...EMPTY(),booking_on:true,...s}}catch(e){}return {...EMPTY(),...seed()}}
 /* roller: yonetici her şey; resepsiyon rezervasyon+ödeme; mutfak sipariş+menü (misafir bilgisi görmez) */
 let ROLE=CLOUD?null:(()=>{try{return localStorage.getItem('avlu-demo-role')||'yonetici'}catch(e){return 'yonetici'}})();
 const CAN={res:['yonetici','resepsiyon'],menu:['yonetici','mutfak'],admin:['yonetici']};
 const can=k=>CAN[k].includes(ROLE);
-const VIEW_NEED={panel:'res',takvim:'res',odalar:'res',rezervasyonlar:'res',ayarlar:'admin',fiyatlar:'admin',raporlar:'admin'};
+const VIEW_NEED={misafirler:'res',kbs:'res',faturalar:'admin',panel:'res',takvim:'res',odalar:'res',rezervasyonlar:'res',ayarlar:'admin',fiyatlar:'admin',raporlar:'admin'};
 /* planlar: config.js'te müşteri başına plan:'menu'|'pansiyon'|'pro' (yazılmazsa pro). Demo: ?plan= ya da sol menü */
 const PLANS={menu:{ad:'Menü',f:['menu']},pansiyon:{ad:'Pansiyon',f:['menu','pms','rapor']},pro:{ad:'Pro',f:['menu','pms','rapor','kanal','odeme']}};
 const FEAT_PLAN={pms:'pansiyon',rapor:'pansiyon',kanal:'pro',odeme:'pro'};
@@ -725,7 +794,7 @@ let PLAN=(()=>{if(!DEMO)return PLANS[CFG.plan]?CFG.plan:'pro';const q=QS.get('pl
  if(PLANS[q]){try{localStorage.setItem('avlu-demo-plan',q)}catch(_){}return q}
  try{const v=localStorage.getItem('avlu-demo-plan');if(PLANS[v])return v}catch(_){}return 'pro'})();
 const has=f=>PLANS[PLAN].f.includes(f);
-const VIEW_FEAT={panel:'pms',takvim:'pms',odalar:'pms',rezervasyonlar:'pms',fiyatlar:'pms',raporlar:'rapor'};
+const VIEW_FEAT={misafirler:'pms',kbs:'pms',faturalar:'rapor',panel:'pms',takvim:'pms',odalar:'pms',rezervasyonlar:'pms',fiyatlar:'pms',raporlar:'rapor'};
 const roleOk=v=>!VIEW_NEED[v]||can(VIEW_NEED[v]);
 const allowed=v=>roleOk(v)&&(!VIEW_FEAT[v]||has(VIEW_FEAT[v]));
 const home=()=>has('pms')&&can('res')?'#panel':'#siparisler';
@@ -734,9 +803,9 @@ let S=CLOUD?EMPTY():load();
 function save(){if(!CLOUD)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 const MAP={
- room:{t:'rooms',k:'no',to:r=>({no:r.no,type:r.type,price:r.price,clean:r.clean,sort:r.sort||0}),from:r=>({...r,price:+r.price})},
+ room:{t:'rooms',k:'no',to:r=>({no:r.no,type:r.type,price:r.price,clean:r.clean,sort:r.sort||0,cap:r.cap||2}),from:r=>({...r,price:+r.price})},
  // extras yalnızca ilk kayıtta yazılır; sonrasını veritabanı (oda siparişi tetikleyicisi) yönetir
- res:{t:'reservations',k:'id',to:(r,isNew)=>({id:r.id,guest:r.guest,phone:r.phone||'',idno:r.idno||'',nation:r.nation||'',room:r.room,check_in:r.in,check_out:r.out,pax:r.pax,status:r.status,note:r.note||'',stay_price:r.stay_price??null,...(isNew?{extras:r.extras||[]}:{})}),
+ res:{t:'reservations',k:'id',to:(r,isNew)=>({id:r.id,guest:r.guest,phone:r.phone||'',idno:r.idno||'',nation:r.nation||'',room:r.room,check_in:r.in,check_out:r.out,pax:r.pax,status:r.status,note:r.note||'',stay_price:r.stay_price??null,email:r.email||'',birth:r.birth||null,gender:r.gender||'',doc_type:r.doc_type||'kimlik',companions:r.companions||[],kvkk:!!r.kvkk,mkt:!!r.mkt,inv:r.inv||null,inv_no:r.inv_no||'',kbs_in:r.kbs_in||null,kbs_out:r.kbs_out||null,...(isNew?{extras:r.extras||[]}:{})}),
   from:r=>{const {payments,...x}=r;return {...x,in:r.check_in,out:r.check_out,extras:r.extras||[],stay_price:r.stay_price==null?null:+r.stay_price}}},
  rate:{t:'rate_rules',k:'id',to:r=>({id:r.id,name:r.name,date_from:r.date_from,date_to:r.date_to,room:r.room||null,weekdays:r.weekdays&&r.weekdays.length?r.weekdays:null,mode:r.mode,value:r.value,priority:r.priority||0}),from:r=>({...r,value:+r.value})},
  chan:{t:'channels',k:'id',to:c=>({id:c.id,room:c.room,kind:c.kind,url:c.url,active:c.active!==false}),from:c=>c},
@@ -744,8 +813,9 @@ const MAP={
  tpay:{t:'tab_payments',k:'id',to:p=>({id:p.id,tab_id:p.tab_id,amount:p.amount,method:p.method,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
  call:{t:'calls',k:'id',to:c=>({id:c.id,done_at:c.done_at}),from:c=>c},
  pay:{t:'payments',k:'id',to:p=>({id:p.id,res_id:p.res_id,amount:p.amount,method:p.method,kind:p.kind,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
- item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
+ item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,i18n:m.i18n||{},price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
  table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
+ prof:{t:'guest_profiles',k:'key',to:p=>({key:p.key,note:p.note||'',birth:p.birth||null,vip:!!p.vip,updated_at:new Date().toISOString()}),from:p=>p},
  order:{t:'orders',k:'id',to:o=>({id:o.id,src:o.src,items:o.items,note:o.note||'',status:o.status,billed:!!o.billed,total:orderTotal(o)}),from:o=>({...o,total:+o.total,t:Date.parse(o.created_at)})},
 };
 function dbErr(e){if(!e)return true;
@@ -754,18 +824,19 @@ function dbErr(e){if(!e)return true;
 async function persist(kind,obj,isNew){save();render();if(!CLOUD)return true;const m=MAP[kind],row=m.to(obj,isNew);
  const {error}=isNew?await sb.from(m.t).insert(row):await sb.from(m.t).update(row).eq(m.k,obj[m.k]);return dbErr(error)}
 async function removeRow(kind,key){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
-async function saveSettings(){save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').update({hotel:S.hotel,base:S.base,address:S.address,phone:S.phone,taxinfo:S.taxinfo}).eq('id',1);return dbErr(error)}
+const SETKEYS=['email','kvkk_text','retention_mo','wa_tpl','booking_on','booking_note','kdv_room','kdv_food','acc_tax'];
+async function saveSettings(){save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').update({hotel:S.hotel,base:S.base,address:S.address,phone:S.phone,taxinfo:S.taxinfo,...Object.fromEntries(SETKEYS.map(k=>[k,S[k]]))}).eq('id',1);return dbErr(error)}
 let beepCtx=null;
 function beep(){try{beepCtx=beepCtx||new AudioContext();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,beepCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,beepCtx.currentTime+.5);o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.5)}catch(e){}}
 async function loadAll(){
  if(!CLOUD||!session)return;
  const since=addD(TODAY,-3),q=t=>sb.from(t).select('*');
  const rs=await Promise.all([q('settings'),q('rooms').order('sort').order('no'),sb.from('reservations').select('*,payments(*)').gte('check_out',addD(TODAY,-60)).order('check_in'),
-  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at'),q('channels').order('created_at'),q('rate_rules').order('date_from'),sb.from('tabs').select('*,tab_payments(*)').or(`status.eq.acik,closed_at.gte.${since}`),q('calls').is('done_at',null).order('created_at')]);
+  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at'),q('channels').order('created_at'),q('rate_rules').order('date_from'),sb.from('tabs').select('*,tab_payments(*)').or(`status.eq.acik,closed_at.gte.${since}`),q('calls').is('done_at',null).order('created_at'),q('guest_profiles')]);
  const bad=rs.find(x=>x.error);if(bad){toast('Veri alınamadı: '+bad.error.message);return}
- const [st,rm,re,mi,se,or,ch,rt,tb,cl]=rs.map(x=>x.data);
+ const [st,rm,re,mi,se,or,ch,rt,tb,cl,gp]=rs.map(x=>x.data),s0=st[0]||{};
  const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1,callsBefore=ready?(S.calls||[]).length:-1;
- S={v:3,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),channels:ch,rates:rt.map(MAP.rate.from),tabs:tb.map(MAP.tab.from),tabPays:tb.flatMap(t=>(t.tab_payments||[]).map(MAP.tpay.from)),calls:cl,orders:or.map(MAP.order.from)};
+ S={v:3,...EMPTY(),...Object.fromEntries(SETKEYS.map(k=>{const d=EMPTY()[k];return [k,s0[k]==null?d:typeof d==='number'?+s0[k]:s0[k]]})),profiles:gp,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),channels:ch,rates:rt.map(MAP.rate.from),tabs:tb.map(MAP.tab.from),tabPays:tb.flatMap(t=>(t.tab_payments||[]).map(MAP.tpay.from)),calls:cl,orders:or.map(MAP.order.from)};
  ready=true;const now=S.orders.filter(o=>o.status==='yeni').length;
  if((before>=0&&now>before)||(callsBefore>=0&&S.calls.length>callsBefore))beep();
  const typing=document.activeElement&&$('#view').contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
@@ -785,9 +856,9 @@ const roomOf=no=>S.rooms.find(r=>r.no===no);
 const inHouse=no=>S.res.find(r=>r.room===no&&r.status==='iceride');
 const roomState=no=>inHouse(no)?'dolu':roomOf(no).clean?'bos':'temizlik';
 const stLabel={dolu:'Dolu',bos:'Boş',temizlik:'Temizlik bekliyor'};
-const resLabel={bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı',iptal:'İptal',gelmedi:'Gelmedi'};
-const ACT=s=>s==='bekliyor'||s==='iceride';
-const SRC={booking:'Booking.com',airbnb:'Airbnb',diger:'Diğer'},SRC1={booking:'B',airbnb:'A',diger:'K'};
+const resLabel={talep:'Online talep',bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı',iptal:'İptal',gelmedi:'Gelmedi'};
+const ACT=s=>s==='talep'||s==='bekliyor'||s==='iceride';
+const SRC={booking:'Booking.com',airbnb:'Airbnb',diger:'Diğer',web:'Web sitesi'},SRC1={booking:'B',airbnb:'A',diger:'K',web:'W'};
 const srcTag=r=>r.source&&r.source!=='direkt'?`<span class="src" title="${SRC[r.source]}">${SRC1[r.source]}</span>`:'';
 const METHOD={nakit:'Nakit',kart:'Kart',havale:'Havale / EFT',diger:'Diğer'},PKIND={kapora:'Kapora',odeme:'Ödeme',iade:'İade'};
 const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables.find(t=>t.code===s)?.label||'Masa');
@@ -859,14 +930,15 @@ $$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b
  $$('.plan .price span').forEach(n=>n.textContent=k==='yil'?'₺ / ay, yıllık':'₺ / ay')}));
 
 /* ---------------- router ---------------- */
-const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',masalar:'Masalar',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar'};
+const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',masalar:'Masalar',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar',misafirler:'Misafirler',kbs:'KBS bildirimi',faturalar:'Faturalar'};
 let view='giris';
 function route(){
  const h=location.hash.slice(1);
  if((TENANT||DEMO)&&!h){location.replace(home());return}
  if(h==='yolculuk'||h==='ozellikler'||h==='fiyat')return;
- view=VIEWS[h]?h:h.startsWith('misafir-')?h:'giris';
- const isLand=view==='giris',isGuest=view.startsWith('misafir-');
+ view=VIEWS[h]?h:h.startsWith('misafir-')||h==='rezervasyon'?h:'giris';
+ const isLand=view==='giris',isGuest=isPub(view);
+ if((TENANT||DEMO)&&!isLand&&!isGuest)try{localStorage.setItem('avlu-last-q',location.search)}catch(_){}
  $('#landing').hidden=!isLand;$('#app').hidden=isLand||isGuest;$('#guest').hidden=!isGuest;
  if(isLand){startScroll();requestAnimationFrame(fitWord)}else stopScroll();
  if(!isLand)scrollTo(0,0);
@@ -879,9 +951,12 @@ addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){const old=S.orders.length
 function render(fresh){
  const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
  const nc=(S.calls||[]).filter(c=>!c.done_at).length,cb=$('#cbadge');cb.hidden=!nc;cb.textContent=nc;
+ const nt=S.res.filter(r=>r.status==='talep').length,rb=$('#rbadge');rb.hidden=!nt||!can('res');rb.textContent=nt;
+ const nk=kbsPending().length,kb=$('#kbadge');kb.hidden=!nk||!can('res');kb.textContent=nk;
  if(view==='giris')return;
- if(UNKNOWN){const box=view.startsWith('misafir-')?$('#guest'):V();box.innerHTML='<div class="guest"><h1>İşletme bulunamadı</h1><p style="color:var(--mute)">Bu bağlantı geçerli değil. QR kodunu yeniden okutun ya da işletmeye haber verin.</p></div>';if(!view.startsWith('misafir-'))$('.side').hidden=true;return}
+ if(UNKNOWN){const box=isPub(view)?$('#guest'):V();box.innerHTML='<div class="guest"><h1>İşletme bulunamadı</h1><p style="color:var(--mute)">Bu bağlantı geçerli değil. QR kodunu yeniden okutun ya da işletmeye haber verin.</p></div>';if(!isPub(view))$('.side').hidden=true;return}
  if(view.startsWith('misafir-'))return guest();
+ if(view==='rezervasyon')return vBooking();
  foot();
  if(CLOUD&&!session)return vLogin();
  if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
@@ -891,9 +966,10 @@ function render(fresh){
  $$('.side .grp').forEach(g=>{let n=g.nextElementSibling,vis=false;while(n&&n.classList.contains('tab')){if(!n.hidden)vis=true;n=n.nextElementSibling}g.hidden=!vis});
  if(!allowed(view)){if(roleOk(view)&&can('admin')){$$('.side a.tab').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));vUpsell(view);return}location.replace(home()==='#'+view?'#siparisler':home());return}
  $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders,masalar:vTables,fiyatlar:vRates,raporlar:vReports,ayarlar:vSettings})[view](fresh);
+ ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders,masalar:vTables,fiyatlar:vRates,raporlar:vReports,ayarlar:vSettings,misafirler:vGuests,kbs:vKbs,faturalar:vInvoices})[view](fresh);
  document.title=VIEWS[view]+' · Avlu';
 }
+const isPub=v=>v.startsWith('misafir-')||v==='rezervasyon';
 const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
 const V=()=>$('#view');
 function foot(){$('#fhotel').innerHTML=`<span class="planchip">${PLANS[PLAN].ad} planı</span><br>${esc(S.hotel||'')}`;$('#drole-wrap').hidden=CLOUD;$('#dplan-wrap').hidden=!DEMO;if(!CLOUD)$('#drole').value=ROLE;if(DEMO)$('#dplan').value=PLAN;
@@ -924,7 +1000,7 @@ function vToday(){
  const arr=S.res.filter(r=>r.in===TODAY&&r.status==='bekliyor'), dep=S.res.filter(r=>r.out<=TODAY&&r.status==='iceride');
  const dirty=S.rooms.filter(r=>roomState(r.no)==='temizlik'), open=S.orders.filter(o=>o.status!=='teslim');
  const d=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
- V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+chanAlerts()+`
+ V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+chanAlerts()+talepBand()+kbsBand()+`
  <div class="stats">
   <div class="card stat"><span class="mono">Doluluk</span><b>%${S.rooms.length?Math.round(occ/S.rooms.length*100):0}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
   <div class="card stat"><span class="mono">Giriş</span><b>${arr.length}</b><span class="sub">bugün gelecek</span></div>
@@ -947,11 +1023,11 @@ function vCal(){
   const cells=days.map((d,i)=>`<button class="c${d===TODAY?' today':''}" style="grid-column:${i+1}" data-cell="${esc(rm.no)}|${d}" aria-label="Oda ${esc(rm.no)}, ${dshort(d)}: yeni rezervasyon"></button>`).join('');
   const bars=S.res.filter(r=>r.room===rm.no&&r.status!=='iptal'&&r.status!=='gelmedi'&&r.in<end&&r.out>start).map(r=>{
    const a=Math.max(0,nights(start,r.in)),b=Math.min(DAYS,nights(start,r.out));
-   return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}">${srcTag(r)}${esc(r.guest)}</button>`}).join('');
+   return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" data-drag="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}">${srcTag(r)}${esc(r.guest)}</button>`}).join('');
   return `<div class="rl"><b>${esc(rm.no)}</b><span>${esc(rm.type)}</span></div><div class="calrow">${cells}${bars}</div>`}).join('');
  V().innerHTML=head(dshort(start)+' – '+dshort(addD(end,-1)),'Takvim',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+
  `<div class="cal"><div class="calg" style="--n:${DAYS}"><div class="h"></div>${hd}${rows}</div></div>
- <div class="legend"><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent)"></i>Gelecek</span><span><i style="background:var(--accent)"></i>İçeride</span><span><i style="background:var(--card2)"></i>Çıktı</span><span>Boş hücreye dokun: o gün için rezervasyon aç.</span></div>`;
+ <div class="legend"><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent);background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--accent) 18%,transparent) 4px 8px)"></i>Online talep</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent)"></i>Gelecek</span><span><i style="background:var(--accent)"></i>İçeride</span><span><i style="background:var(--card2)"></i>Çıktı</span><span>Boş hücreye dokun: o gün için rezervasyon aç. Çubuğu sürükle: başka oda ya da tarihe taşı.</span></div>`;
 }
 
 function vRooms(){
@@ -967,12 +1043,12 @@ let rf='hepsi',rq='';
 function vRes(){
  const list=S.res.filter(r=>(rf==='hepsi'||r.status===rf||(rf==='iptal'&&r.status==='gelmedi'))&&(!rq||(r.guest+' '+r.room).toLocaleLowerCase('tr').includes(rq))).sort((a,b)=>a.in<b.in?-1:1);
  V().innerHTML=head(S.res.length+' kayıt','Rezervasyonlar',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
- <div class="tools"><div class="seg" role="group" aria-label="Duruma göre">${[['hepsi','Hepsi'],['bekliyor','Gelecek'],['iceride','İçeride'],['cikti','Çıktı'],['iptal','İptal / gelmedi']].map(([k,l])=>`<button aria-pressed="${rf===k}" data-rf="${k}">${l}</button>`).join('')}</div>
+ <div class="tools"><div class="seg" role="group" aria-label="Duruma göre">${[['hepsi','Hepsi'],['talep','Talep'],['bekliyor','Gelecek'],['iceride','İçeride'],['cikti','Çıktı'],['iptal','İptal / gelmedi']].map(([k,l])=>`<button aria-pressed="${rf===k}" data-rf="${k}">${l}</button>`).join('')}</div>
  <input class="txt" id="rq" type="search" placeholder="Misafir ya da oda ara" value="${esc(rq)}" style="max-width:280px" aria-label="Ara"></div>
  <div class="card" style="padding:8px 18px"><table class="tbl stack"><thead><tr><th>Misafir</th><th>Oda</th><th>Tarih</th><th>Durum</th><th class="r">Hesap</th><th class="r"></th></tr></thead><tbody>
  ${list.map(r=>`<tr><td><b>${esc(r.guest)}</b><br><span style="color:var(--mute);font-size:13px">${esc(r.nation)} · ${r.pax} kişi${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}</span></td><td>${esc(r.room)}</td><td style="white-space:nowrap">${dshort(r.in)} – ${dshort(r.out)} <span style="color:var(--mute)">(${nights(r.in,r.out)} gece)</span></td>
  <td><span class="chip ${r.status}">${resLabel[r.status]}</span></td><td class="r num">${money(folio(r))}${(()=>{const b=balance(r),pd=paid(r);return ACT(r.status)||r.status==='cikti'?(b>0?`<span class="sub-note bal due">Kalan ${money(b)}</span>`:pd>0?'<span class="sub-note">Ödendi</span>':''):pd>0?`<span class="sub-note">Alıkonan ${money(pd)}</span>`:''})()}</td>
- <td class="r"><div class="acts">${r.status==='bekliyor'?`<button class="pill sm pri" data-ci="${r.id}">Check-in</button>`:r.status==='iceride'?`<button class="pill sm" data-co="${r.id}">Check-out</button>`:''}<button class="pill sm ghost" data-edit="${r.id}">Aç</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Kayıt yok.</td></tr>'}
+ <td class="r"><div class="acts">${r.status==='talep'?`<button class="pill sm pri" data-approve="${r.id}">Onayla</button>`:r.status==='bekliyor'?`<button class="pill sm pri" data-ci="${r.id}">Check-in</button>`:r.status==='iceride'?`<button class="pill sm" data-co="${r.id}">Check-out</button>`:''}<button class="pill sm ghost" data-edit="${r.id}">Aç</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Kayıt yok.</td></tr>'}
  </tbody></table></div>`;
  const q=$('#rq');q.addEventListener('input',()=>{rq=q.value.toLocaleLowerCase('tr');const pos=q.selectionStart;vRes();const n=$('#rq');n.focus();n.setSelectionRange(pos,pos)});
 }
@@ -1005,9 +1081,10 @@ function vSettings(){
  <label class="f" style="margin-top:12px"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(S.taxinfo||'')}"></label>
  <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres (boşsa bu sayfanın adresi)</span><input class="txt" name="base" value="${esc(S.base||'')}" placeholder="${esc(location.href.split('#')[0])}"></label>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>
- <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${has('kanal')?chanCard():lockCard('Kanallar: Booking.com ve Airbnb','kanal')}${has('odeme')?payCard():lockCard('Online ödeme (QR\'dan kartla)','odeme')}`;
+ <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${has('pms')?bookCard()+kvkkCard()+waCard()+taxCard():''}${has('kanal')?chanCard():lockCard('Kanallar: Booking.com ve Airbnb','kanal')}${has('odeme')?payCard():lockCard('Online ödeme (QR\'dan kartla)','odeme')}`;
  if($('#chanadd'))$('#chanadd').onsubmit=addChannel;
  if(CLOUD)loadPay();
+ bindSettings2();
  $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
   Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
  if(CLOUD)loadStaff()}
@@ -1239,14 +1316,14 @@ function printTab(t){const sm=tabSum(t),lines=[];sm.os.forEach(o=>o.items.forEac
  try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
 
 const OST=[['yeni','Yeni'],['hazirlaniyor','Hazırlanıyor'],['teslim','Teslim edildi']];
-function vOrders(fresh){
+function vOrders(fresh){autoTicket();
  const today=S.orders.filter(o=>o.status==='teslim'&&new Date(o.t).toDateString()===new Date().toDateString());
- V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
+ V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',autoPrintToggle()+(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
  callBand()+`<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
  return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
  ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}${o.paid?' <span class="chip iceride" style="margin-left:6px;vertical-align:2px">Kartla ödendi</span>':''}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
  <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(iname(i))}</span><span class="num">${money((i.price??item(i.id)?.price??0)*i.q)}</span></li>`).join('')}</ul>
- ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
+ ${o.note?`<div class="note">${esc(o.note)}</div>`:''}<button class="linkbtn tkbtn" type="button" data-ticket="${o.id}">Fiş yazdır</button>
  <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.paid?'Kartla ödendi':o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masa hesabında'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
 }
 
@@ -1258,7 +1335,7 @@ const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk i�
 let gctx={code:null,data:undefined},gorder=null,gpoll=0;
 async function loadGuest(code){
  if(!CLOUD){const room=code.startsWith('oda-')&&roomOf(code.slice(4)),tab=code.startsWith('masa-')&&S.tables.find(t=>t.code===code);
-  return room||tab?{hotel:S.hotel,kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
+  return room||tab?{hotel:S.hotel,kvkk:S.kvkk_text,kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
  const {data,error}=await sb.rpc('guest_menu',{p_code:code});if(error)throw error;
  return data&&{...data,items:data.items.map(i=>({...i,price:+i.price}))}}
 async function pollOrder(){
@@ -1276,13 +1353,13 @@ function guest(){
  drawGuest()}
 function drawGuest(){
  const code=gctx.code,ctx=gctx.data,L=T[lang],g=$('#guest');
- const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(ctx?.hotel||'')}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
+ const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(ctx?.hotel||'')}</span><div class="seg" role="group" aria-label="Dil / Language">${LANGS.map(l=>`<button aria-pressed="${lang===l}" data-lang="${l}" lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>`;
  if(!ctx){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1></div>`;return}
  const label=ctx.kind==='oda'?L.room+' '+ctx.label:ctx.label, gi=id=>ctx.items.find(m=>m.id===id);
  const acts=`<div class="gacts"><button class="pill sm" data-gcall="garson">${L.callW}</button>${ctx.kind==='masa'?`<button class="pill sm" data-gcall="hesap">${L.callB}</button><button class="pill sm ghost" data-gtab>${L.seeTab}</button>`:''}</div><p class="sample" id="gmsg" aria-live="polite" style="margin:4px 0 0;min-height:1.2em"></p><div class="paybox" id="gtab" hidden></div>`;
  if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1>${acts}<div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
-  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
+  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(tn({...i,...(gi(i.id)||{})}))}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
   ${o.paid?`<div class="paid" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.paid} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</div>`
    :CLOUD&&ctx.pay&&has('odeme')?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
    :`<p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p>`}
@@ -1291,11 +1368,11 @@ function drawGuest(){
  const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
  const note=$('#gnote')?.value||'';
  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${acts}
- <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
- ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?(m.en||m.name):m.name)}</b><span class="num">${money(m.price)}</span></div>
+ <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(tc(c))}</a>`).join('')}</nav>
+ ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(tc(c))}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(tn(m))}</b><span class="num">${money(m.price)}</span></div>
  <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
  <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
- </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
+ ${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
 async function startPay(btn){
  const code=gctx.code,L=T[lang];btn.disabled=true;btn.textContent=L.paying;
  const {data,error}=await sb.functions.invoke('odeme',{body:{action:'start',order_id:sentId,return_url:location.href.split('#')[0]+'#misafir-'+code,lang}});
@@ -1311,7 +1388,7 @@ async function guestTab(){const L=T[lang],code=gctx.code,box=$('#gtab');let d;
  if(CLOUD){const r=await sb.rpc('guest_tab',{p_code:code});if(r.error){$('#gmsg').textContent=L.callErr;return}d=r.data}
  else{const t=openTab(code);if(t){const sm=tabSum(t);d={open:true,total:sm.total,paid:sm.online+sm.paid,discount:sm.discount,remaining:sm.remaining,items:sm.os.flatMap(o=>o.items)}}else d={open:false}}
  if(!d?.open){box.innerHTML=`<p class="sample" style="margin:0">${L.tabEmpty}</p>`;box.hidden=false;return}
- const agg=[];d.items.forEach(i=>{const k=i.name+'|'+i.price,l=agg.find(x=>x.k===k);l?l.q+=+i.q:agg.push({k,name:lang==='en'?(i.en||i.name):i.name,price:+i.price,q:+i.q})});
+ const agg=[];d.items.forEach(i=>{const k=i.name+'|'+i.price,l=agg.find(x=>x.k===k);l?l.q+=+i.q:agg.push({k,name:tn(i),price:+i.price,q:+i.q})});
  box.innerHTML=`<div class="mono" style="margin-bottom:6px">${L.tabTitle}</div><ul class="list">${agg.map(x=>`<li><span>${x.q} × ${esc(x.name)}</span><span class="num">${money(x.price*x.q)}</span></li>`).join('')}</ul>
  ${+d.paid+ +d.discount>0?`<div class="total"><span>${L.paidL}</span><span class="num">${money(+d.paid+ +d.discount)}</span></div>`:''}<div class="total big"><span>${L.remaining}</span><span class="num">${money(d.remaining)}</span></div>`;box.hidden=false}
 async function sendOrder(btn){
@@ -1321,7 +1398,7 @@ async function sendOrder(btn){
   if(code.startsWith('masa-'))o.tab_id=ensureTab(code).id;
   S.orders.push(o);save();sentId=o.id;gorder=o}
  else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
-  if(error){btn.disabled=false;$('#gerr').textContent=lang==='en'?'The order could not be sent. Please try again.':error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
+  if(error){btn.disabled=false;$('#gerr').textContent=lang!=='tr'?L.sendErr:error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
   sentId=data;gorder=null;try{sessionStorage.setItem('avlu-sent-'+code,data)}catch(_){}await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
  cart={};drawGuest();scrollTo(0,0)}
 
@@ -1333,13 +1410,18 @@ function openDlg(html,onSubmit){dlg.innerHTML=`<form method="dialog" novalidate>
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
 
 function resForm(r){
- const isNew=!r;r=r||{guest:'',phone:'',idno:'',nation:'TC',room:S.rooms[0].no,in:TODAY,out:addD(TODAY,1),pax:2,note:'',status:'bekliyor',extras:[]};
+ const isNew=!r;r=r||{guest:'',phone:'',idno:'',nation:'TC',room:S.rooms[0].no,in:TODAY,out:addD(TODAY,1),pax:2,note:'',status:'bekliyor',extras:[],companions:[],doc_type:'kimlik',gender:'',email:'',kvkk:false,mkt:false};
+ const comps=[...(r.companions||[])];while(comps.length<(r.pax||1)-1)comps.push({});const inv=r.inv||{};
  openDlg(`<h2>${isNew?'Yeni rezervasyon':esc(r.guest)}</h2>${!isNew&&r.source&&r.source!=='direkt'?`<p class="sample" style="margin:-10px 0 14px">${SRC[r.source]} üzerinden geldi. Tarihleri kanal belirler; misafir adı ve bilgilerini buradan tamamlayabilirsin.</p>`:''}
  <div class="fgrid">
   <label class="f full"><span>Misafir adı soyadı</span><input class="txt" name="guest" required value="${esc(r.guest)}" autocomplete="off"></label>
   <label class="f"><span>Telefon</span><input class="txt" name="phone" type="tel" value="${esc(r.phone)}"></label>
   <label class="f"><span>Uyruk</span><input class="txt" name="nation" value="${esc(r.nation)}"></label>
-  <label class="f"><span>TC kimlik / pasaport no (KBS)</span><input class="txt" name="idno" value="${esc(r.idno)}" inputmode="text"></label>
+  <label class="f"><span>Belge</span><select class="txt" name="doc_type">${opt('kimlik','TC kimlik',r.doc_type)}${opt('pasaport','Pasaport',r.doc_type)}</select></label>
+  <label class="f"><span>Kimlik / pasaport no (KBS)</span><input class="txt" name="idno" value="${esc(r.idno)}" inputmode="text"></label>
+  <label class="f"><span>Doğum tarihi</span><input class="txt" name="birth" type="date" value="${r.birth||''}"></label>
+  <label class="f"><span>Cinsiyet</span><select class="txt" name="gender">${opt('','Seç',r.gender)}${opt('E','Erkek',r.gender)}${opt('K','Kadın',r.gender)}</select></label>
+  <label class="f full"><span>E-posta</span><input class="txt" name="email" type="email" value="${esc(r.email||'')}"></label>
   <label class="f"><span>Kişi</span><input class="txt" name="pax" type="number" min="1" max="8" value="${r.pax}"></label>
   <label class="f"><span>Oda</span><select class="txt" name="room">${S.rooms.map(x=>opt(x.no,x.no+' · '+x.type,r.room)).join('')}</select></label>
   <label class="f"><span>Durum</span><select class="txt" name="status">${Object.entries(resLabel).map(([k,l])=>opt(k,l,r.status)).join('')}</select></label>
@@ -1347,13 +1429,24 @@ function resForm(r){
   <label class="f"><span>Çıkış</span><input class="txt" name="out" type="date" value="${r.out}"></label>
   <label class="f full"><span>Not</span><input class="txt" name="note" value="${esc(r.note)}"></label>
  </div>
+ <details class="fsec"${comps.length?' open':''}><summary>Diğer misafirler <span class="sample">KBS için her kişi ayrı bildirilir</span></summary><div id="comps">${comps.map(compRow).join('')}</div><button class="pill sm" type="button" data-addcomp>Kişi ekle</button></details>
+ <details class="fsec"${r.inv?' open':''}><summary>Fatura bilgisi <span class="sample">${r.inv_no?'Fatura no '+esc(r.inv_no):'boşsa misafir adına bireysel'}</span></summary><div class="fgrid">
+  <label class="f"><span>Tür</span><select class="txt" name="inv_kind">${opt('bireysel','Bireysel',inv.kind)}${opt('kurumsal','Kurumsal',inv.kind)}</select></label>
+  <label class="f"><span>TCKN / VKN</span><input class="txt" name="inv_taxno" inputmode="numeric" value="${esc(inv.taxno||'')}"></label>
+  <label class="f full"><span>Ad soyad / unvan</span><input class="txt" name="inv_name" value="${esc(inv.name||'')}"></label>
+  <label class="f"><span>Vergi dairesi</span><input class="txt" name="inv_office" value="${esc(inv.office||'')}"></label>
+  <label class="f"><span>Kesilen fatura no</span><input class="txt" name="inv_no" value="${esc(r.inv_no||'')}" placeholder="Kesildikten sonra yaz"></label>
+  <label class="f full"><span>Adres</span><input class="txt" name="inv_address" value="${esc(inv.address||'')}"></label></div></details>
+ <div class="consent"><label class="chk"><input type="checkbox" name="kvkk" ${r.kvkk?'checked':''}> Aydınlatma metni misafire iletildi <button class="linkbtn" type="button" data-kvkkprint>Metni yazdır</button></label>
+ <label class="chk"><input type="checkbox" name="mkt" ${r.mkt?'checked':''}> Kampanya mesajlarına açık rıza verdi (WhatsApp, SMS, e-posta)</label></div>
+ ${!isNew&&r.phone?`<div class="walinks"><span class="sample">WhatsApp:</span>${waLinks(r)}</div>`:''}
  <div style="margin-top:16px"><div class="fgrid"><label class="f"><span>Konaklama tutarı (₺)</span><input class="txt" name="stay_price" inputmode="decimal" value="${r.stay_price??''}"></label><p class="sample" id="fn" style="margin:0;align-self:end;padding-bottom:6px"></p></div>
  ${r.extras.map(e=>`<div class="total"><span>${e.q} × ${esc(e.name)}</span><span class="num">${money(e.price*e.q)}</span></div>`).join('')}
  <div class="total big"><span>Toplam hesap</span><span class="num" id="ft"></span></div></div>
  ${isNew?`<div class="pays"><h3>Kapora (isteğe bağlı)</h3><div class="payadd" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
   <label class="f"><span>Tutar (₺)</span><input class="txt" name="kap_amount" inputmode="decimal" placeholder="0"></label><label class="f"><span>Yöntem</span>${sel('kap_method',METHOD,'havale')}</label></div></div>`:payBlock(r)}
  <p class="err" id="ferr"></p>
- <div class="acts">${isNew?'':`${can('admin')?'<button class="pill ghost" value="del" formnovalidate>Sil</button>':''}${r.status==='bekliyor'?'<button class="pill ghost" value="iptal" formnovalidate>İptal et</button><button class="pill ghost" value="gelmedi" formnovalidate>Gelmedi</button>':''}<button class="pill ghost" value="print" formnovalidate style="margin-right:auto">Hesap dökümü</button>`}<button class="pill" value="cancel" formnovalidate>Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ <div class="acts">${isNew?'':`${can('admin')?'<button class="pill ghost" value="del" formnovalidate>Sil</button>':''}${r.status==='talep'?'<button class="pill ghost" value="iptal" formnovalidate>Reddet</button><button class="pill ghost" value="approve" formnovalidate>Onayla</button>':''}${r.status==='bekliyor'?'<button class="pill ghost" value="iptal" formnovalidate>İptal et</button><button class="pill ghost" value="gelmedi" formnovalidate>Gelmedi</button>':''}<button class="pill ghost" value="print" formnovalidate style="margin-right:auto">Hesap dökümü</button>`}<button class="pill" value="cancel" formnovalidate>Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  (f,act)=>{
   if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);S.pay=S.pay.filter(p=>p.res_id!==r.id);removeRow('res',r.id).then(ok=>ok&&toast('Rezervasyon silindi'));return}
   const v=Object.fromEntries(new FormData(f));const err=$('#ferr');
@@ -1362,13 +1455,18 @@ function resForm(r){
   if(act==='pay'){const amt=num(v.pay_amount);if(!(amt>0)){err.textContent='Ödeme tutarını gir.';return false}
    const p={id:uid(),res_id:r.id,amount:Math.round(amt*100)/100,method:v.pay_method,kind:v.pay_kind,note:'',created_at:new Date().toISOString()};S.pay.push(p);
    persist('pay',p,true).then(ok=>{ok&&toast(PKIND[p.kind]+' kaydedildi');if(dlg.open)resForm(S.res.find(x=>x.id===r.id))});return false}
-  if(act==='iptal'||act==='gelmedi'){const o=S.res.find(x=>x.id===r.id);o.status=act;persist('res',o).then(ok=>ok&&toast(act==='iptal'?'Rezervasyon iptal edildi, oda boşaldı':'Gelmedi olarak işaretlendi, oda boşaldı'));return}
+  if(act==='approve'){approve(r.id);return}
+  if(act==='iptal'||act==='gelmedi'){const o=S.res.find(x=>x.id===r.id),was=o.status;o.status=act;persist('res',o).then(ok=>ok&&toast(was==='talep'?'Talep reddedildi, oda boşaldı':act==='iptal'?'Rezervasyon iptal edildi, oda boşaldı':'Gelmedi olarak işaretlendi, oda boşaldı'));return}
   if(!v.guest.trim()){err.textContent='Misafir adını yaz.';return false}
   if(!v.in||!v.out||v.out<=v.in){err.textContent='Çıkış tarihi girişten sonra olmalı.';return false}
   const c=ACT(v.status)&&overlaps(v.room,v.in,v.out,r.id);if(c){err.textContent=`Oda ${v.room} bu tarihlerde dolu: ${c.guest}, ${dshort(c.in)}–${dshort(c.out)}.`;return false}
   if(v.status==='iceride'){const other=S.res.find(x=>x.id!==r.id&&x.room===v.room&&x.status==='iceride');if(other){err.textContent=`Oda ${v.room}'de şu an ${other.guest} kalıyor.`;return false}}
   const spv=num(v.stay_price);if(v.stay_price!==''&&!(spv>=0)){err.textContent='Konaklama tutarı geçerli değil.';return false}
-  const data={guest:v.guest.trim(),phone:v.phone,idno:v.idno,nation:v.nation,room:v.room,in:v.in,out:v.out,pax:+v.pax||1,note:v.note,status:v.status,stay_price:v.stay_price!==''?Math.round(spv*100)/100:stayCalc(v.room,v.in,v.out).total};
+  const comp=$$('#comps .comp',dlg).map(row=>Object.fromEntries($$('input,select',row).map(i=>[i.name.slice(2),i.value.trim()]))).filter(c=>c.name);
+  const ivx={kind:v.inv_kind,name:v.inv_name.trim(),taxno:v.inv_taxno.trim(),office:v.inv_office.trim(),address:v.inv_address.trim()};
+  if(ivx.taxno&&!/^\d{10,11}$/.test(ivx.taxno)){err.textContent='TCKN 11, VKN 10 haneli olmalı.';return false}
+  const data={guest:v.guest.trim(),phone:v.phone,idno:v.idno,nation:v.nation,room:v.room,in:v.in,out:v.out,pax:+v.pax||1,note:v.note,status:v.status,stay_price:v.stay_price!==''?Math.round(spv*100)/100:stayCalc(v.room,v.in,v.out).total,
+   doc_type:v.doc_type,birth:v.birth||null,gender:v.gender,email:v.email.trim(),companions:comp,kvkk:!!v.kvkk,mkt:!!v.mkt,inv:ivx.name||ivx.taxno||ivx.address?ivx:null,inv_no:v.inv_no.trim()};
   const kap=isNew?num(v.kap_amount):0;if(isNew&&v.kap_amount&&!(kap>0)){err.textContent='Kapora tutarı geçerli değil.';return false}
   let obj;if(isNew){obj={id:uid(),extras:[],...data};S.res.push(obj)}else{obj=Object.assign(S.res.find(x=>x.id===r.id),data)}
   persist('res',obj,isNew).then(ok=>{if(!ok)return;toast(isNew?(kap>0?'Rezervasyon ve kapora kaydedildi':'Rezervasyon eklendi'):'Kaydedildi');
@@ -1405,7 +1503,7 @@ function printFolio(r){
  try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
 function checkIn(id){const r=S.res.find(x=>x.id===id);const o=S.res.find(x=>x.id!==id&&x.room===r.room&&x.status==='iceride');
  if(o)return toast(`Oda ${r.room}'de hâlâ ${o.guest} var`);if(roomState(r.room)==='temizlik')toast(`Not: Oda ${r.room} temizlik bekliyordu`);
- if(!r.idno)return resForm(r),$('#ferr').textContent='Check-in için kimlik/pasaport no gir, durumu "İçeride" yap.';
+ const miss=kbsMissing(r);if(miss)return resForm(r),$('#ferr').textContent='Check-in için '+miss+' Sonra durumu "İçeride" yapıp kaydet.';
  r.status='iceride';const rm=roomOf(r.room);rm.clean=true;Promise.all([persist('res',r),persist('room',rm)]).then(([a,b])=>a&&b&&toast(`${r.guest} odaya yerleşti`))}
 function checkOut(id){const r=S.res.find(x=>x.id===id),out=r.out>TODAY?(TODAY>r.in?TODAY:r.out):r.out,n=nights(r.in,out),N=Math.max(1,nights(r.in,r.out)),
  sp=r.stay_price!=null?(n===N?+r.stay_price:Math.round(+r.stay_price*n/N)):stayCalc(r.room,r.in,out).total,rr={...r,out,status:'cikti',stay_price:sp},b=balance(rr);
@@ -1430,23 +1528,26 @@ function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'
  openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
  <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
  <label class="f full"><span>İngilizce adı</span><input class="txt" name="en" value="${esc(m.en)}"></label>
+ <label class="f"><span>Almanca adı</span><input class="txt" name="de" lang="de" value="${esc(m.i18n?.de||'')}"></label>
+ <label class="f"><span>Rusça adı</span><input class="txt" name="ru" lang="ru" value="${esc(m.i18n?.ru||'')}"></label>
  <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
  <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div><p class="err" id="ferr"></p>
  <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);removeRow('item',m.id);return}
   const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
-  const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),cat:v.cat.trim(),price:+v.price||0};
+  const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),i18n:{...(v.de.trim()?{de:v.de.trim()}:{}),...(v.ru.trim()?{ru:v.ru.trim()}:{})},cat:v.cat.trim(),price:+v.price||0};
   let obj;if(isNew){obj={id:uid(),on:true,sort:S.menu.length+1,...d};S.menu.push(obj)}else obj=Object.assign(S.menu.find(x=>x.id===m.id),d);persist('item',obj,isNew).then(ok=>ok&&toast('Menü güncellendi'))})}
 function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  openDlg(`<h2>${isNew?'Oda ekle':'Oda '+esc(r.no)}</h2><div class="fgrid">
  <label class="f"><span>Oda no</span><input class="txt" name="no" value="${esc(r.no)}" ${isNew?'':'readonly'}></label>
  <label class="f"><span>Gecelik (₺)</span><input class="txt" name="price" type="number" min="0" step="50" value="${r.price}"></label>
- <label class="f full"><span>Oda tipi</span><input class="txt" name="type" value="${esc(r.type)}" placeholder="Deniz manzaralı · çift"></label></div><p class="err" id="ferr"></p>
+ <label class="f"><span>Oda tipi</span><input class="txt" name="type" value="${esc(r.type)}" placeholder="Deniz manzaralı · çift"></label>
+ <label class="f"><span>En çok kişi</span><input class="txt" name="cap" type="number" min="1" max="20" value="${r.cap||2}"></label></div><p class="sample" style="margin:8px 0 0">Online rezervasyonda aynı tipteki odalar birlikte satılır; kişi sayısı kapasiteyi aşan odalar gösterilmez.</p><p class="err" id="ferr"></p>
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  f=>{const v=Object.fromEntries(new FormData(f));if(!v.no.trim()){$('#ferr').textContent='Oda no gerekli.';return false}
   if(isNew&&roomOf(v.no.trim())){$('#ferr').textContent='Bu oda zaten var.';return false}
   if(isNew&&!/^[A-Za-z0-9-]{1,10}$/.test(v.no.trim())){$('#ferr').textContent='Oda no yalnızca harf, rakam ve - içerebilir (en çok 10).';return false}
-  let obj;if(isNew){obj={no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true,sort:S.rooms.length+1};S.rooms.push(obj)}else obj=Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});persist('room',obj,isNew)})}
+  let obj;if(isNew){obj={no:v.no.trim(),type:v.type.trim(),price:+v.price||0,cap:Math.max(1,+v.cap||2),clean:true,sort:S.rooms.length+1};S.rooms.push(obj)}else obj=Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0,cap:Math.max(1,+v.cap||2)});persist('room',obj,isNew)})}
 
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
@@ -1469,7 +1570,7 @@ document.addEventListener('click',e=>{
   if(CLOUD){persist('order',o).then(ok=>ok&&o.status==='teslim'&&o.src.startsWith('oda-')&&toast('Teslim edildi; misafir içerideyse tutar oda hesabına yazılır'))}
   else{let r=null;if(o.status==='teslim'&&o.src.startsWith('oda-')&&!o.billed){r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>r.extras.push({name:iname(i),q:i.q,price:i.price??item(i.id)?.price??0}));o.billed=true}}
   persist('order',o).then(ok=>{if(ok&&r)toast('Tutar oda hesabına yazıldı')})}}
- else if(d.lang){lang=d.lang;drawGuest()}
+ else if(d.lang){lang=d.lang;document.documentElement.lang=lang;view==='rezervasyon'?vBooking():drawGuest()}
  else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(drawGuest)}
  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(drawGuest)}
  else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
@@ -1495,6 +1596,285 @@ document.addEventListener('click',e=>{
  else if(d.sdel){const uidv=d.sdel,mail=d.semail;openDlg(`<h2>Personeli çıkar</h2><p>${esc(mail)} artık panele giremeyecek. Hesabı silinmez; istersen sonra yeniden ekleyebilirsin.</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Çıkar</button></div>`,
   ()=>{sb.rpc('staff_remove',{p_user:uidv}).then(({error})=>{toast(error?staffErr(error):'Personel çıkarıldı');loadStaff()})})}
 });
+/* ================= v10: KVKK · KBS · fatura · online rezervasyon · misafirler · WhatsApp · fiş · sürükle-bırak ================= */
+const gkey=(phone,name)=>{const d=String(phone||'').replace(/\D/g,'');return d.length>=7?d.slice(-10):'n:'+String(name||'').trim().toLocaleLowerCase('tr')};
+const people=r=>[{name:r.guest,idno:r.idno,nation:r.nation,birth:r.birth,gender:r.gender,doc:r.doc_type||'kimlik',main:true},...(r.companions||[]).map(c=>({...c,doc:c.idno&&/^\d{11}$/.test(c.idno)?'kimlik':'pasaport'}))];
+const compRow=c=>`<div class="comp fgrid"><label class="f"><span>Ad soyad</span><input class="txt" name="c_name" value="${esc(c.name||'')}"></label><label class="f"><span>Kimlik / pasaport no</span><input class="txt" name="c_idno" value="${esc(c.idno||'')}"></label><label class="f"><span>Uyruk</span><input class="txt" name="c_nation" value="${esc(c.nation||'TC')}"></label><label class="f"><span>Doğum tarihi</span><input class="txt" name="c_birth" type="date" value="${c.birth||''}"></label></div>`;
+function kbsMissing(r){
+ if(!r.idno)return 'misafirin kimlik ya da pasaport numarasını gir.';
+ if((r.nation&&r.nation!=='TC'||r.doc_type==='pasaport')&&(!r.birth||!r.gender))return 'yabancı misafirde doğum tarihi ve cinsiyet de gerekli.';
+ const c=(r.companions||[]).filter(x=>x.name);if(c.length<(r.pax||1)-1)return `${r.pax} kişilik odada diğer ${r.pax-1-c.length} misafiri de "Diğer misafirler" bölümüne ekle.`;
+ if(c.some(x=>!x.idno))return 'diğer misafirlerin kimlik ya da pasaport numarasını da gir.';
+ return ''}
+const kbsPending=()=>!has('pms')?[]:S.res.filter(r=>(r.status==='iceride'&&!r.kbs_in)||(r.status==='cikti'&&r.kbs_in&&!r.kbs_out&&r.out>=addD(TODAY,-7)));
+function kbsBand(){const p=kbsPending();if(!p.length||!can('res'))return '';
+ return `<div class="band-alert"><span><b>KBS:</b> ${p.filter(r=>r.status==='iceride').length} giriş ve ${p.filter(r=>r.status==='cikti').length} çıkış henüz bildirildi olarak işaretlenmedi.</span><a class="pill sm" href="#kbs">KBS listesini aç</a></div>`}
+function talepBand(){const t=S.res.filter(r=>r.status==='talep').sort((a,b)=>a.in<b.in?-1:1);if(!t.length||!can('res'))return '';
+ return `<div class="card talep"><h2>Onay bekleyen online talepler</h2><ul class="list">${t.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · ${dshort(r.in)} – ${dshort(r.out)} · ${r.pax} kişi · ${money(stayTotal(r))}${r.note?' · “'+esc(r.note)+'”':''}</span></span><span class="acts"><button class="pill sm ghost" data-reject="${r.id}">Reddet</button><button class="pill sm pri" data-approve="${r.id}">Onayla</button></span></li>`).join('')}</ul></div>`}
+function approve(id){const r=S.res.find(x=>x.id===id);if(!r)return;const c=overlaps(r.room,r.in,r.out,r.id);if(c&&c.status!=='talep')return toast(`Oda ${r.room} bu tarihlerde dolu: ${c.guest}`);
+ r.status='bekliyor';persist('res',r).then(ok=>{if(!ok)return;
+  openDlg(`<h2>Talep onaylandı</h2><p style="margin:0 0 16px">${esc(r.guest)} · Oda ${esc(r.room)} · ${dshort(r.in)} – ${dshort(r.out)}. Misafire onayı bildir; ödeme ve kapora bilgisini mesaja ekleyebilirsin.</p>
+  <div class="acts">${r.phone?`<a class="pill pri" href="${waUrl(r,'onay')}" target="_blank" rel="noopener">WhatsApp'tan onay gönder</a>`:''}${r.email?`<a class="pill" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(S.hotel+' rezervasyonu')}&body=${encodeURIComponent(waText(r,'onay'))}">E-postayla gönder</a>`:''}<button class="pill" value="cancel">Kapat</button></div>`,()=>{})})}
+
+/* ---- WhatsApp ---- */
+const WA_KIND={onay:'Rezervasyon onayı',once:'Giriş öncesi',tesekkur:'Teşekkür',kampanya:'Kampanya'};
+const WA_DEF={onay:'Merhaba {ad}, {otel} rezervasyonunuz onaylandı: {giris} – {cikis}, {gece} gece, oda {oda}. Toplam {tutar}. Rezervasyon no: {ref}. Görüşmek üzere!',
+ once:'Merhaba {ad}, {giris} günü sizi {otel}\'de bekliyoruz. Giriş saatimiz 14:00. Adres: {adres}. Yolda bir sorunuz olursa bu numaraya yazabilirsiniz.',
+ tesekkur:'Merhaba {ad}, {otel}\'i tercih ettiğiniz için teşekkür ederiz. Konaklamanızı bir cümleyle değerlendirirseniz çok seviniriz. Yine bekleriz!',
+ kampanya:'Merhaba {ad}, {otel}\'den eski misafirlerimize özel: '};
+const waTpl=k=>(S.wa_tpl&&S.wa_tpl[k])||WA_DEF[k];
+function waText(r,k){const v={ad:(r.guest||'').split(' ')[0],otel:S.hotel,giris:dlong(r.in),cikis:dlong(r.out),gece:nights(r.in,r.out),oda:r.room,tutar:money(stayTotal(r)),ref:String(r.id).slice(0,8).toUpperCase(),adres:S.address||''};
+ return waTpl(k).replace(/\{(\w+)\}/g,(m,x)=>v[x]??m)}
+function waPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='90'+d.slice(1);else if(d.length===10&&d.startsWith('5'))d='90'+d;return d}
+const waUrl=(r,k)=>`https://wa.me/${waPhone(r.phone)}?text=${encodeURIComponent(waText(r,k))}`;
+const waLinks=r=>Object.keys(WA_KIND).filter(k=>k!=='kampanya'||r.mkt).map(k=>`<a class="pill sm" href="${waUrl(r,k)}" target="_blank" rel="noopener">${WA_KIND[k]}</a>`).join('')+(r.mkt?'':'<span class="sample">Kampanya için ticari ileti rızası gerekli.</span>');
+
+/* ---- KVKK ---- */
+function kvkkText(o){o=o||{};const h=o.hotel||'İşletmemiz',iletisim=[o.address,o.phone,o.email].filter(Boolean).join(' · ');
+ return `${h} olarak kişisel verilerinizi 6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun şekilde işliyoruz. Veri sorumlusu ${h}'dir${iletisim?' ('+iletisim+')':''}.
+
+Hangi verileri işliyoruz: ad soyad, T.C. kimlik ya da pasaport numarası, uyruk, doğum tarihi, cinsiyet, telefon, e-posta, konaklama tarihleri ve oda bilgisi, sipariş ve ödeme kayıtları, fatura bilgileri, verdiyseniz pazarlama iletişimi tercihiniz.
+
+Hangi amaçlarla: konaklama sözleşmesinin kurulması ve ifası; 1774 sayılı Kimlik Bildirme Kanunu uyarınca konaklayanların kolluk kuvvetlerine (Kimlik Bildirme Sistemi) bildirilmesi; fatura düzenlenmesi ve vergi mevzuatından doğan saklama yükümlülükleri; ödeme ve muhasebe işlemleri; talep ve şikâyetlerinizin yanıtlanması; açık rızanız varsa kampanya ve bilgilendirme mesajları.
+
+Hukuki sebepler: KVKK m.5/2-a (kanunlarda açıkça öngörülmesi), m.5/2-c (sözleşmenin kurulması ve ifası), m.5/2-ç (hukuki yükümlülük), m.5/2-f (meşru menfaat) ve pazarlama iletişimi için m.5/1 (açık rıza).
+
+Kimlere aktarılır: Kimlik Bildirme Sistemi aracılığıyla Emniyet Genel Müdürlüğü ya da Jandarma Genel Komutanlığı; e-fatura/e-arşiv hizmet sağlayıcısı ve mali müşavir; kartla ödeme yaptıysanız ödeme kuruluşu; verilerin saklandığı bulut barındırma hizmeti; yetkili kamu kurumları talep ettiğinde ilgili kurum.
+
+Ne kadar saklanır: kanuni süreler boyunca (vergi kayıtlarında 10 yıl), diğer veriler konaklamanızın bitiminden itibaren ${o.months||36} ay; süre dolunca silinir ya da anonim hale getirilir.
+
+Haklarınız (KVKK m.11): verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işleme amacını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analizle aleyhinize bir sonuca itiraz etme ve zararınızın giderilmesini talep etme. Başvurularınızı yukarıdaki iletişim bilgilerinden yazılı olarak iletebilirsiniz; en geç 30 gün içinde yanıtlanır.`}
+const kvkkOf=o=>(o.custom||'').trim()||kvkkText(o);
+const paras=t=>String(t).split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+function privacyNote(ctx){const L=T[lang];return `<details class="privacy"><summary>${L.privacy}</summary>${lang!=='tr'?`<p class="sample">${L.privacyTr}</p>`:''}<div class="ptext">${paras(kvkkOf({custom:ctx.kvkk,hotel:ctx.hotel}))}</div></details>`}
+function printKvkk(name){
+ $('#print').innerHTML=`<div class="pf"><header><div><b style="font-size:15pt">${esc(S.hotel)}</b>${S.address?'<br>'+esc(S.address):''}</div><div style="text-align:right"><b>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</b></div></header>
+ <div class="kv">${paras(kvkkOf({custom:S.kvkk_text,hotel:S.hotel,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo}))}</div>
+ <table class="pt" style="margin-top:28px"><tr><td>Misafir</td><td>${esc(name||'')}</td><td>Tarih</td><td>${dlong(TODAY)}</td></tr></table>
+ <p>Aydınlatma metnini okudum, anladım.</p><p style="margin-top:6px">☐ Kampanya ve bilgilendirme mesajları (WhatsApp, SMS, e-posta) almaya açık rıza veriyorum.</p><p style="margin-top:40px">İmza: ______________________</p></div>`;
+ try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
+
+/* ---- KBS ---- */
+function vKbs(){
+ const p=kbsPending(),ins=p.filter(r=>r.status==='iceride'),outs=p.filter(r=>r.status==='cikti');
+ const done=S.res.filter(r=>(r.kbs_in&&r.kbs_in.slice(0,10)===TODAY)||(r.kbs_out&&r.kbs_out.slice(0,10)===TODAY));
+ const tbl=(list,kind)=>`<table class="tbl stack"><thead><tr><th>Ad soyad</th><th>Belge no</th><th>Uyruk</th><th>Doğum</th><th>Oda</th><th>${kind==='in'?'Giriş':'Çıkış'}</th><th></th></tr></thead><tbody>
+  ${list.flatMap(r=>people(r).map((x,i)=>`<tr${i?' class="sub"':''}><td>${esc(x.name)}${x.main?'':' <span class="sample">refakatçi</span>'}</td><td class="num">${x.idno?esc(x.idno):'<span class="bal due">eksik</span>'}</td><td>${esc(x.nation||'')}</td><td>${x.birth?dshort(x.birth)+' '+x.birth.slice(0,4):(x.nation&&x.nation!=='TC'?'<span class="bal due">eksik</span>':'')}</td><td>${esc(r.room)}</td><td>${dshort(kind==='in'?r.in:r.out)}</td>
+  <td class="r">${i?'':`<div class="acts">${kbsMissing(r)?`<button class="pill sm ghost" data-edit="${r.id}">Tamamla</button>`:''}<button class="pill sm" data-kbsmark="${kind}:${r.id}">Bildirildi</button></div>`}</td></tr>`)).join('')||'<tr><td colspan="7" class="empty">Bekleyen yok.</td></tr>'}</tbody></table>`;
+ V().innerHTML=head('Kimlik Bildirme Sistemi','KBS bildirimi',`<button class="pill" data-kbscsv>CSV indir</button><button class="pill" data-kbsprint>Yazdır</button>`)+`
+ <p class="intro" style="margin:0 0 20px">Misafirleri Emniyet ya da Jandarma KBS ekranına girdikten sonra burada "Bildirildi" olarak işaretle. Avlu KBS'ye kendisi bağlanmaz; bu liste girişi hızlandırmak ve hiçbir misafiri atlamamak içindir.</p>
+ <div class="card"><div class="head" style="margin:0 0 8px"><h2 style="margin:0">Bildirilecek girişler · ${ins.reduce((t,r)=>t+people(r).length,0)} kişi</h2>${ins.length?`<button class="pill sm pri" data-kbsall="in">Tümünü bildirildi işaretle</button>`:''}</div>${tbl(ins,'in')}</div>
+ <div class="card" style="margin-top:16px"><div class="head" style="margin:0 0 8px"><h2 style="margin:0">Bildirilecek çıkışlar · ${outs.reduce((t,r)=>t+people(r).length,0)} kişi</h2>${outs.length?`<button class="pill sm pri" data-kbsall="out">Tümünü bildirildi işaretle</button>`:''}</div>${tbl(outs,'out')}</div>
+ ${done.length?`<p class="sample" style="margin-top:16px">Bugün bildirilenler: ${done.map(r=>esc(r.guest)).join(', ')}</p>`:''}`}
+function kbsRows(){return kbsPending().flatMap(r=>people(r).map(x=>[r.status==='iceride'?'Giriş':'Çıkış',x.name,x.doc==='kimlik'?'T.C. kimlik':'Pasaport',x.idno||'',x.nation||'',x.birth||'',x.gender==='E'?'Erkek':x.gender==='K'?'Kadın':'',r.room,r.in,r.out]))}
+function kbsCSV(){const rows=[['İşlem','Ad soyad','Belge','Belge no','Uyruk','Doğum tarihi','Cinsiyet','Oda','Giriş','Çıkış'],...kbsRows()];dl('kbs-'+TODAY+'.csv',rows)}
+function dl(name,rows){const csv='﻿'+rows.map(r=>r.map(c=>{const v=String(c??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function kbsPrint(){const rows=kbsRows();$('#print').innerHTML=`<div class="pf"><header><div><b style="font-size:15pt">${esc(S.hotel)}</b></div><div style="text-align:right"><b>KBS bildirim listesi</b><br>${dlong(TODAY)}</div></header>
+ <table class="pl"><thead><tr><th>İşlem</th><th>Ad soyad</th><th>Belge</th><th>No</th><th>Uyruk</th><th>Doğum</th><th>Oda</th><th>Giriş</th><th>Çıkış</th></tr></thead><tbody>${rows.map(r=>`<tr>${[r[0],r[1],r[2],r[3],r[4],r[5],r[7],dshort(r[8]),dshort(r[9])].map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="9">Bekleyen bildirim yok.</td></tr>'}</tbody></table></div>`;
+ try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
+async function kbsMark(kind,ids){const now=new Date().toISOString(),list=S.res.filter(r=>ids.includes(r.id));
+ const bad=kind==='in'&&list.find(r=>kbsMissing(r));if(bad)return toast(bad.guest+': '+kbsMissing(bad));
+ list.forEach(r=>r[kind==='in'?'kbs_in':'kbs_out']=now);const ok=(await Promise.all(list.map(r=>persist('res',r)))).every(Boolean);if(ok)toast(list.length+' kayıt bildirildi olarak işaretlendi')}
+
+/* ---- misafirler (CRM) ---- */
+let gq='',gf='hepsi',gcache=null;
+async function guestRes(){if(!CLOUD)return S.res;if(gcache&&Date.now()-gcache.t<60e3)return gcache.rows;
+ const {data,error}=await sb.from('reservations').select('*').order('check_in');if(error){toast('Misafirler alınamadı: '+error.message);return S.res}
+ gcache={t:Date.now(),rows:data.map(MAP.res.from)};return gcache.rows}
+function groupGuests(rows){const m=new Map();rows.filter(r=>r.guest!=='Anonim misafir').forEach(r=>{const k=gkey(r.phone,r.guest);let g=m.get(k);if(!g)m.set(k,g={key:k,res:[]});g.res.push(r)});
+ return [...m.values()].map(g=>{g.res.sort((a,b)=>a.in<b.in?-1:1);const last=g.res[g.res.length-1],real=g.res.filter(r=>r.status==='cikti'||r.status==='iceride');
+  const prof=(S.profiles||[]).find(p=>p.key===g.key);const birth=prof?.birth||[...g.res].reverse().find(r=>r.birth)?.birth||null;
+  return {...g,last,name:last.guest,phone:last.phone,email:[...g.res].reverse().find(r=>r.email)?.email||'',nation:last.nation,stays:real.length,nightsN:real.reduce((t,r)=>t+nights(r.in,r.out),0),spent:real.reduce((t,r)=>t+folio(r),0),mkt:g.res.some(r=>r.mkt),prof,birth,bdays:birth?daysToBday(birth):999}})}
+function daysToBday(b){const t=parse(TODAY),[,m,d]=b.split('-').map(Number);let x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d);return Math.round((x-t)/864e5)}
+async function vGuests(){
+ if(!V().querySelector('.gtbl'))V().innerHTML=head('Misafir geçmişi','Misafirler')+'<p class="loading">Yükleniyor…</p>';
+ const all=groupGuests(await guestRes());if(view!=='misafirler')return;
+ const list=all.filter(g=>(gf==='hepsi'||(gf==='tekrar'&&g.stays>=2)||(gf==='vip'&&g.prof?.vip)||(gf==='dogum'&&g.bdays<=30))&&(!gq||(g.name+' '+g.phone+' '+g.email).toLocaleLowerCase('tr').includes(gq)))
+  .sort((a,b)=>gf==='dogum'?a.bdays-b.bdays:(b.last.in>a.last.in?1:-1));
+ const rep=all.filter(g=>g.stays>=2).length,bd=all.filter(g=>g.bdays<=30).length;
+ V().innerHTML=head(all.length+' misafir · '+rep+' tekrar gelen','Misafirler')+`
+ <div class="tools"><div class="seg" role="group" aria-label="Süz">${[['hepsi','Hepsi'],['tekrar','Tekrar gelen'],['vip','VIP'],['dogum',`Doğum günü yakın${bd?' ('+bd+')':''}`]].map(([k,l])=>`<button aria-pressed="${gf===k}" data-gf="${k}">${l}</button>`).join('')}</div>
+ <input class="txt" id="gq" type="search" placeholder="Ad, telefon ya da e-posta ara" value="${esc(gq)}" style="max-width:300px" aria-label="Misafir ara"></div>
+ <div class="card gtbl" style="padding:8px 18px"><table class="tbl stack"><thead><tr><th>Misafir</th><th>Telefon</th><th class="r">Konaklama</th><th class="r">Harcama</th><th>Son geliş</th><th class="r"></th></tr></thead><tbody>
+ ${list.slice(0,300).map(g=>`<tr><td><b>${esc(g.name)}</b>${g.prof?.vip?' <span class="chip vip">VIP</span>':''}${g.bdays<=30?` <span class="chip">Doğum günü ${g.bdays===0?'bugün':g.bdays+' gün sonra'}</span>`:''}<br><span style="color:var(--mute);font-size:13px">${esc(g.nation||'')}${g.prof?.note?' · '+esc(g.prof.note.slice(0,60)):''}</span></td>
+ <td class="num">${esc(g.phone||'—')}</td><td class="r num">${g.stays} · ${g.nightsN} gece</td><td class="r num">${money(g.spent)}</td><td>${dshort(g.last.in)} ${g.last.in.slice(0,4)}</td><td class="r"><button class="pill sm ghost" data-guest="${esc(g.key)}">Aç</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Misafir bulunamadı.</td></tr>'}</tbody></table></div>`;
+ const q=$('#gq');q.addEventListener('input',()=>{gq=q.value.toLocaleLowerCase('tr');const pos=q.selectionStart;vGuests().then(()=>{const n=$('#gq');if(n){n.focus();n.setSelectionRange(pos,pos)}})})}
+async function guestDlg(key){const g=groupGuests(await guestRes()).find(x=>x.key===key);if(!g)return;const p=g.prof||{key,note:'',birth:null,vip:false};
+ openDlg(`<h2>${esc(g.name)}</h2><p style="margin:-10px 0 16px;color:var(--mute)">${esc(g.phone||'Telefon yok')}${g.email?' · '+esc(g.email):''} · ${g.stays} konaklama · ${money(g.spent)}</p>
+ <div class="fgrid"><label class="f"><span>Doğum tarihi</span><input class="txt" name="birth" type="date" value="${p.birth||g.birth||''}"></label><label class="chk" style="align-self:end;padding-bottom:10px"><input type="checkbox" name="vip" ${p.vip?'checked':''}> VIP misafir</label>
+ <label class="f full"><span>Not (tercihler, alerjiler, özel günler)</span><textarea class="txt" name="note" maxlength="2000" rows="3">${esc(p.note||'')}</textarea></label></div>
+ <div class="pays"><h3>Konaklamalar</h3>${[...g.res].reverse().map(r=>`<div class="payrow"><span>${dshort(r.in)} ${r.in.slice(0,4)} – ${dshort(r.out)} · Oda ${esc(r.room)} · ${resLabel[r.status]}</span><span class="num">${money(folio(r))}</span></div>`).join('')}</div>
+ ${g.phone?`<div class="walinks"><span class="sample">WhatsApp:</span>${waLinks({...g.last,mkt:g.mkt})}</div>`:''}
+ <p class="err" id="ferr"></p><div class="acts"><button class="pill" value="cancel">Kapat</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ f=>{const v=Object.fromEntries(new FormData(f)),isNew=!g.prof;const o=isNew?{key}:g.prof;Object.assign(o,{note:v.note.trim(),birth:v.birth||null,vip:!!v.vip});
+  if(isNew)(S.profiles=S.profiles||[]).push(o);persist('prof',o,isNew).then(ok=>{if(ok){toast('Misafir kaydedildi');if(view==='misafirler')vGuests()}})})}
+
+/* ---- faturalar (e-Arşiv'e aktarım) ---- */
+let invMonth=TODAY.slice(0,7),invCache=null;
+const accRate=d=>d>='2026-05-01'&&d<='2026-12-31'?Math.min(1,+S.acc_tax):+S.acc_tax;  // 11263 sayılı Karar: 31.12.2026'ya kadar %1
+function invCalc(r){const n=Math.max(1,nights(r.in,r.out)),st=stayTotal(r),per=st/n,kr=+S.kdv_room/100,kf=+S.kdv_food/100;let net=0,kdv=0,acc=0;
+ for(let d=r.in;d<r.out;d=addD(d,1)){const a=accRate(d)/100,x=per/(1+kr+a);net+=x;kdv+=x*kr;acc+=x*a}
+ const ex=r.extras.reduce((t,e)=>t+e.price*e.q,0),a2=accRate(addD(r.out,-1))/100,xn=ex/(1+kf+a2);
+ const R=v=>Math.round(v*100)/100;return {stay:R(st),stayNet:R(net),stayKdv:R(kdv),extra:R(ex),extraNet:R(xn),extraKdv:R(xn*kf),acc:R(acc+xn*a2),net:R(net+xn),kdv:R(kdv+xn*kf),total:R(st+ex)}}
+async function vInvoices(){V().innerHTML=head('e-Arşiv aktarımı','Faturalar')+'<p class="loading">Yükleniyor…</p>';
+ let D;try{D=await repData(invMonth)}catch(e){V().innerHTML=head('e-Arşiv aktarımı','Faturalar')+`<p class="err">Veri alınamadı: ${esc(e.message||e)}</p>`;return}if(view!=='faturalar')return;
+ const list=D.res.filter(r=>r.status==='cikti'&&r.out>=D.a&&r.out<D.b&&r.guest!=='Anonim misafir').sort((a,b)=>a.out<b.out?-1:1).map(r=>({r,c:invCalc(r)}));invCache=list;
+ const sum=k=>list.reduce((t,x)=>t+x.c[k],0),open=list.filter(x=>!x.r.inv_no);
+ const ml=parse(invMonth+'-01').toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
+ V().innerHTML=head('e-Arşiv aktarımı','Faturalar',`<div class="seg"><button data-im="-1" aria-label="Önceki ay">‹</button><button aria-pressed="true">${ml}</button><button data-im="1" aria-label="Sonraki ay">›</button></div><button class="pill pri" data-invcsv="open">Kesilmemişleri CSV indir (${open.length})</button>`)+`
+ <p class="intro" style="margin:0 0 20px">Avlu fatura kesmez. Bu liste e-Arşiv entegratörüne (Paraşüt, Logo, Uyumsoft gibi) ya da mali müşavire aktarım içindir. Fatura kesilince numarasını rezervasyonun "Fatura bilgisi" bölümüne yaz; liste kendini günceller.</p>
+ <div class="stats"><div class="card stat"><span class="mono">Toplam (vergiler dahil)</span><b>${money(sum('total'))}</b><span class="sub">${list.length} çıkış</span></div><div class="card stat"><span class="mono">Matrah</span><b>${money(sum('net'))}</b><span class="sub">KDV ve konaklama vergisi hariç</span></div><div class="card stat"><span class="mono">KDV</span><b>${money(sum('kdv'))}</b><span class="sub">geceleme %${S.kdv_room}, yiyecek %${S.kdv_food}</span></div><div class="card stat"><span class="mono">Konaklama vergisi</span><b>${money(sum('acc'))}</b><span class="sub">${open.length} fatura bekliyor</span></div></div>
+ <div class="card" style="padding:8px 18px"><table class="tbl stack"><thead><tr><th>Misafir / alıcı</th><th>Çıkış</th><th class="r">Matrah</th><th class="r">KDV</th><th class="r">Kon. vergisi</th><th class="r">Toplam</th><th>Fatura</th><th class="r"></th></tr></thead><tbody>
+ ${list.map(({r,c})=>`<tr><td><b>${esc(r.inv?.name||r.guest)}</b><br><span style="color:var(--mute);font-size:13px">${r.inv?.kind==='kurumsal'?'Kurumsal':'Bireysel'}${r.inv?.taxno?' · '+esc(r.inv.taxno):''} · Oda ${esc(r.room)}</span></td><td>${dshort(r.out)}</td><td class="r num">${money(c.net)}</td><td class="r num">${money(c.kdv)}</td><td class="r num">${money(c.acc)}</td><td class="r num">${money(c.total)}</td>
+ <td>${r.inv_no?`<span class="chip iceride">${esc(r.inv_no)}</span>`:'<span class="chip">Kesilmedi</span>'}</td><td class="r"><button class="pill sm ghost" data-edit="${r.id}">Aç</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Bu ay çıkış yok.</td></tr>'}</tbody></table></div>
+ <p class="sample" style="margin-top:12px">Tutarlar vergiler dahil girilen fiyatlardan geriye hesaplanır. Oranlar Ayarlar → Vergi oranları'ndan değişir; konaklama vergisi 1 Mayıs – 31 Aralık 2026 geceleri için %1 alınır.</p>`}
+function invCSV(which){const L=(invCache||[]).filter(x=>which!=='open'||!x.r.inv_no);if(!L.length)return toast('Aktarılacak kayıt yok');
+ const f=v=>String(v.toFixed(2)).replace('.',',');
+ const rows=[['Fatura tarihi','Alıcı türü','Ad soyad / unvan','TCKN / VKN','Vergi dairesi','Adres','E-posta','Açıklama','Matrah','KDV oranı','KDV','Konaklama vergisi','Toplam','Rezervasyon no']];
+ L.forEach(({r,c})=>{const base=[r.out,r.inv?.kind==='kurumsal'?'Kurumsal':'Bireysel',r.inv?.name||r.guest,r.inv?.taxno||((r.doc_type||'kimlik')==='kimlik'&&/^\d{11}$/.test(r.idno||'')?r.idno:'11111111111'),r.inv?.office||'',r.inv?.address||'',r.email||''],ref=String(r.id).slice(0,8).toUpperCase();
+  rows.push([...base,`Konaklama · Oda ${r.room} · ${dshort(r.in)}–${dshort(r.out)} (${nights(r.in,r.out)} gece)`,f(c.stayNet),S.kdv_room,f(c.stayKdv),f(c.acc-(c.extra?(c.extraNet*accRate(addD(r.out,-1))/100):0)),f(c.stay),ref]);
+  if(c.extra)rows.push([...base,'Yiyecek ve içecek (oda hesabı)',f(c.extraNet),S.kdv_food,f(c.extraKdv),f(c.extraNet*accRate(addD(r.out,-1))/100),f(c.extra),ref])});
+ dl(`fatura-aktarim-${invMonth}.csv`,rows)}
+
+/* ---- online rezervasyon (herkese açık sayfa) ---- */
+const BT={tr:{title:'Online rezervasyon',in:'Giriş',out:'Çıkış',pax:'Kişi',search:'Müsaitliğe bak',none:'Bu tarihlerde uygun oda yok. Başka tarih deneyin ya da bizi arayın.',nights:'gece',total:'toplam',avg:'gecelik ortalama',pick:'Bu odayı seç',name:'Ad soyad',phone:'Telefon',email:'E-posta (isteğe bağlı)',note:'Notunuz (isteğe bağlı)',kvkk:'Aydınlatma metnini okudum.',kvkkRead:'Aydınlatma metni',mkt:'Kampanyalardan WhatsApp, SMS ya da e-postayla haberdar olmak istiyorum (isteğe bağlı).',send:'Rezervasyon talebi gönder',back:'Geri',done:'Talebiniz alındı',doneP:'Oda sizin için ayrıldı. Pansiyon talebinizi onayladığında sizi arayacak ya da WhatsApp\'tan yazacak. Ödeme girişte alınır.',ref:'Talep no',closed:'Online rezervasyon şu an kapalı.',call:'Rezervasyon için bizi arayın',bad:'Tarihleri kontrol edin: çıkış girişten sonra olmalı, en fazla 30 gece.',need:'Ad soyad ve telefon gerekli, aydınlatma metnini onaylayın.',err:'Gönderilemedi',free:'boş oda',upTo:'kişiye kadar'},
+ en:{title:'Book your stay',in:'Check-in',out:'Check-out',pax:'Guests',search:'Check availability',none:'No rooms are available for these dates. Try other dates or call us.',nights:'nights',total:'total',avg:'per night on average',pick:'Choose this room',name:'Full name',phone:'Phone',email:'Email (optional)',note:'Note (optional)',kvkk:'I have read the privacy notice.',kvkkRead:'Privacy notice (Turkish)',mkt:'I would like to receive offers by WhatsApp, SMS or email (optional).',send:'Send booking request',back:'Back',done:'Request received',doneP:'The room is held for you. The guesthouse will call or message you on WhatsApp to confirm. Payment is taken at check-in.',ref:'Request no',closed:'Online booking is closed at the moment.',call:'Call us to book',bad:'Check the dates: check-out must be after check-in, 30 nights at most.',need:'Name and phone are required, and please accept the privacy notice.',err:'Could not send',free:'rooms left',upTo:'guests max'}};
+let bk={in:addD(TODAY,1),out:addD(TODAY,3),pax:2,list:null,sel:null,done:null,info:undefined,busy:false};
+async function vBooking(){const g=$('#guest'),B=BT[lang==='tr'?'tr':'en'];document.title=B.title+(S.hotel?' · '+S.hotel:'');
+ if(bk.info===undefined){g.innerHTML='<div class="guest"><p class="loading">…</p></div>';
+  if(CLOUD){const {data,error}=await sb.rpc('booking_info');bk.info=error?null:data}else bk.info={hotel:S.hotel,on:!!S.booking_on,note:S.booking_note,address:S.address,phone:S.phone,email:S.email,kvkk:S.kvkk_text}}
+ const I=bk.info||{},top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(I.hotel||'')}</span><div class="seg" role="group" aria-label="Dil / Language">${['tr','en'].map(l=>`<button aria-pressed="${(lang==='tr'?'tr':'en')===l}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>`;
+ if(!I.on){g.innerHTML=`<div class="guest">${top}<h1>${B.closed}</h1>${I.phone?`<p><a class="pill pri" href="tel:${esc(I.phone.replace(/\s/g,''))}">${B.call}: ${esc(I.phone)}</a></p>`:''}</div>`;return}
+ if(bk.done){g.innerHTML=`<div class="guest">${top}<h1>${B.done}</h1><p style="font-size:18px">${B.doneP}</p><div class="paybox"><div class="total"><span>${B.ref}</span><b class="num">${esc(bk.done.ref)}</b></div><div class="total"><span>${bk.done.nights} ${B.nights}</span><b class="num">${money(bk.done.total)}</b></div></div>${I.phone?`<p class="sample">${esc(I.phone)}</p>`:''}</div>`;return}
+ const dates=`<form class="bkf" id="bksearch"><label class="f"><span>${B.in}</span><input class="txt" type="date" name="in" min="${TODAY}" value="${bk.in}" required></label><label class="f"><span>${B.out}</span><input class="txt" type="date" name="out" min="${addD(TODAY,1)}" value="${bk.out}" required></label><label class="f"><span>${B.pax}</span><input class="txt" type="number" name="pax" min="1" max="20" value="${bk.pax}"></label><button class="pill pri">${B.search}</button></form>`;
+ const n=nights(bk.in,bk.out);
+ const results=bk.list===null?'':bk.list.length?`<div class="bklist">${bk.list.map((x,i)=>`<article class="card bkroom${bk.sel===i?' on':''}"><div><h3>${esc(x.type)}</h3><p class="sample" style="margin:2px 0 0">${x.cap} ${B.upTo} · ${x.free} ${B.free}</p></div><div class="r"><b class="num">${money(x.total)}</b><span class="sample">${n} ${B.nights} ${B.total} · ${money(x.total/n)} ${B.avg}</span>${bk.sel===i?'':`<button class="pill sm" data-bksel="${i}">${B.pick}</button>`}</div></article>`).join('')}</div>`:`<p class="err">${B.none}</p>`;
+ const form=bk.sel==null?'':`<form class="card bkform" id="bkreq" novalidate><h2>${esc(bk.list[bk.sel].type)} · ${dshort(bk.in)} – ${dshort(bk.out)}</h2><div class="fgrid">
+  <label class="f full"><span>${B.name}</span><input class="txt" name="name" autocomplete="name" required maxlength="120"></label>
+  <label class="f"><span>${B.phone}</span><input class="txt" name="phone" type="tel" autocomplete="tel" required></label><label class="f"><span>${B.email}</span><input class="txt" name="email" type="email" autocomplete="email"></label>
+  <label class="f full"><span>${B.note}</span><input class="txt" name="note" maxlength="500"></label></div>
+  <details class="privacy"><summary>${B.kvkkRead}</summary><div class="ptext">${paras(kvkkOf({custom:I.kvkk,hotel:I.hotel,address:I.address,phone:I.phone,email:I.email}))}</div></details>
+  <label class="chk"><input type="checkbox" name="kvkk" required> ${B.kvkk}</label><label class="chk"><input type="checkbox" name="mkt"> ${B.mkt}</label>
+  <p class="err" id="bkerr"></p><div class="acts"><button class="pill" type="button" data-bksel="-1">${B.back}</button><button class="pill pri" ${bk.busy?'disabled':''}>${B.send} · ${money(bk.list[bk.sel].total)}</button></div></form>`;
+ g.innerHTML=`<div class="guest bk">${top}<h1>${B.title}</h1>${I.note?`<p class="intro">${esc(I.note)}</p>`:''}${dates}<p class="err" id="bkderr"></p>${results}${form}${CLOUD?'':'<p class="sample">Demo modu: talep, aynı tarayıcıda açık panelde "Onay bekleyen online talepler" olarak görünür.</p>'}</div>`;
+ $('#bksearch').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));bk.in=v.in;bk.out=v.out;bk.pax=Math.max(1,+v.pax||1);bk.sel=null;
+  if(!v.in||!v.out||v.out<=v.in||v.in<TODAY||nights(v.in,v.out)>30){$('#bkderr').textContent=B.bad;return}
+  if(CLOUD){const {data,error}=await sb.rpc('booking_search',{p_in:bk.in,p_out:bk.out,p_pax:bk.pax});if(error){$('#bkderr').textContent=B.err+': '+error.message;return}bk.list=(data||[]).map(x=>({...x,total:+x.total}))}
+  else{const m=new Map();S.rooms.filter(r=>(r.cap||2)>=bk.pax&&!overlaps(r.no,bk.in,bk.out)).forEach(r=>{const t=stayCalc(r.no,bk.in,bk.out).total,x=m.get(r.type);if(!x)m.set(r.type,{type:r.type,cap:r.cap||2,free:1,total:t});else{x.free++;x.total=Math.min(x.total,t);x.cap=Math.max(x.cap,r.cap||2)}});bk.list=[...m.values()].sort((a,b)=>a.total-b.total)}
+  vBooking()};
+ const rf=$('#bkreq');if(rf){rf.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(rf)),x=bk.list[bk.sel];
+  if(v.name.trim().length<3||String(v.phone).replace(/\D/g,'').length<10||!v.kvkk){$('#bkerr').textContent=B.need;return}
+  bk.busy=true;rf.querySelector('.pri').disabled=true;
+  if(CLOUD){const {data,error}=await sb.rpc('booking_request',{p_in:bk.in,p_out:bk.out,p_pax:bk.pax,p_type:x.type,p_name:v.name.trim(),p_phone:v.phone.trim(),p_email:v.email.trim(),p_note:v.note.trim(),p_kvkk:true,p_mkt:!!v.mkt});
+   bk.busy=false;if(error){$('#bkerr').textContent=B.err+': '+error.message;rf.querySelector('.pri').disabled=false;return}bk.done={...data,total:+data.total}}
+  else{const room=S.rooms.filter(r=>r.type===x.type&&(r.cap||2)>=bk.pax&&!overlaps(r.no,bk.in,bk.out)).sort((a,b)=>stayCalc(a.no,bk.in,bk.out).total-stayCalc(b.no,bk.in,bk.out).total)[0];bk.busy=false;
+   if(!room){$('#bkerr').textContent=B.none;return}const o={id:uid(),guest:v.name.trim(),phone:v.phone.trim(),email:v.email.trim(),idno:'',nation:'TC',room:room.no,in:bk.in,out:bk.out,pax:bk.pax,status:'talep',note:v.note.trim(),extras:[],source:'web',kvkk:true,mkt:!!v.mkt,stay_price:stayCalc(room.no,bk.in,bk.out).total,companions:[],created_at:new Date().toISOString()};
+   S.res.push(o);save();bk.done={ref:o.id.slice(0,8).toUpperCase(),total:o.stay_price,nights:nights(o.in,o.out)}}
+  vBooking()}}}
+
+/* ---- ayarlar: online rezervasyon, KVKK, WhatsApp, vergi ---- */
+const bookUrl=()=>baseUrl()+'#rezervasyon';
+const bookCard=()=>`<form class="card" id="bookf" novalidate style="margin-top:16px"><h2>Online rezervasyon</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Misafir sitenizden ya da Instagram'dan tarih seçip talep gönderir; oda onaylayana kadar ayrılır. Fiyat, Fiyatlar ekranındaki kurallardan hesaplanır.</p>
+ <label class="chk"><input type="checkbox" name="booking_on" ${S.booking_on?'checked':''}> Online rezervasyon açık</label>
+ <label class="f" style="margin-top:12px"><span>Sayfada görünecek not</span><input class="txt" name="booking_note" maxlength="300" value="${esc(S.booking_note||'')}" placeholder="Kahvaltı dahildir. Giriş 14:00, çıkış 11:00."></label>
+ <label class="f" style="margin-top:12px"><span>İşletme e-postası</span><input class="txt" name="email" type="email" value="${esc(S.email||'')}"></label>
+ <label class="f" style="margin-top:12px"><span>Rezervasyon sayfası</span><span class="copyrow"><input class="txt" readonly value="${esc(bookUrl())}"><button class="pill sm" type="button" data-copy="${esc(bookUrl())}">Kopyala</button><a class="pill sm" href="#rezervasyon" target="_blank" rel="noopener">Aç</a></span></label>
+ <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>`;
+const kvkkCard=()=>`<form class="card" id="kvkkf" novalidate style="margin-top:16px"><h2>KVKK ve misafir verisi</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Aydınlatma metni misafir menüsünde, online rezervasyonda ve yazdırılan formda görünür. Boş bırakırsan işletme bilgilerinle doldurulmuş hazır şablon kullanılır; yayına almadan önce hukuk danışmanına ya da mali müşavirine kontrol ettir.</p>
+ <label class="f"><span>Aydınlatma metni</span><textarea class="txt" name="kvkk_text" rows="7" placeholder="Boş: hazır şablon">${esc(S.kvkk_text||'')}</textarea></label>
+ <div class="acts" style="justify-content:flex-start;margin:10px 0 0"><button class="pill sm" type="button" data-kvkktpl>Şablonu kutuya aktar</button><button class="pill sm" type="button" data-kvkkprint>Önizle ve yazdır</button></div>
+ <label class="f" style="margin-top:14px"><span>Konaklama bittikten sonra kişisel veriyi saklama süresi (ay)</span><input class="txt" name="retention_mo" type="number" min="6" max="120" value="${S.retention_mo||36}" style="max-width:140px"></label>
+ <div class="acts" style="justify-content:flex-start;margin-top:16px"><button class="pill pri">Kaydet</button><button class="pill ghost" type="button" data-anon>Süresi dolanları anonimleştir</button></div></form>`;
+const waCard=()=>`<form class="card" id="waf" novalidate style="margin-top:16px"><h2>WhatsApp mesaj şablonları</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Rezervasyonda ve misafir kartında tek dokunuşla WhatsApp'ı hazır mesajla açar; mesajı sen gönderirsin. Kullanılabilir alanlar: {ad} {otel} {giris} {cikis} {gece} {oda} {tutar} {ref} {adres}. Kampanya mesajı yalnızca ticari ileti rızası olan misafirlere açılır; toplu gönderimden önce İYS kaydı gerekir.</p>
+ ${Object.entries(WA_KIND).map(([k,l])=>`<label class="f" style="margin-top:10px"><span>${l}</span><textarea class="txt" name="${k}" rows="2" placeholder="${esc(WA_DEF[k])}">${esc(S.wa_tpl?.[k]||'')}</textarea></label>`).join('')}
+ <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>`;
+const taxCard=()=>`<form class="card" id="taxf" novalidate style="margin-top:16px"><h2>Vergi oranları</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Faturalar ekranında fiyatlardan matrah ve vergiyi ayırmak için kullanılır. Turizm işletme belgesi olmayan tesislerde geceleme KDV'si %20'dir. Konaklama vergisi 1 Mayıs – 31 Aralık 2026 için %1'e indirildi; o tarihlerdeki gecelere otomatik %1 uygulanır.</p>
+ <div class="fgrid"><label class="f"><span>Geceleme KDV (%)</span><input class="txt" name="kdv_room" type="number" min="0" max="30" step="1" value="${S.kdv_room}"></label><label class="f"><span>Yiyecek-içecek KDV (%)</span><input class="txt" name="kdv_food" type="number" min="0" max="30" step="1" value="${S.kdv_food}"></label><label class="f"><span>Konaklama vergisi (%)</span><input class="txt" name="acc_tax" type="number" min="0" max="10" step="0.5" value="${S.acc_tax}"></label></div>
+ <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>`;
+function bindSettings2(){const sub=(id,fn)=>{const f=$('#'+id);if(f)f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));const m=fn(v,f);if(m===false)return;if(await saveSettings())toast('Kaydedildi')}};
+ sub('bookf',v=>{Object.assign(S,{booking_on:!!v.booking_on,booking_note:v.booking_note.trim(),email:v.email.trim()});bk.info=undefined});
+ sub('kvkkf',v=>{Object.assign(S,{kvkk_text:v.kvkk_text.trim(),retention_mo:Math.min(120,Math.max(6,+v.retention_mo||36))})});
+ sub('waf',v=>{const t={};Object.keys(WA_KIND).forEach(k=>{if(v[k].trim())t[k]=v[k].trim()});S.wa_tpl=t});
+ sub('taxf',v=>{const n=(x,d,max)=>{const y=num(x);return y>=0&&y<=max?y:d};Object.assign(S,{kdv_room:n(v.kdv_room,10,30),kdv_food:n(v.kdv_food,10,30),acc_tax:n(v.acc_tax,2,10)})})}
+function anonDlg(){const cut=addD(TODAY,-Math.round((S.retention_mo||36)*30.44));
+ const local=CLOUD?null:S.res.filter(r=>['cikti','iptal','gelmedi'].includes(r.status)&&r.out<cut&&r.guest!=='Anonim misafir');
+ openDlg(`<h2>Eski misafir verisini anonimleştir</h2><p>Konaklaması ${S.retention_mo||36} aydan önce biten misafirlerin adı, telefonu, e-postası, kimlik ve doğum bilgileri, refakatçileri ve notları silinir. Tutarlar ve tarihler raporlar için kalır; faturası kesilmiş kayıtlarda fatura bilgisi saklanır. ${local?`<b>${local.length} kayıt</b> etkilenecek.`:''} Bu işlem geri alınamaz.</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Anonimleştir</button></div>`,
+ ()=>{(async()=>{let n=0;if(CLOUD){const {data,error}=await sb.rpc('anonymize_guests');if(error)return toast('Yapılamadı: '+error.message);n=data;gcache=null;await loadAll()}
+  else{local.forEach(r=>Object.assign(r,{guest:'Anonim misafir',phone:'',email:'',idno:'',birth:null,gender:'',companions:[],note:'',mkt:false,inv:r.inv_no?r.inv:null}));n=local.length;const keys=new Set(S.res.map(r=>gkey(r.phone,r.guest)));S.profiles=(S.profiles||[]).filter(p=>keys.has(p.key));save();render()}
+  toast(n+' kayıt anonimleştirildi')})()})}
+
+/* ---- mutfak fişi ---- */
+const BOOT=Date.now();
+const autoOn=()=>{try{return localStorage.getItem('avlu-autoprint')==='1'}catch(_){return false}};
+const autoPrintToggle=()=>`<label class="chk sm" title="Bu cihazda, Siparişler ekranı açıkken"><input type="checkbox" id="autoprint" ${autoOn()?'checked':''}> Yeni siparişte fiş yazdır</label>`;
+function printTicket(o){const t=new Date(o.t||Date.now());
+ $('#print').innerHTML=`<div class="tk"><b class="tkh">${esc(srcLabel(o.src))}</b><div>${esc(S.hotel)} · ${t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} · #${String(o.id).slice(0,4).toUpperCase()}</div><hr>
+ ${o.items.map(i=>`<div class="tkl"><b>${i.q} ×</b> ${esc(iname(i))}</div>`).join('')}${o.note?`<hr><div class="tkn">Not: ${esc(o.note)}</div>`:''}<hr><div class="tkl"><span>Toplam</span><b>${money(orderTotal(o))}</b></div></div>`;
+ try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
+function autoTicket(){if(!autoOn())return;let done;try{done=new Set(JSON.parse(sessionStorage.getItem('avlu-printed')||'[]'))}catch(_){done=new Set()}
+ const fresh=S.orders.filter(o=>o.status==='yeni'&&o.t>=BOOT&&!done.has(o.id));if(!fresh.length)return;
+ fresh.forEach(o=>done.add(o.id));try{sessionStorage.setItem('avlu-printed',JSON.stringify([...done].slice(-200)))}catch(_){}
+ setTimeout(()=>fresh.forEach(printTicket),60)}
+
+/* ---- takvimde sürükle-bırak ---- */
+let drag=null,dragJust=false;
+const cellAt=(x,y)=>{const c=document.elementsFromPoint(x,y).find(el=>el.matches&&el.matches('.c[data-cell]'));if(!c)return null;const [room,day]=c.dataset.cell.split('|');return {room,day}};
+const datesLocked=r=>r.status==='iceride'||(r.source&&r.source!=='direkt'&&r.source!=='web');
+function dropTarget(d,c){const r=d.r,n=nights(r.in,r.out),ni=datesLocked(r)?r.in:addD(r.in,nights(d.grab,c.day));return {room:c.room,in:ni,out:addD(ni,n)}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-drag]');if(!b||e.button!==0||!can('res'))return;
+ const r=S.res.find(x=>x.id===b.dataset.drag);if(!r||!ACT(r.status))return;const c=cellAt(e.clientX,e.clientY);drag={r,b,x:e.clientX,y:e.clientY,grab:c?.day||r.in,on:false,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.on&&Math.hypot(dx,dy)<6)return;
+ if(!drag.on){drag.on=true;drag.b.classList.add('dragging')}e.preventDefault();drag.b.style.transform=`translate(${dx}px,${dy}px)`;
+ $$('.c.drop').forEach(x=>x.classList.remove('drop'));const c=cellAt(e.clientX,e.clientY);if(!c)return;const t=dropTarget(drag,c),bad=overlaps(t.room,t.in,t.out,drag.r.id);
+ for(let d=t.in;d<t.out;d=addD(d,1)){const cell=$(`.c[data-cell="${CSS.escape(t.room+'|'+d)}"]`);if(cell)cell.classList.add('drop'),cell.classList.toggle('bad',!!bad)}},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.on)return;dragJust=true;setTimeout(()=>dragJust=false,120);
+ d.b.style.transform='';d.b.classList.remove('dragging');$$('.c.drop').forEach(x=>x.classList.remove('drop','bad'));const c=cellAt(e.clientX,e.clientY);if(c)moveRes(d.r,dropTarget(d,c))});
+document.addEventListener('pointercancel',()=>{if(!drag)return;drag.b.style.transform='';drag.b.classList.remove('dragging');$$('.c.drop').forEach(x=>x.classList.remove('drop','bad'));drag=null});
+document.addEventListener('click',e=>{if(dragJust){e.stopPropagation();e.preventDefault();dragJust=false}},true);
+function moveRes(r,t){if(t.room===r.room&&t.in===r.in)return;const c=overlaps(t.room,t.in,t.out,r.id);if(c)return toast(`Oda ${t.room} bu tarihlerde dolu: ${c.guest}, ${dshort(c.in)}–${dshort(c.out)}`);
+ const oldP=stayTotal(r),newP=stayCalc(t.room,t.in,t.out).total,diff=Math.abs(oldP-newP)>0.5;
+ openDlg(`<h2>Rezervasyonu taşı</h2><p style="margin:0 0 14px">${esc(r.guest)}: Oda ${esc(r.room)}, ${dshort(r.in)}–${dshort(r.out)} <b>→</b> Oda ${esc(t.room)}, ${dshort(t.in)}–${dshort(t.out)}${datesLocked(r)&&t.room!==r.room?' (tarihler aynı kalır)':''}</p>
+ ${diff?`<label class="chk"><input type="radio" name="pr" value="keep" checked> Fiyatı koru: ${money(oldP)}</label><label class="chk"><input type="radio" name="pr" value="new"> Yeni oda ve tarihe göre hesapla: ${money(newP)}</label>`:''}
+ <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Taşı</button></div>`,
+ f=>{const v=Object.fromEntries(new FormData(f)),from=r.room;Object.assign(r,{room:t.room,in:t.in,out:t.out});if(diff&&v.pr==='new')r.stay_price=newP;else if(r.stay_price==null)r.stay_price=oldP;
+  const ops=[persist('res',r)];if(r.status==='iceride'&&from!==t.room){const a=roomOf(from),b=roomOf(t.room);a.clean=false;b.clean=true;ops.push(persist('room',a),persist('room',b))}
+  Promise.all(ops).then(x=>x.every(Boolean)&&toast(`${r.guest} taşındı: Oda ${t.room}, ${dshort(t.in)}`))})}
+
+/* ---- dil: TR EN DE RU ---- */
+const LANGS=['tr','en','de','ru'];
+Object.assign(T.tr,{sendErr:'Sipariş gönderilemedi, tekrar dene.',privacy:'Kişisel verileriniz hakkında',privacyTr:''});
+Object.assign(T.en,{sendErr:'The order could not be sent. Please try again.',privacy:'Your personal data',privacyTr:'This notice is published in Turkish under Turkish data protection law (KVKK).'});
+T.de={hi:'Willkommen',q:'Was dürfen wir bringen?',send:'Bestellung senden',note:'Anmerkung (optional)',items:'Artikel',sent:'Ihre Bestellung ist in der Küche',again:'Neue Bestellung',st:['Erhalten','In Zubereitung','Serviert'],bad:'Dieser QR-Code ist unbekannt.',room:'Zimmer',bill:'Der Betrag wird auf Ihre Zimmerrechnung gesetzt.',table:'Sie zahlen am Tisch.',pay:'Mit Karte zahlen',payRoom:'Zahlen Sie jetzt mit Karte oder lassen Sie es auf die Zimmerrechnung setzen.',payTable:'Ohne Warten am Tisch mit Karte zahlen.',paid:'Bezahlt, danke',paying:'Zahlungsseite wird geöffnet…',payErr:'Die Zahlungsseite konnte nicht geöffnet werden.',callW:'Kellner rufen',callB:'Rechnung bitte',seeTab:'Rechnung ansehen',called:'Ein Kellner kommt.',billCalled:'Ihre Rechnung kommt.',already:'Anfrage gesendet, gleich ist jemand bei Ihnen.',tabTitle:'Tischrechnung',tabEmpty:'Für diesen Tisch gibt es keine offene Rechnung.',remaining:'Offen',paidL:'Bezahlt',callErr:'Senden fehlgeschlagen, bitte erneut versuchen.',secure:'Ihre Kartendaten werden nicht mit der Pension geteilt; die Zahlung erfolgt auf der sicheren Seite des Anbieters.',sendErr:'Die Bestellung konnte nicht gesendet werden. Bitte erneut versuchen.',privacy:'Ihre personenbezogenen Daten',privacyTr:'Dieser Hinweis ist nach türkischem Datenschutzrecht (KVKK) auf Türkisch veröffentlicht.'};
+T.ru={hi:'Добро пожаловать',q:'Что вам принести?',send:'Отправить заказ',note:'Комментарий (необязательно)',items:'шт.',sent:'Ваш заказ на кухне',again:'Новый заказ',st:['Принят','Готовится','Подан'],bad:'Этот QR-код не распознан.',room:'Номер',bill:'Сумма будет добавлена к счёту номера.',table:'Оплата за столом.',pay:'Оплатить картой',payRoom:'Можно оплатить картой сейчас, иначе сумма будет добавлена к счёту номера.',payTable:'Оплатите картой, не дожидаясь официанта.',paid:'Оплачено, спасибо',paying:'Открываем страницу оплаты…',payErr:'Не удалось открыть страницу оплаты.',callW:'Позвать официанта',callB:'Попросить счёт',seeTab:'Посмотреть счёт',called:'Официант уже идёт.',billCalled:'Счёт несут.',already:'Запрос отправлен, к вам скоро подойдут.',tabTitle:'Счёт стола',tabEmpty:'Для этого стола нет открытого счёта.',remaining:'Осталось',paidL:'Оплачено',callErr:'Не удалось отправить, попробуйте ещё раз.',secure:'Данные карты не передаются отелю; оплата проходит на защищённой странице платёжного сервиса.',sendErr:'Не удалось отправить заказ. Попробуйте ещё раз.',privacy:'Ваши персональные данные',privacyTr:'Уведомление опубликовано на турецком языке в соответствии с турецким законом о защите данных (KVKK).'};
+const CAT18={en:catEn,de:{'Kahvaltı':'Frühstück','Sıcak içecekler':'Heißgetränke','Soğuk içecekler':'Kaltgetränke','Atıştırmalık':'Snacks','Akşam':'Abendessen','Tatlı':'Dessert','Ana yemek':'Hauptgerichte'},
+ ru:{'Kahvaltı':'Завтрак','Sıcak içecekler':'Горячие напитки','Soğuk içecekler':'Холодные напитки','Atıştırmalık':'Закуски','Akşam':'Ужин','Tatlı':'Десерты','Ana yemek':'Основные блюда'}};
+const tn=m=>lang==='tr'?m.name:lang==='en'?(m.en||m.name):(m.i18n?.[lang]||m.en||m.name);
+const tc=c=>lang==='tr'?c:(CAT18[lang]?.[c]||catEn[c]||c);
+const DEMO18={'Serpme kahvaltı (kişi)':['Türkisches Frühstück (pro Person)','Турецкий завтрак (на человека)'],'Menemen':['Menemen (Rührei mit Tomaten)','Менемен (яичница с томатами)'],'Sahanda sucuklu yumurta':['Spiegeleier mit Sucuk','Яичница с суджуком'],'Çay':['Türkischer Tee','Турецкий чай'],'Türk kahvesi':['Türkischer Kaffee','Турецкий кофе'],'Filtre kahve':['Filterkaffee','Фильтр-кофе'],'Taze sıkma portakal':['Frisch gepresster Orangensaft','Свежевыжатый апельсиновый сок'],'Ayran':['Ayran (Joghurtgetränk)','Айран'],'Su 0,5 L':['Wasser 0,5 l','Вода 0,5 л'],'Peynirli gözleme':['Gözleme mit Käse','Гёзлеме с сыром'],'Meyve tabağı':['Obstteller','Фруктовая тарелка'],'Izgara levrek':['Gegrillter Wolfsbarsch','Сибас на гриле'],'Mevsim salata':['Salat der Saison','Сезонный салат'],'Ev yapımı baklava':['Hausgemachte Baklava','Домашняя пахлава']};
+if(!CLOUD)S.menu.forEach(m=>{if(!m.i18n&&DEMO18[m.name])m.i18n={de:DEMO18[m.name][0],ru:DEMO18[m.name][1]}});
+
+/* ---- v10 tıklamaları ---- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;const d=t.dataset;
+ if('addcomp' in d){$('#comps').insertAdjacentHTML('beforeend',compRow({nation:'TC'}));$('#comps .comp:last-child input').focus()}
+ else if('kvkkprint' in d){const f=t.closest('form');printKvkk(f?.guest?.value||'')}
+ else if('kvkktpl' in d){const ta=t.closest('form').kvkk_text;ta.value=kvkkText({hotel:S.hotel,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo});ta.focus()}
+ else if('anon' in d)anonDlg();
+ else if(d.approve)approve(d.approve);
+ else if(d.reject){const r=S.res.find(x=>x.id===d.reject);openDlg(`<h2>Talebi reddet</h2><p>${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}. Oda yeniden satışa açılır.${r.phone?' Misafire haber vermeyi unutma.':''}</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Reddet</button></div>`,()=>{r.status='iptal';persist('res',r).then(ok=>ok&&toast('Talep reddedildi'))})}
+ else if(d.ticket){const o=S.orders.find(x=>x.id===d.ticket);if(o)printTicket(o)}
+ else if(d.kbsmark){const [k,id]=d.kbsmark.split(':');kbsMark(k,[id])}
+ else if(d.kbsall){const k=d.kbsall;kbsMark(k,kbsPending().filter(r=>k==='in'?r.status==='iceride':r.status==='cikti').map(r=>r.id))}
+ else if('kbscsv' in d)kbsCSV();
+ else if('kbsprint' in d)kbsPrint();
+ else if(d.gf){gf=d.gf;vGuests()}
+ else if(d.guest)guestDlg(d.guest);
+ else if(d.im){invMonth=addMonth(invMonth,+d.im);vInvoices()}
+ else if(d.invcsv)invCSV(d.invcsv);
+ else if(d.bksel!==undefined){bk.sel=+d.bksel<0?null:+d.bksel;vBooking();requestAnimationFrame(()=>$('#bkreq')?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}))}
+});
+document.addEventListener('change',e=>{if(e.target.id==='autoprint'){try{localStorage.setItem('avlu-autoprint',e.target.checked?'1':'0')}catch(_){}toast(e.target.checked?'Yeni siparişler bu cihazda yazdırılacak':'Otomatik fiş kapalı')}});
+
 function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y)}
 document.addEventListener('change',e=>{const t=e.target,id=t.dataset?.toggle;
  if(id){const m=item(id);m.on=t.checked;persist('item',m)}
