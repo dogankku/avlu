@@ -244,6 +244,13 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14px;border-top:1px solid var(--line)}
 .hrow:first-of-type{border-top:0}
 .hbar{height:10px;background:var(--card2);border-radius:999px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.tabcard{text-align:left;cursor:pointer;border:0;font:inherit;color:inherit;width:100%;display:block}
+.tabcard.open{box-shadow:inset 0 0 0 2px var(--accent)}
+.tabcard .chip{margin:2px 4px 0 0}
+.callband{margin-bottom:16px;box-shadow:inset 0 0 0 2px var(--accent)}
+.callband li{flex-wrap:wrap}
+.split{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.gacts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .explink{display:flex;gap:6px}.explink input{font-size:13px;min-height:36px;padding:6px 10px}
 @media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd .f:nth-child(3),.chanadd button{grid-column:1/-1}}
 @media (max-width:980px){.demo-role{flex-direction:row;align-items:center;margin:0 0 0 8px;flex:none}.demo-role .mono{display:none}}
@@ -433,6 +440,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
   <a class="tab" href="#rezervasyonlar" data-need="res">Rezervasyonlar</a>
   <a class="tab" href="#menu-qr">Menü ve QR</a>
   <a class="tab" href="#siparisler">Siparişler <span class="badge" id="obadge" hidden>0</span></a>
+  <a class="tab" href="#masalar">Masalar <span class="badge" id="cbadge" hidden>0</span></a>
   <a class="tab" href="#fiyatlar" data-need="admin">Fiyatlar</a>
   <a class="tab" href="#raporlar" data-need="admin">Raporlar</a>
   <a class="tab" href="#ayarlar" data-need="admin">Ayarlar</a>
@@ -472,7 +480,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
 
 /* ---------------- data ---------------- */
-const KEY='avlu-demo-v5';
+const KEY='avlu-demo-v6';
 function demoRates(){const y=new Date().getFullYear(),c=new Date().toISOString();return [
   {id:uid(),name:'Hafta sonu',date_from:`${y}-01-01`,date_to:`${y+1}-12-31`,room:null,weekdays:[5,6],mode:'yuzde',value:15,priority:0,created_at:c},
   {id:uid(),name:'Yaz sezonu',date_from:`${y+1}-06-15`,date_to:`${y+1}-09-15`,room:null,weekdays:null,mode:'yuzde',value:40,priority:1,created_at:c},
@@ -505,13 +513,13 @@ function seed(){
  const now=Date.now(), find=(n,q)=>{const m=menu.find(m=>m.name.startsWith(n));return {id:m.id,name:m.name,en:m.en,price:m.price,q}};
  const orders=[
   {id:uid(),src:'oda-201',items:[find('Serpme',2),find('Türk',1)],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
-  {id:uid(),src:'masa-2',items:[find('Ayran',3),find('Peynirli',1)],note:'',t:now-11*6e4,status:'hazirlaniyor'},
+  {id:uid(),src:'masa-2',items:[find('Ayran',3),find('Peynirli',1)],note:'',t:now-11*6e4,status:'hazirlaniyor',tab_id:'demo-tab-2'},
   {id:uid(),src:'oda-202',items:[find('Menemen',1)],note:'',t:now-40*6e4,status:'teslim',billed:true},
  ];
  res[1].extras.push({name:'Menemen',q:1,price:220});
  const P=(r,amount,method,kind,dago)=>({id:uid(),res_id:r.id,amount,method,kind,note:'',created_at:new Date(now-dago*864e5).toISOString()});
  const pay=[P(res[0],2000,'kart','kapora',20),P(res[2],1500,'havale','kapora',9),P(res[4],8000,'nakit','odeme',1),P(res[6],3000,'havale','kapora',5)];
- return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),base:''};
+ return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),tabs:[{id:'demo-tab-2',src:'masa-2',status:'acik',discount:0,note:'',opened_at:new Date(now-14*6e4).toISOString()}],tabPays:[],calls:[{id:uid(),src:'masa-3',kind:'garson',created_at:new Date(now-2*6e4).toISOString(),done_at:null}],base:''};
 }
 /* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
 /* Müşteri seçimi: ?p=<kısa ad> → config.js'teki AVLU_MUSTERILER; ?demo → tarayıcıda demo; ikisi de yoksa AVLU_CONFIG */
@@ -521,7 +529,7 @@ const UNKNOWN=!!TENANT&&!TEN&&!DEMO;
 const CFG=DEMO||UNKNOWN?{}:TENANT?TEN:(window.AVLU_CONFIG||{});
 const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 const CLOUD=!!sb;
-const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],base:''});
+const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
 let session=null,ready=!CLOUD,staffDenied=false;
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return s}catch(e){}return seed()}
 /* roller: yonetici her şey; resepsiyon rezervasyon+ödeme; mutfak sipariş+menü (misafir bilgisi görmez) */
@@ -541,6 +549,9 @@ const MAP={
   from:r=>{const {payments,...x}=r;return {...x,in:r.check_in,out:r.check_out,extras:r.extras||[],stay_price:r.stay_price==null?null:+r.stay_price}}},
  rate:{t:'rate_rules',k:'id',to:r=>({id:r.id,name:r.name,date_from:r.date_from,date_to:r.date_to,room:r.room||null,weekdays:r.weekdays&&r.weekdays.length?r.weekdays:null,mode:r.mode,value:r.value,priority:r.priority||0}),from:r=>({...r,value:+r.value})},
  chan:{t:'channels',k:'id',to:c=>({id:c.id,room:c.room,kind:c.kind,url:c.url,active:c.active!==false}),from:c=>c},
+ tab:{t:'tabs',k:'id',to:t=>({id:t.id,src:t.src,status:t.status,discount:t.discount||0,note:t.note||''}),from:t=>{const {tab_payments,...x}=t;return {...x,discount:+x.discount}}},
+ tpay:{t:'tab_payments',k:'id',to:p=>({id:p.id,tab_id:p.tab_id,amount:p.amount,method:p.method,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
+ call:{t:'calls',k:'id',to:c=>({id:c.id,done_at:c.done_at}),from:c=>c},
  pay:{t:'payments',k:'id',to:p=>({id:p.id,res_id:p.res_id,amount:p.amount,method:p.method,kind:p.kind,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
  item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
  table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
@@ -559,13 +570,13 @@ async function loadAll(){
  if(!CLOUD||!session)return;
  const since=addD(TODAY,-3),q=t=>sb.from(t).select('*');
  const rs=await Promise.all([q('settings'),q('rooms').order('sort').order('no'),sb.from('reservations').select('*,payments(*)').gte('check_out',addD(TODAY,-60)).order('check_in'),
-  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at'),q('channels').order('created_at'),q('rate_rules').order('date_from')]);
+  q('menu_items').order('sort').order('name'),q('seating').order('sort'),q('orders').or(`status.neq.teslim,created_at.gte.${since}`).order('created_at'),q('channels').order('created_at'),q('rate_rules').order('date_from'),sb.from('tabs').select('*,tab_payments(*)').or(`status.eq.acik,closed_at.gte.${since}`),q('calls').is('done_at',null).order('created_at')]);
  const bad=rs.find(x=>x.error);if(bad){toast('Veri alınamadı: '+bad.error.message);return}
- const [st,rm,re,mi,se,or,ch,rt]=rs.map(x=>x.data);
- const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1;
- S={v:3,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),channels:ch,rates:rt.map(MAP.rate.from),orders:or.map(MAP.order.from)};
+ const [st,rm,re,mi,se,or,ch,rt,tb,cl]=rs.map(x=>x.data);
+ const before=ready?S.orders.filter(o=>o.status==='yeni').length:-1,callsBefore=ready?(S.calls||[]).length:-1;
+ S={v:3,hotel:st[0]?.hotel||'',base:st[0]?.base||'',address:st[0]?.address||'',phone:st[0]?.phone||'',taxinfo:st[0]?.taxinfo||'',pay:re.flatMap(r=>(r.payments||[]).map(MAP.pay.from)),rooms:rm.map(MAP.room.from),res:re.map(MAP.res.from),menu:mi.map(MAP.item.from),tables:se.map(MAP.table.from),channels:ch,rates:rt.map(MAP.rate.from),tabs:tb.map(MAP.tab.from),tabPays:tb.flatMap(t=>(t.tab_payments||[]).map(MAP.tpay.from)),calls:cl,orders:or.map(MAP.order.from)};
  ready=true;const now=S.orders.filter(o=>o.status==='yeni').length;
- if(before>=0&&now>before)beep();
+ if((before>=0&&now>before)||(callsBefore>=0&&S.calls.length>callsBefore))beep();
  const typing=document.activeElement&&$('#view').contains(document.activeElement)&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
  if(!dlg.open&&!typing)render(before>=0&&now>before)}
 let chan=null;
@@ -651,7 +662,7 @@ addEventListener('resize',fitWord);document.fonts?.ready.then(fitWord);
 $$('[data-glide]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(lenis)lenis.scrollTo(t,{duration:1.6});else t.scrollIntoView()}));
 
 /* ---------------- router ---------------- */
-const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar'};
+const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',masalar:'Masalar',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar'};
 let view='giris';
 function route(){
  const h=location.hash.slice(1);
@@ -670,6 +681,7 @@ addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){const old=S.orders.length
 
 function render(fresh){
  const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
+ const nc=(S.calls||[]).filter(c=>!c.done_at).length,cb=$('#cbadge');cb.hidden=!nc;cb.textContent=nc;
  if(view==='giris')return;
  if(UNKNOWN){const box=view.startsWith('misafir-')?$('#guest'):V();box.innerHTML='<div class="guest"><h1>İşletme bulunamadı</h1><p style="color:var(--mute)">Bu bağlantı geçerli değil. QR kodunu yeniden okutun ya da işletmeye haber verin.</p></div>';if(!view.startsWith('misafir-'))$('.side').hidden=true;return}
  if(view.startsWith('misafir-'))return guest();
@@ -680,7 +692,7 @@ function render(fresh){
  $$('.side a.tab').forEach(a=>{a.hidden=!!a.dataset.need&&!can(a.dataset.need)});
  if(!allowed(view)){location.replace('#siparisler');return}
  $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders,fiyatlar:vRates,raporlar:vReports,ayarlar:vSettings})[view](fresh);
+ ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders,masalar:vTables,fiyatlar:vRates,raporlar:vReports,ayarlar:vSettings})[view](fresh);
  document.title=VIEWS[view]+' · Avlu';
 }
 const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
@@ -918,11 +930,11 @@ function rateForm(r){const isNew=!r;r=r||{name:'',date_from:TODAY,date_to:addD(T
 let repMonth=TODAY.slice(0,7),repCache=null;
 const addMonth=(ym,k)=>{const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+k,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
 async function repData(ym){const a=ym+'-01',b=addMonth(ym,1)+'-01';
- if(!CLOUD)return {a,b,res:S.res,pay:S.pay,orders:S.orders.map(o=>({...o,created_at:o.created_at||new Date(o.t).toISOString()}))};
- const [re,or,pa]=await Promise.all([sb.from('reservations').select('*,payments(*)').lt('check_in',b).gt('check_out',a),
-  sb.from('orders').select('*').gte('created_at',a).lt('created_at',b),sb.from('payments').select('*').gte('created_at',a).lt('created_at',b)]);
- const e=[re,or,pa].find(x=>x.error);if(e)throw e.error;
- return {a,b,res:re.data.map(x=>({...MAP.res.from(x),_pays:(x.payments||[]).map(MAP.pay.from)})),pay:pa.data.map(MAP.pay.from),orders:or.data.map(MAP.order.from)}}
+ if(!CLOUD)return {a,b,res:S.res,pay:S.pay,tpay:S.tabPays||[],orders:S.orders.map(o=>({...o,created_at:o.created_at||new Date(o.t).toISOString()}))};
+ const [re,or,pa,tp]=await Promise.all([sb.from('reservations').select('*,payments(*)').lt('check_in',b).gt('check_out',a),
+  sb.from('orders').select('*').gte('created_at',a).lt('created_at',b),sb.from('payments').select('*').gte('created_at',a).lt('created_at',b),sb.from('tab_payments').select('*').gte('created_at',a).lt('created_at',b)]);
+ const e=[re,or,pa,tp].find(x=>x.error);if(e)throw e.error;
+ return {a,b,res:re.data.map(x=>({...MAP.res.from(x),_pays:(x.payments||[]).map(MAP.pay.from)})),pay:pa.data.map(MAP.pay.from),tpay:tp.data.map(MAP.tpay.from),orders:or.data.map(MAP.order.from)}}
 // ayın payı: rezervasyonun gecelerinden bu aya düşenler, tutar da aynı oranda
 function repCalc(D){const {a,b}=D,days=nights(a,b),R=S.rooms.length,avail=R*days,bySrc={},daily=Array(days).fill(0);let sold=0,rev=0;
  const res=D.res.filter(r=>r.status!=='iptal'&&r.status!=='gelmedi'&&r.in<b&&r.out>a);
@@ -931,6 +943,7 @@ function repCalc(D){const {a,b}=D,days=nights(a,b),R=S.rooms.length,avail=R*days
  const ord=D.orders.filter(o=>o.status==='teslim'&&inM(o.created_at)),items={};
  ord.forEach(o=>o.items.forEach(i=>{const k=iname(i);items[k]=items[k]||{q:0,t:0};items[k].q+=i.q;items[k].t+=(i.price??item(i.id)?.price??0)*i.q}));
  const byM={};let coll=0;D.pay.filter(p=>inM(p.created_at)).forEach(p=>{const v=p.kind==='iade'?-p.amount:p.amount;byM[p.method]=(byM[p.method]||0)+v;coll+=v});
+ (D.tpay||[]).filter(p=>inM(p.created_at)).forEach(p=>{byM[p.method]=(byM[p.method]||0)+p.amount;coll+=p.amount});
  return {days,R,avail,sold,rev,occ:avail?sold/avail:0,adr:sold?rev/sold:0,revpar:avail?rev/avail:0,bySrc,daily,
   ordRev:ord.reduce((t,o)=>t+orderTotal(o),0),ordN:ord.length,online:ord.filter(o=>o.paid).reduce((t,o)=>t+orderTotal(o),0),
   top:Object.entries(items).sort((x,y)=>y[1].t-x[1].t).slice(0,5),byM,coll,res,a,b}}
@@ -954,7 +967,7 @@ async function vReports(){
   <details style="margin-top:10px"><summary class="sample" style="cursor:pointer">Tablo olarak göster</summary><table class="tbl" style="margin-top:8px"><thead><tr><th>Gün</th><th class="r">Dolu oda</th><th class="r">Doluluk</th></tr></thead><tbody>${c.daily.map((n,i)=>`<tr><td>${dshort(addD(c.a,i))}</td><td class="r num">${n}</td><td class="r num">%${Math.round(n/mx*100)}</td></tr>`).join('')}</tbody></table></details></div>
  <div class="cols2" style="align-items:start">
   <div class="card"><h2>Satılan geceler · kanala göre</h2>${Object.entries(c.bySrc).sort((x,y)=>y[1]-x[1]).map(([k,n])=>bar(k==='direkt'?'Doğrudan':SRC[k]||k,n,c.sold,n+' gece')).join('')||'<p class="empty">Bu ay satış yok.</p>'}</div>
-  <div class="card"><h2>Tahsilat · ${money(c.coll)}</h2>${Object.entries(c.byM).sort((x,y)=>y[1]-x[1]).map(([k,v])=>bar(METHOD[k]||k,Math.max(0,v),mMax,money(v))).join('')||'<p class="empty">Bu ay kayda geçen ödeme yok.</p>'}<p class="sample" style="margin:8px 0 0">Kapora ve ödemeler, iadeler düşülmüş. QR'dan kartla ödenen siparişler ayrıca: ${money(c.online)}</p></div>
+  <div class="card"><h2>Tahsilat · ${money(c.coll)}</h2>${Object.entries(c.byM).sort((x,y)=>y[1]-x[1]).map(([k,v])=>bar(METHOD[k]||k,Math.max(0,v),mMax,money(v))).join('')||'<p class="empty">Bu ay kayda geçen ödeme yok.</p>'}<p class="sample" style="margin:8px 0 0">Konaklama ödemeleri ve masa hesapları, iadeler düşülmüş. QR'dan kartla ödenen siparişler ayrıca: ${money(c.online)}</p></div>
   <div class="card"><h2>QR siparişleri · ${money(c.ordRev)}</h2><p class="sample" style="margin:0 0 6px">${c.ordN} teslim edilen sipariş · en çok satanlar</p>${c.top.map(([k,x])=>bar(k,x.t,c.top[0][1].t,`${x.q} adet · ${money(x.t)}`)).join('')||'<p class="empty">Bu ay teslim edilen sipariş yok.</p>'}</div>
   <div class="card"><h2>Rezervasyonlar</h2><p style="margin:0">${c.res.length} rezervasyonun gecesi bu aya düşüyor.</p><p class="sample">"CSV indir" Excel'de açılır: her rezervasyon için bu aya düşen gece, tutar payı, ekstralar ve ödenen.</p></div></div>`}
 function repCSV(){if(!repCache)return toast('Önce raporun yüklenmesini bekle');const c=repCache,f2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
@@ -964,22 +977,79 @@ function repCSV(){if(!repCache)return toast('Önce raporun yüklenmesini bekle')
  const csv='﻿'+rows.map(x=>x.map(v=>{const t=String(v??'');return /[;"\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}).join(';')).join('\r\n');
  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));l.download=`avlu-rapor-${c.ym}.csv`;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1000)}
 
+const openTab=src=>(S.tabs||[]).find(t=>t.src===src&&t.status==='acik');
+function ensureTab(src){let t=openTab(src);if(!t){t={id:uid(),src,status:'acik',discount:0,note:'',opened_at:new Date().toISOString()};(S.tabs=S.tabs||[]).push(t)}return t}
+function tabSum(t){const os=S.orders.filter(o=>o.tab_id===t.id),total=os.reduce((a,o)=>a+orderTotal(o),0),online=os.filter(o=>o.paid).reduce((a,o)=>a+orderTotal(o),0),
+ paid=(S.tabPays||[]).filter(p=>p.tab_id===t.id).reduce((a,p)=>a+p.amount,0),discount=+t.discount||0;
+ return {os,total,online,paid,discount,remaining:Math.max(0,Math.round((total-online-paid-discount)*100)/100)}}
+function callBand(){const cs=(S.calls||[]).filter(c=>!c.done_at);if(!cs.length)return '';
+ return `<div class="card callband" role="status"><ul class="list">${cs.map(c=>`<li><span><b>${esc(srcLabel(c.src))}</b> ${c.kind==='hesap'?'hesap istiyor':'garson çağırıyor'} · ${ago(Date.parse(c.created_at))}</span><span style="display:flex;gap:6px">${openTab(c.src)?`<button class="pill sm" data-tab="${esc(c.src)}">Adisyon</button>`:''}<button class="pill sm pri" data-calldone="${esc(c.id)}">Tamam</button></span></li>`).join('')}</ul></div>`}
+function vTables(){
+ const calls=(S.calls||[]).filter(c=>!c.done_at),closed=(S.tabs||[]).filter(t=>t.status==='kapali'&&String(t.closed_at).slice(0,10)===TODAY);
+ V().innerHTML=head(S.tables.length+' masa','Masalar')+callBand()+`<div class="rooms">${S.tables.map(tb=>{const t=openTab(tb.code),cs=calls.filter(x=>x.src===tb.code),sm=t?tabSum(t):null;
+  return `<button class="card room tabcard${t?' open':''}" data-tab="${esc(tb.code)}" type="button"><b class="no" style="font-size:24px">${esc(tb.label)}</b>
+  <div class="meta">${t?`${sm.os.length} sipariş · ${ago(Date.parse(t.opened_at))} açıldı`:'Boş'}</div>
+  ${t?`<div class="st"><span class="num" style="font-size:22px;font-weight:600">${money(sm.remaining)}</span> <span style="color:var(--mute)">kalan · toplam ${money(sm.total)}</span></div>`:''}
+  ${cs.map(x=>`<span class="chip ${x.kind==='hesap'?'iceride':'bekliyor'}">${x.kind==='hesap'?'Hesap istiyor':'Garson çağırıyor'}</span>`).join('')}</button>`}).join('')}</div>
+ <p class="sample">Bugün kapanan hesap: ${closed.length}. Masa siparişleri, hesap kapanana kadar aynı adisyonda toplanır. Masa eklemek: Menü ve QR.</p>`}
+function tabDialog(src){const t=openTab(src);if(!t){if(dlg.open)dlg.close();return toast('Bu masada açık hesap yok')}
+ const sm=tabSum(t),label=srcLabel(src),lines=[];
+ sm.os.forEach(o=>o.items.forEach(i=>{const pr=+(i.price??item(i.id)?.price??0),k=iname(i)+'|'+pr+'|'+(o.paid?1:0),l=lines.find(x=>x.k===k);l?l.q+=i.q:lines.push({k,name:iname(i),price:pr,q:i.q,paid:!!o.paid})}));
+ const pays=(S.tabPays||[]).filter(p=>p.tab_id===t.id),hm=d=>new Date(d).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ openDlg(`<h2>${esc(label)} · adisyon</h2><p class="sample" style="margin:-10px 0 12px">${hm(t.opened_at)} açıldı · ${sm.os.length} sipariş</p>
+ <div class="pays" style="margin-top:0">${lines.map((l,i)=>`<label class="payrow" style="cursor:${l.paid?'default':'pointer'}"><span style="display:flex;gap:10px;align-items:center">${l.paid?'<span class="chip iceride">Kartla ödendi</span>':`<input type="checkbox" name="ln" value="${i}" data-amt="${l.price*l.q}">`}${l.q} × ${esc(l.name)}</span><span class="num">${money(l.price*l.q)}</span></label>`).join('')||'<div class="payrow"><span style="color:var(--mute)">Sipariş yok</span></div>'}
+ <div class="total"><span>Toplam</span><span class="num">${money(sm.total)}</span></div>
+ ${sm.online?`<div class="total"><span>QR'dan kartla ödenen</span><span class="num">− ${money(sm.online)}</span></div>`:''}
+ ${pays.map(p=>`<div class="total"><span>${METHOD[p.method]||p.method} · ${hm(p.created_at)}</span><span class="num" style="display:flex;gap:6px;align-items:center">− ${money(p.amount)}${can('admin')?`<button class="pill sm ghost" value="tpdel:${esc(p.id)}" formnovalidate aria-label="Ödemeyi sil">Sil</button>`:''}</span></div>`).join('')}
+ ${sm.discount?`<div class="total"><span>İkram / indirim</span><span class="num">− ${money(sm.discount)}</span></div>`:''}
+ <div class="total big"><span>Kalan</span><span class="num bal${sm.remaining>0?' due':''}">${money(sm.remaining)}</span></div></div>
+ <div class="payadd" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto"><label class="f"><span>Tutar (₺)</span><input class="txt" name="amt" inputmode="decimal" value="${sm.remaining||''}"></label><label class="f"><span>Yöntem</span>${sel('method',{nakit:'Nakit',kart:'Kart',diger:'Diğer'},'nakit')}</label><button class="pill pri" value="pay" formnovalidate ${sm.remaining>0?'':'disabled'}>Ödeme al</button></div>
+ <div class="split"><span class="sample" style="margin:0">Hesabı böl:</span><input class="txt" name="kisi" type="number" min="2" max="20" value="2" aria-label="Kişi sayısı" style="width:72px;min-height:36px;padding:4px 10px"><button class="pill sm" type="button" data-split>kişiye eşit</button><button class="pill sm" type="button" data-selsum>İşaretli kalemler</button><span class="sample" id="splitinfo" style="margin:0"></span></div>
+ <details style="margin-top:12px"><summary class="sample" style="cursor:pointer">İkram / indirim</summary><div class="fgrid" style="margin-top:8px"><label class="f"><span>İndirim tutarı (₺)</span><input class="txt" name="disc" inputmode="decimal" value="${sm.discount||''}"></label><label class="f"><span>Not</span><input class="txt" name="dnote" value="${esc(t.note||'')}" placeholder="İkram, personel…"></label></div></details>
+ <p class="err" id="ferr"></p>
+ <div class="acts"><button class="pill ghost" value="print" formnovalidate style="margin-right:auto">Adisyon yazdır</button><button class="pill" value="cancel" formnovalidate>Kapat</button><button class="pill pri" value="close" formnovalidate>Hesabı kapat</button></div>`,
+ (f,act)=>{const v=Object.fromEntries(new FormData(f)),err=$('#ferr');
+  if(act==='print'){printTab(t);return false}
+  if(act&&act.startsWith('tpdel:')){const id=act.slice(6);S.tabPays=S.tabPays.filter(p=>p.id!==id);removeRow('tpay',id).then(()=>{if(dlg.open)tabDialog(src)});return false}
+  if(act==='pay'){const a=num(v.amt);if(!(a>0)){err.textContent='Tutar gir.';return false}
+   if(a>sm.remaining+0.009){err.textContent=`Kalan ${money(sm.remaining)}; daha fazlası alınamaz.`;return false}
+   const pm={id:uid(),tab_id:t.id,amount:Math.round(a*100)/100,method:v.method,note:'',created_at:new Date().toISOString()};(S.tabPays=S.tabPays||[]).push(pm);
+   persist('tpay',pm,true).then(ok=>{ok&&toast(`${money(pm.amount)} ${(METHOD[pm.method]||'').toLowerCase()} alındı`);if(dlg.open)tabDialog(src)});return false}
+  if(act==='close'){const d=v.disc===''||v.disc==null?0:num(v.disc);if(!(d>=0)){err.textContent='İndirim tutarı geçerli değil.';return false}
+   const rem=Math.round((sm.total-sm.online-sm.paid-d)*100)/100;if(rem>0.009){err.textContent=`Kapatmak için ${money(rem)} daha alınmalı ya da ikram olarak düşülmeli.`;return false}
+   closeTab(t,d,v.dnote||'');return}});
+ const f=$('form',dlg);
+ f.querySelector('[data-split]').onclick=()=>{const n=Math.max(2,Math.min(20,parseInt(f.kisi.value)||2)),per=Math.ceil(sm.remaining/n*100)/100;f.amt.value=per;$('#splitinfo').textContent=`Kişi başı ${money(per)}; her kişi için "Ödeme al"`};
+ f.querySelector('[data-selsum]').onclick=()=>{const sum=[...f.querySelectorAll('input[name=ln]:checked')].reduce((a,x)=>a+ +x.dataset.amt,0);if(!sum){$('#splitinfo').textContent='Önce ödenecek kalemleri işaretle';return}f.amt.value=Math.min(sum,sm.remaining);$('#splitinfo').textContent=`İşaretliler: ${money(sum)}`}}
+async function closeTab(t,d,note){
+ if(CLOUD){const {error}=await sb.rpc('tab_close',{p_tab:t.id,p_discount:d,p_note:note});
+  if(error){toast(/remaining/.test(error.message)?'Hesapta kalan var; kapatılamadı.':'Kapatılamadı: '+error.message);loadAll();return}}
+ Object.assign(t,{status:'kapali',closed_at:new Date().toISOString(),discount:d,note});save();render();toast(srcLabel(t.src)+' hesabı kapandı');if(CLOUD)loadAll()}
+function printTab(t){const sm=tabSum(t),lines=[];sm.os.forEach(o=>o.items.forEach(i=>lines.push([`${i.q} × ${iname(i)}${o.paid?' (kartla ödendi)':''}`,(+(i.price??0))*i.q])));
+ const pays=(S.tabPays||[]).filter(p=>p.tab_id===t.id);
+ $('#print').innerHTML=`<div class="pf"><header><div><b style="font-size:17pt">${esc(S.hotel)}</b>${S.address?'<br>'+esc(S.address):''}${S.phone?'<br>Tel: '+esc(S.phone):''}</div>
+ <div style="text-align:right"><b style="font-size:13pt">Adisyon · ${esc(srcLabel(t.src))}</b><br>${new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</div></header>
+ <table class="pl"><thead><tr><th>Ürün</th><th class="r">Tutar</th></tr></thead><tbody>${lines.map(([a,x])=>`<tr><td>${esc(a)}</td><td class="r">${money(x)}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><th>Toplam</th><th class="r">${money(sm.total)}</th></tr>${sm.online?`<tr><td>QR'dan kartla ödenen</td><td class="r">− ${money(sm.online)}</td></tr>`:''}${pays.map(p=>`<tr><td>${METHOD[p.method]||p.method}</td><td class="r">− ${money(p.amount)}</td></tr>`).join('')}${sm.discount?`<tr><td>İkram / indirim</td><td class="r">− ${money(sm.discount)}</td></tr>`:''}
+ <tr><th>Kalan</th><th class="r">${money(sm.remaining)}</th></tr></tfoot></table><p class="pn">Bu belge bilgi amaçlıdır, fatura yerine geçmez.</p></div>`;
+ try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
+
 const OST=[['yeni','Yeni'],['hazirlaniyor','Hazırlanıyor'],['teslim','Teslim edildi']];
 function vOrders(fresh){
  const today=S.orders.filter(o=>o.status==='teslim'&&new Date(o.t).toDateString()===new Date().toDateString());
  V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
- `<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
+ callBand()+`<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
  return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
  ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}${o.paid?' <span class="chip iceride" style="margin-left:6px;vertical-align:2px">Kartla ödendi</span>':''}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
  <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(iname(i))}</span><span class="num">${money((i.price??item(i.id)?.price??0)*i.q)}</span></li>`).join('')}</ul>
  ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
- <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.paid?'Kartla ödendi':o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
+ <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.paid?'Kartla ödendi':o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masa hesabında'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
 }
 
 /* ---------------- guest menu ---------------- */
 let cart={},lang='tr',sentId=null;
-const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.',pay:'Kartla öde',payRoom:'İsterseniz şimdi kartla ödeyin; ödemezseniz tutar oda hesabınıza yazılır.',payTable:'Masada beklemeden kartla ödeyebilirsiniz.',paid:'Ödendi, teşekkürler',paying:'Ödeme sayfası açılıyor…',payErr:'Ödeme sayfası açılamadı.',secure:'Kart bilgileriniz pansiyonla paylaşılmaz; ödeme sağlayıcının güvenli sayfasında alınır.'},
- en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.',pay:'Pay by card',payRoom:'Pay by card now if you like; otherwise it goes on your room bill.',payTable:'Pay by card without waiting at the table.',paid:'Paid, thank you',paying:'Opening the payment page…',payErr:'The payment page could not be opened.',secure:'Your card details are not shared with the guesthouse; payment is taken on the provider\'s secure page.'}};
+const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.',pay:'Kartla öde',payRoom:'İsterseniz şimdi kartla ödeyin; ödemezseniz tutar oda hesabınıza yazılır.',payTable:'Masada beklemeden kartla ödeyebilirsiniz.',paid:'Ödendi, teşekkürler',paying:'Ödeme sayfası açılıyor…',payErr:'Ödeme sayfası açılamadı.',callW:'Garson çağır',callB:'Hesap iste',seeTab:'Hesabı gör',called:'Garson geliyor.',billCalled:'Hesabınız getiriliyor.',already:'İsteğiniz iletildi, birazdan gelecekler.',tabTitle:'Masa hesabı',tabEmpty:'Bu masada açık hesap yok.',remaining:'Kalan',paidL:'Ödenen',callErr:'Gönderilemedi, tekrar deneyin.',secure:'Kart bilgileriniz pansiyonla paylaşılmaz; ödeme sağlayıcının güvenli sayfasında alınır.'},
+ en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.',pay:'Pay by card',payRoom:'Pay by card now if you like; otherwise it goes on your room bill.',payTable:'Pay by card without waiting at the table.',paid:'Paid, thank you',paying:'Opening the payment page…',payErr:'The payment page could not be opened.',callW:'Call a waiter',callB:'Ask for the bill',seeTab:'See the bill',called:'A waiter is on the way.',billCalled:'Your bill is on the way.',already:'Request sent; someone will be with you shortly.',tabTitle:'Table bill',tabEmpty:'There is no open bill for this table.',remaining:'Remaining',paidL:'Paid',callErr:'Could not send, please try again.',secure:'Your card details are not shared with the guesthouse; payment is taken on the provider\'s secure page.'}};
 const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk içecekler':'Cold drinks','Atıştırmalık':'Snacks','Akşam':'Dinner'};
 let gctx={code:null,data:undefined},gorder=null,gpoll=0;
 async function loadGuest(code){
@@ -1005,8 +1075,9 @@ function drawGuest(){
  const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(ctx?.hotel||'')}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
  if(!ctx){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1></div>`;return}
  const label=ctx.kind==='oda'?L.room+' '+ctx.label:ctx.label, gi=id=>ctx.items.find(m=>m.id===id);
+ const acts=`<div class="gacts"><button class="pill sm" data-gcall="garson">${L.callW}</button>${ctx.kind==='masa'?`<button class="pill sm" data-gcall="hesap">${L.callB}</button><button class="pill sm ghost" data-gtab>${L.seeTab}</button>`:''}</div><p class="sample" id="gmsg" aria-live="polite" style="margin:4px 0 0;min-height:1.2em"></p><div class="paybox" id="gtab" hidden></div>`;
  if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
-  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1><div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
+  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1>${acts}<div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
   <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
   ${o.paid?`<div class="paid" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.paid} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</div>`
    :CLOUD&&ctx.pay?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
@@ -1015,7 +1086,7 @@ function drawGuest(){
  const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
  const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
  const note=$('#gnote')?.value||'';
- g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>
+ g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${acts}
  <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
  ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?(m.en||m.name):m.name)}</b><span class="num">${money(m.price)}</span></div>
  <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
@@ -1028,10 +1099,22 @@ async function startPay(btn){
  if(!data?.url){btn.disabled=false;btn.textContent=L.pay;$('#perr').textContent=L.payErr+(msg&&lang==='tr'?' '+msg:'');return}
  try{sessionStorage.setItem('avlu-sent-'+code,sentId)}catch(_){}
  location.href=data.url}
+async function guestCall(kind,btn){const L=T[lang],code=gctx.code;btn.disabled=true;let res='ok';
+ if(CLOUD){const {data,error}=await sb.rpc('guest_call',{p_code:code,p_kind:kind});if(error){btn.disabled=false;$('#gmsg').textContent=L.callErr;return}res=data}
+ else{S.calls=S.calls||[];if(S.calls.some(c=>c.src===code&&c.kind===kind&&!c.done_at))res='zaten';else{S.calls.push({id:uid(),src:code,kind,created_at:new Date().toISOString(),done_at:null});save()}}
+ $('#gmsg').textContent=res==='zaten'?L.already:kind==='hesap'?L.billCalled:L.called;setTimeout(()=>{btn.disabled=false},20000)}
+async function guestTab(){const L=T[lang],code=gctx.code,box=$('#gtab');let d;
+ if(CLOUD){const r=await sb.rpc('guest_tab',{p_code:code});if(r.error){$('#gmsg').textContent=L.callErr;return}d=r.data}
+ else{const t=openTab(code);if(t){const sm=tabSum(t);d={open:true,total:sm.total,paid:sm.online+sm.paid,discount:sm.discount,remaining:sm.remaining,items:sm.os.flatMap(o=>o.items)}}else d={open:false}}
+ if(!d?.open){box.innerHTML=`<p class="sample" style="margin:0">${L.tabEmpty}</p>`;box.hidden=false;return}
+ const agg=[];d.items.forEach(i=>{const k=i.name+'|'+i.price,l=agg.find(x=>x.k===k);l?l.q+=+i.q:agg.push({k,name:lang==='en'?(i.en||i.name):i.name,price:+i.price,q:+i.q})});
+ box.innerHTML=`<div class="mono" style="margin-bottom:6px">${L.tabTitle}</div><ul class="list">${agg.map(x=>`<li><span>${x.q} × ${esc(x.name)}</span><span class="num">${money(x.price*x.q)}</span></li>`).join('')}</ul>
+ ${+d.paid+ +d.discount>0?`<div class="total"><span>${L.paidL}</span><span class="num">${money(+d.paid+ +d.discount)}</span></div>`:''}<div class="total big"><span>${L.remaining}</span><span class="num">${money(d.remaining)}</span></div>`;box.hidden=false}
 async function sendOrder(btn){
  const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([id,q])=>({id,q}));
  if(!lines.length)return;btn.disabled=true;
  if(!CLOUD){const o={id:uid(),src:code,items:lines.map(({id,q})=>{const m=ctx.items.find(x=>x.id===id);return {id,name:m.name,en:m.en,price:m.price,q}}),note,t:Date.now(),status:'yeni'};
+  if(code.startsWith('masa-'))o.tab_id=ensureTab(code).id;
   S.orders.push(o);save();sentId=o.id;gorder=o}
  else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
   if(error){btn.disabled=false;$('#gerr').textContent=lang==='en'?'The order could not be sent. Please try again.':error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
@@ -1191,6 +1274,10 @@ document.addEventListener('click',e=>{
  else if('pay' in d)startPay(t);
  else if(t.id==='reset'&&!CLOUD){S=seed();save();render();toast('Örnek veriler yüklendi')}
  else if('logout' in d)sb?.auth.signOut();
+ else if(d.tab)tabDialog(d.tab);
+ else if(d.calldone){const c=(S.calls||[]).find(x=>x.id===d.calldone);if(c){c.done_at=new Date().toISOString();S.calls=S.calls.filter(x=>x!==c);persist('call',c)}}
+ else if(d.gcall)guestCall(d.gcall,t);
+ else if('gtab' in d)guestTab();
  else if('addrate' in d)rateForm();
  else if(d.editrate)rateForm((S.rates||[]).find(x=>x.id===d.editrate));
  else if(d.rm){repMonth=addMonth(repMonth,+d.rm);vReports()}
