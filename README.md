@@ -24,19 +24,21 @@ Odadan gelen sipariş teslim edilince tutarı misafirin oda hesabına yazılır,
 Uygulama `config.js` içindeki Supabase projesine bağlanır. İçi boşsa demo modunda çalışır ve verileri tarayıcıda tutar.
 
 - **Proje:** `avlu` (Frankfurt, eu-central-1)
-- **Şema:** `supabase/schema.sql` (tablolar, güvenlik kuralları, misafir fonksiyonları, başlangıç verisi)
-- **Personel:** Panele yalnızca `staff` tablosundaki hesaplar girebilir. **İlk açılan hesap otomatik olarak yönetici olur.**
+- **Şema:** `supabase/migrations/` içindeki dosyalar, sırayla (001 kurulum, 002 ödemeler + döküm + roller)
+- **Personel ve roller:** Panele yalnızca `staff` tablosundaki hesaplar girebilir. **İlk açılan hesap otomatik olarak yönetici olur.**
+  - *Yönetici:* her şey; silme, oda ve fiyat, ayarlar, personel
+  - *Resepsiyon:* rezervasyon, check-in/out, ödeme alma, siparişler
+  - *Mutfak:* siparişler ve menü; misafir, kimlik ve ödeme bilgilerini **göremez** (veritabanı kuralıyla)
+- **Ödemeler:** kapora, ödeme ve iade kaydı; nakit, kart, havale. Bakiye rezervasyonda ve check-out'ta görünür. Ödemeyi yalnızca yönetici silebilir.
+- **İptal / gelmedi:** oda boşalır, alınan kapora "alıkonan" olarak kalır.
+- **Hesap dökümü:** rezervasyon penceresinden ya da check-out'tan yazdırılır (bilgi amaçlı, fatura yerine geçmez). İşletme bilgileri Ayarlar'dan girilir.
+- **Oda siparişi:** mutfak teslim ettiğinde tutar, odada kalan misafirin hesabına veritabanında otomatik yazılır.
 - **Misafir:** Giriş yapmaz, tablolara erişemez. Yalnızca üç fonksiyonu çağırabilir: `guest_menu` (menüyü okur), `place_order` (siparişi verir; fiyatı sunucu menüden hesaplar, 10 dakikada en fazla 15 sipariş), `order_status` (siparişin durumunu gösterir).
 - **Canlı güncelleme:** Misafirin siparişi panele anında düşer ve sesli uyarı verir. Bağlantı koparsa panel verileri 30 saniyede bir yeniden çeker.
 
 ### Yeni personel eklemek
 
-Kişi önce giriş ekranından "Hesap oluştur" ile kaydolur, sonra Supabase SQL Editor'de şu komut çalıştırılır:
-
-```sql
-insert into public.staff (user_id)
-select id from auth.users where email = 'personel@ornek.com';
-```
+Kişi önce giriş ekranından "Hesap oluştur" ile kaydolup e-postasını onaylar. Sonra yönetici **Ayarlar → Personel** bölümünden e-postasını yazıp rolünü seçer.
 
 ## Geliştirme
 
@@ -50,7 +52,7 @@ python3 build.py
 
 ## Bilinen sınırlar
 
-- KBS ve e-Arşiv entegrasyonları yok; kimlik no yalnızca kaydediliyor.
+- Fatura / e-Arşiv ve KBS bildirimi henüz yok.
 - Tek pansiyon içindir; birden çok işletme (abonelik) için tablolara `hotel_id` eklenmesi gerekir.
 - Odadan gelen sipariş, odada o an "İçeride" görünen rezervasyonun hesabına yazılır.
 

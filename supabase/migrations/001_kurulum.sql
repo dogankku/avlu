@@ -1,5 +1,5 @@
--- Avlu · Supabase şeması
--- Supabase panelinde SQL Editor > New query'ye bu dosyanın tamamını yapıştırıp Run'a bas.
+-- Avlu 001: kurulum
+-- Yeni bir Supabase projesinde SQL Editor'e sırayla 001, 002 ... dosyalarını yapıştırıp Run'a bas.
 -- Tekrar çalıştırmak güvenli değildir: tabloları yeniden kurmak için önce en alttaki "sıfırlama" bölümünü çalıştır.
 
 create extension if not exists btree_gist with schema extensions;
