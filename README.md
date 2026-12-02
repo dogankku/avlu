@@ -2,7 +2,9 @@
 
 Küçük pansiyonlar için tarayıcıda çalışan ön büro ve QR sipariş uygulaması. Veriler Supabase'de.
 
-**Canlı:** https://dogankku.github.io/avlu/ (GitHub Pages açıldıktan sonra)
+- **Tanıtım:** https://dogankku.github.io/avlu/
+- **Demo (sunucusuz, tarayıcıda):** https://dogankku.github.io/avlu/?demo
+- **Bir pansiyonun paneli:** `https://dogankku.github.io/avlu/?p=<kısa-ad>` (QR kodları da bu adresi taşır)
 
 ## Ekranlar
 
@@ -52,6 +54,20 @@ python3 build.py
 ```
 
 `config.js` ve `vendor/supabase.js` ayrı dosya olarak yüklenir. Geri kalan her şey `index.html`'de birleşir.
+
+## Yeni müşteri kurulumu
+
+Her pansiyon kendi Supabase projesini kullanır; uygulama tek adreste kalır, `?p=<kısa-ad>` hangi projeye bağlanılacağını seçer.
+
+1. **Supabase projesi aç:** Pro plandaki organizasyonda, bölge `eu-central-1` (Frankfurt), ad `avlu-<kısa-ad>`. Ücretsiz planda en fazla 2 aktif proje olur ve hareketsiz projeler 1 hafta sonra durur; satılan kurulumlar için uygun değildir.
+2. **Veritabanını kur:** `python3 tools/kurulum_sql.py --url https://<ref>.supabase.co --ad "Pansiyon Adı" > kurulum.sql` çıktısını projenin SQL Editor'ünde bir kez çalıştır. (`--ornek-veri-yok` ile örnek oda/menü eklenmez.)
+3. **Sunucu fonksiyonlarını yükle:** `supabase/functions/kanal` ve `supabase/functions/odeme`, ikisi de **JWT doğrulaması kapalı** (CLI: `supabase functions deploy kanal --no-verify-jwt --project-ref <ref>`, aynısı `odeme` için).
+4. **Giriş adresi:** Authentication → URL Configuration → Site URL: `https://dogankku.github.io/avlu/?p=<kısa-ad>`
+5. **Uygulamaya tanıt:** `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key }` ekle (key: Settings → API Keys → publishable). Push et.
+6. **Teslim:** Pansiyon sahibi `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar; ilk hesap otomatik yönetici olur. Odaları, menüyü ve Ayarlar'ı kendisi düzenler.
+7. İsterse: Ayarlar → Kanallar (Booking/Airbnb) ve Ayarlar → Online ödeme.
+
+Maliyet kabaca: Pro plan ayda 25 $ (organizasyon başına) + her proje için yaklaşık 10 $ sunucu ücreti; planla gelen 10 $ kredi bir projeyi karşılar. Güncel fiyat için supabase.com/pricing.
 
 ## Online ödemeyi açmadan önce
 

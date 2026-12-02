@@ -282,7 +282,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
  <nav class="links" aria-label="Tanıtım">
   <a href="#yolculuk" data-glide>Nasıl çalışır</a>
   <a href="#ozellikler" data-glide>Özellikler</a>
-  <a class="pill sm pri" href="#panel">Demo paneli aç</a>
+  <a class="pill sm pri" href="?demo#panel">Demo paneli aç</a>
  </nav>
 </header>
 
@@ -292,8 +292,8 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
   <h1>Pansiyonun, tek bir <span class="serif">avluda.</span></h1>
   <p class="lead">Rezervasyon takvimi, oda durumu ve check-in/out tek ekranda. Her odaya ve masaya bir QR: misafir menüyü telefonundan açar, sipariş doğrudan mutfağa düşer, tutarı oda hesabına yazılır.</p>
   <div class="ctas">
-   <a class="pill pri" href="#panel">Demo paneli aç</a>
-   <a class="pill" href="#misafir-oda-201">Misafir gibi sipariş ver</a>
+   <a class="pill pri" href="?demo#panel">Demo paneli aç</a>
+   <a class="pill" href="?demo#misafir-oda-201">Misafir gibi sipariş ver</a>
   </div>
   <div class="facts">
    <div><b class="num">8–40</b><span class="mono">oda için</span></div>
@@ -403,7 +403,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
  <div class="mono" style="color:inherit;opacity:.75">Demo hazır</div>
  <h2 style="font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.02">Paneli kurcala, QR'ı okut.</h2>
  <p>Personel e-posta ile giriş yapar; misafir hiçbir şey indirmeden QR'dan sipariş verir.</p>
- <a class="pill" href="#panel">Demo paneli aç</a>
+ <a class="pill" href="?demo#panel">Demo paneli aç</a>
  <span class="word" aria-hidden="true">AVLU</span>
  <small>Avlu ve örnek pansiyon "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
 </footer>
@@ -494,7 +494,11 @@ function seed(){
  return {v:3,hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],base:''};
 }
 /* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
-const CFG=window.AVLU_CONFIG||{};
+/* Müşteri seçimi: ?p=<kısa ad> → config.js'teki AVLU_MUSTERILER; ?demo → tarayıcıda demo; ikisi de yoksa AVLU_CONFIG */
+const QS=new URLSearchParams(location.search),TENANT=(QS.get('p')||'').toLowerCase(),DEMO=QS.has('demo');
+const TEN=TENANT?(window.AVLU_MUSTERILER||{})[TENANT]:null;
+const UNKNOWN=!!TENANT&&!TEN&&!DEMO;
+const CFG=DEMO||UNKNOWN?{}:TENANT?TEN:(window.AVLU_CONFIG||{});
 const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 const CLOUD=!!sb;
 const EMPTY=()=>({v:3,hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],base:''});
@@ -620,6 +624,7 @@ const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Reze
 let view='giris';
 function route(){
  const h=location.hash.slice(1);
+ if((TENANT||DEMO)&&!h){location.replace('#panel');return}
  if(h==='yolculuk'||h==='ozellikler')return;
  view=VIEWS[h]?h:h.startsWith('misafir-')?h:'giris';
  const isLand=view==='giris',isGuest=view.startsWith('misafir-');
@@ -635,6 +640,7 @@ addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){const old=S.orders.length
 function render(fresh){
  const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
  if(view==='giris')return;
+ if(UNKNOWN){const box=view.startsWith('misafir-')?$('#guest'):V();box.innerHTML='<div class="guest"><h1>İşletme bulunamadı</h1><p style="color:var(--mute)">Bu bağlantı geçerli değil. QR kodunu yeniden okutun ya da işletmeye haber verin.</p></div>';if(!view.startsWith('misafir-'))$('.side').hidden=true;return}
  if(view.startsWith('misafir-'))return guest();
  foot();
  if(CLOUD&&!session)return vLogin();

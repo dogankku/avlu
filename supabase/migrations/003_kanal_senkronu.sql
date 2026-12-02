@@ -40,11 +40,4 @@ alter publication supabase_realtime add table public.channels;
 -- ---------------------------------------------------------------- 15 dakikada bir senkron
 create extension if not exists pg_net with schema extensions;
 create extension if not exists pg_cron;
-select cron.schedule('avlu-kanal-senkron', '*/15 * * * *', $job$
-  select net.http_post(
-    url := 'https://yukkgvwcfevmujusyhfx.supabase.co/functions/v1/kanal',
-    headers := jsonb_build_object('Content-Type', 'application/json',
-                                  'x-cron-secret', (select value from private.secrets where name = 'kanal_cron')),
-    body := '{"action":"sync"}'::jsonb,
-    timeout_milliseconds := 60000);
-$job$);
+-- zamanlanmış görev 005'te kurulur (proje adresini private.secrets'tan okur)
