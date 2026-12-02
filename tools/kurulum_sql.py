@@ -28,16 +28,32 @@ def main() -> None:
     ap.add_argument('--ornek-veri-yok', action='store_true', help='Örnek oda, masa ve menüyü ekleme')
     a = ap.parse_args()
 
-    url = a.url.rstrip('/')
+    try:
+        sys.stdout.write(build_sql(a.url, a.ad, not a.ornek_veri_yok))
+    except ValueError as e:
+        sys.exit(str(e))
+
+
+# örnek menü ürünlerinin çizimleri (GitHub Pages'te duruyor)
+PHOTO_BASE = 'https://dogankku.github.io/avlu/img/menu/'
+PHOTOS = {'Serpme kahvaltı (kişi)': 'kahvalti', 'Menemen': 'menemen', 'Sahanda sucuklu yumurta': 'sucuk', 'Çay': 'cay',
+          'Türk kahvesi': 'turkkahvesi', 'Filtre kahve': 'filtre', 'Taze sıkma portakal': 'portakal', 'Ayran': 'ayran',
+          'Su 0,5 L': 'su', 'Peynirli gözleme': 'gozleme', 'Meyve tabağı': 'meyve', 'Izgara levrek': 'levrek',
+          'Mevsim salata': 'salata', 'Ev yapımı baklava': 'baklava'}
+
+
+def build_sql(url: str, name: str, sample: bool = True) -> str:
+    """Tüm göçleri tek işlemde birleştirir. Hatalı girdide ValueError."""
+    url = url.rstrip('/')
     if not re.fullmatch(r'https://[a-z0-9]{10,40}\.supabase\.co', url):
-        sys.exit('Adres https://<ref>.supabase.co biçiminde olmalı.')
-    name = a.ad.strip()
+        raise ValueError('Adres https://<ref>.supabase.co biçiminde olmalı.')
+    name = name.strip()
     if not name or len(name) > 120:
-        sys.exit('Pansiyon adı 1-120 karakter olmalı.')
+        raise ValueError('İşletme adı 1-120 karakter olmalı.')
 
     files = sorted(p for p in MIG.glob('[0-9][0-9][0-9]_*.sql'))
     if not files or not files[0].name.startswith('001_'):
-        sys.exit('supabase/migrations bulunamadı.')
+        raise ValueError('supabase/migrations bulunamadı.')
 
     out = [f'-- Avlu kurulum · {name} · {url}', '-- tools/kurulum_sql.py ile üretildi; bir kez çalıştırın.', 'begin;']
     for f in files:
@@ -46,15 +62,19 @@ def main() -> None:
             head, sep, seed = s.partition('-- ---------------------------------------------------------------- başlangıç verisi')
             seed = seed.split('-- ---------------------------------------------------------------- sıfırlama')[0]
             seed = seed.replace("values (1, 'Ege Taşı Pansiyon')", f'values (1, {sql_str(name)})')
-            if a.ornek_veri_yok:
+            if not sample:
                 seed = '\n' + f'insert into public.settings (id, hotel) values (1, {sql_str(name)});\n'
             s = head + sep + seed
         out.append(f'\n-- ================================================================ {f.name}\n' + s.strip())
     out.append('\n-- ================================================================ proje adresi (zamanlanmış senkron için)')
     out.append(f"insert into private.secrets (name, value) values ('project_url', {sql_str(url)})\n"
                "  on conflict (name) do update set value = excluded.value;")
+    if sample:
+        out.append('\n-- ================================================================ örnek menü çizimleri')
+        out += [f"update public.menu_items set photo = {sql_str(PHOTO_BASE + f + '.webp')} where name = {sql_str(n)} and photo = '';"
+                for n, f in PHOTOS.items()]
     out.append('commit;')
-    sys.stdout.write('\n'.join(out) + '\n')
+    return '\n'.join(out) + '\n'
 
 
 if __name__ == '__main__':

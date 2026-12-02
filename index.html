@@ -343,6 +343,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .plan .price span{color:var(--mute);font-size:15px}
 .plan .bn{margin:8px 0 22px;font-size:14px;color:var(--mute);min-height:1.5em}
 .plan .pill{width:100%}
+.pcta{display:grid;gap:10px;justify-items:center}.plan.top .linkbtn{color:var(--sky)}
 .plan ul{list-style:none;margin:24px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:11px;font-size:15px}
 .plan ul li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
 .plan ul li::before{content:'';width:10px;height:5px;margin:7px 0 0 3px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
@@ -469,6 +470,17 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 .ogf{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0}
 @media (max-width:600px){.gitem.ph{grid-template-columns:64px minmax(0,1fr) auto}.gph{width:64px;height:64px}.sheet .sheetimg{max-height:200px}}
 @media (max-width:600px){.ghead .seg button{padding:6px 9px;font-size:13px}.ghead .brand{font-size:20px!important;line-height:1.15}}
+
+.licb{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 20px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,#e0a100 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,#b07a00 35%,transparent);font-size:15px;line-height:1.5}
+.licb.ro{background:color-mix(in srgb,#b3261e 9%,var(--card));box-shadow:inset 0 0 0 1px rgba(179,38,30,.35)}
+.licb .acts{display:flex;gap:6px;margin:0}
+
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cdirect{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cform{padding:28px}
+.cform .pill.pri{width:100%}
+.cdone h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 8px}
+@media (max-width:980px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 /* ---------- v10 ---------- */
 .bar.talep{background:repeating-linear-gradient(135deg,var(--card) 0 6px,color-mix(in srgb,var(--accent) 14%,var(--card)) 6px 12px);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
 .calrow .bar{touch-action:none}
@@ -531,6 +543,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   <a href="#yolculuk" data-glide>Nasıl çalışır</a>
   <a href="#ozellikler" data-glide>Özellikler</a>
   <a href="#fiyat" data-glide>Fiyatlar</a>
+  <a href="#iletisim" data-glide>İletişim</a>
   <a class="pill sm pri" href="?demo#panel">Demo paneli aç</a>
  </nav>
 </header>
@@ -662,7 +675,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
    <h3>Menü</h3><p class="for">Kafe, restoran, plaj barı</p>
    <div class="price"><b data-ay="890" data-yil="742">890</b><span>₺ / ay</span></div>
    <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 8.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
-   <a class="pill" href="?demo&amp;plan=menu#siparisler">Menü planını dene</a>
+   <div class="pcta"><a class="pill" href="#iletisim" data-pick="menu">Teklif al</a><a class="linkbtn" href="?demo&amp;plan=menu#siparisler">Önce demoyu dene</a></div>
    <ul>
     <li>QR menü: Türkçe, İngilizce, Almanca, Rusça</li>
     <li>Mutfak panosu ve otomatik mutfak fişi</li>
@@ -676,7 +689,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
    <h3>Pansiyon</h3><p class="for">30 odaya kadar pansiyon ve butik otel</p>
    <div class="price"><b data-ay="1.790" data-yil="1.492">1.790</b><span>₺ / ay</span></div>
    <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 17.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
-   <a class="pill pri" href="?demo&amp;plan=pansiyon#panel">Pansiyon planını dene</a>
+   <div class="pcta"><a class="pill pri" href="#iletisim" data-pick="pansiyon">Teklif al</a><a class="linkbtn" href="?demo&amp;plan=pansiyon#panel">Önce demoyu dene</a></div>
    <ul>
     <li class="inh">Menü planındaki her şey</li>
     <li>Rezervasyon takvimi, çakışma kontrolü</li>
@@ -695,7 +708,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
    <h3>Pro</h3><p class="for">Otel ve tatil köyü, 150 odaya kadar</p>
    <div class="price"><b data-ay="2.790" data-yil="2.325">2.790</b><span>₺ / ay</span></div>
    <p class="bn" data-ay="40 odaya kadar. Üstündeki her oda ayda 35 ₺." data-yil="Yılda bir 27.900 ₺; 40 odanın üstündeki her oda ayda 35 ₺.">40 odaya kadar. Üstündeki her oda ayda 35 ₺.</p>
-   <a class="pill" href="?demo&amp;plan=pro#panel">Pro planını dene</a>
+   <div class="pcta"><a class="pill" href="#iletisim" data-pick="pro">Teklif al</a><a class="linkbtn" href="?demo&amp;plan=pro#panel">Önce demoyu dene</a></div>
    <ul>
     <li class="inh">Pansiyon planındaki her şey</li>
     <li>Booking.com ve Airbnb takvim senkronu</li>
@@ -710,6 +723,32 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   <div><b>14 gün ücretsiz deneme</b><p>Kart bilgisi istenmez. Deneme bitince plan seçmezsen panel salt okunur kalır, verin silinmez.</p></div>
   <div><b>150 odadan büyük ya da birden çok tesis</b><p>Zincir oteller ve tatil köyleri için kurulum ve fiyat ayrıca konuşulur.</p></div>
   <div><b>Fiyatlara KDV dahil değildir</b><p>Online ödemede PayTR ya da iyzico komisyonu kendi üye işyeri sözleşmene göre ayrıca kesilir.</p></div>
+ </div>
+</section>
+
+<section class="band" id="iletisim" aria-labelledby="ilh">
+ <div class="cgrid">
+  <div>
+   <div class="mono" data-reveal>İletişim</div>
+   <h2 id="ilh" data-reveal>Kurulumu birlikte yapalım.</h2>
+   <p class="intro" data-reveal>Formu doldurun, bir iş günü içinde arayalım. Odalarınızı, menünüzü ve fiyatlarınızı birlikte girer, QR'ları basıma hazırlar, personelinize kısa bir eğitim veririz.</p>
+   <div class="cdirect" id="cdirect"></div>
+  </div>
+  <form class="card cform" id="leadf" novalidate data-reveal>
+   <div class="fgrid">
+    <label class="f full"><span>İşletmenin adı</span><input class="txt" name="lbusiness" required maxlength="120" autocomplete="organization"></label>
+    <label class="f"><span>Şehir / ilçe</span><input class="txt" name="lcity" maxlength="60" autocomplete="address-level2"></label>
+    <label class="f"><span>Oda sayısı</span><input class="txt" name="lrooms" type="number" min="0" max="2000" inputmode="numeric" placeholder="Restoransa 0"></label>
+    <label class="f full"><span>İlgilendiğiniz plan</span><select class="txt" name="lplan"><option value="">Henüz bilmiyorum</option><option value="menu">Menü · kafe, restoran</option><option value="pansiyon">Pansiyon · 30 odaya kadar</option><option value="pro">Pro · otel, 150 odaya kadar</option><option value="buyuk">150 odadan büyük ya da birden çok tesis</option></select></label>
+    <label class="f"><span>Adınız soyadınız</span><input class="txt" name="lname" required maxlength="120" autocomplete="name"></label>
+    <label class="f"><span>Telefon</span><input class="txt" name="lphone" type="tel" required autocomplete="tel"></label>
+    <label class="f full"><span>E-posta (isteğe bağlı)</span><input class="txt" name="cmail" type="email" autocomplete="email"></label>
+    <label class="f full"><span>Notunuz (isteğe bağlı)</span><textarea class="txt" name="lnote" rows="2" maxlength="1000" placeholder="Şu an ne kullanıyorsunuz, ne zaman başlamak istersiniz?"></textarea></label>
+   </div>
+   <label class="chk" style="margin-top:14px"><input type="checkbox" name="lkvkk"> Bilgilerimin yalnızca bu talep için kullanılmasını ve benimle iletişime geçilmesini kabul ediyorum.</label>
+   <p class="err" id="leaderr"></p>
+   <button class="pill pri" style="margin-top:6px">Gönder, beni arayın</button>
+  </form>
  </div>
 </section>
 
@@ -747,7 +786,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   <label class="demo-role" id="dplan-wrap" hidden><span class="mono" style="font-size:10px">Demo planı</span><select class="txt" id="dplan" aria-label="Demo planı"><option value="menu">Menü</option><option value="pansiyon">Pansiyon</option><option value="pro">Pro</option></select></label>
   <div class="foot"><div class="mono" style="font-size:11px" id="fhotel"></div><div id="fmode"></div><a href="#giris">← Tanıtım</a></div>
  </nav>
- <main class="main" id="view"></main>
+ <main class="main"><div id="lic" hidden></div><div id="view"></div></main>
 </div>
 
 <!-- ================= GUEST ================= -->
@@ -766,6 +805,8 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 /* ana ekrana eklenen uygulama: son açılan işletmeye dön */
 {const q=new URLSearchParams(location.search);if(q.get('kaynak')==='uygulama'){let s='';try{s=localStorage.getItem('avlu-last-q')||''}catch(_){}location.replace(location.pathname+s+(s?'#panel':''))}}
 if('serviceWorker' in navigator&&!/^(localhost|127\.|\[::1\])/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* e-posta bağlantısından dönüş: #access_token=…&type=recovery ya da #error=…&error_code=otp_expired */
+const AUTHHASH=(()=>{const h=location.hash.slice(1);if(!/(^|&)(access_token|error|error_code)=/.test(h))return null;const q=new URLSearchParams(h);return {type:q.get('type')||'',err:q.get('error_code')||q.get('error')||'',desc:q.get('error_description')||''}})();
 /* ---------------- helpers ---------------- */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -834,8 +875,11 @@ const UNKNOWN=!!TENANT&&!TEN&&!DEMO;
 const CFG=DEMO||UNKNOWN?{}:TENANT?TEN:(window.AVLU_CONFIG||{});
 const sb=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
 const CLOUD=!!sb;
+/* abonelik bitince panelden yazan sunucu çağrıları ve misafir siparişi/rezervasyonu da durur */
+if(sb&&CFG.bitis){const _rpc=sb.rpc.bind(sb),W=['staff_set','staff_remove','pay_config_set','tab_close','anonymize_guests','place_order','booking_request','guest_call'];
+ sb.rpc=(n,a)=>new Date().toISOString().slice(0,10)>CFG.bitis&&W.includes(n)?Promise.resolve({data:null,error:{message:'Abonelik süresi doldu; işlem yapılamıyor.',code:'avlu_expired'}}):_rpc(n,a)}
 const EMPTY=()=>({v:3,email:'',kvkk_text:'',retention_mo:36,wa_tpl:{},booking_on:false,booking_note:'',kdv_room:10,kdv_food:10,acc_tax:2,profiles:[],hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
-let session=null,ready=!CLOUD,staffDenied=false;
+let session=null,ready=!CLOUD,staffDenied=false,recovering=AUTHHASH?.type==='recovery';
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return {...EMPTY(),booking_on:true,...s}}catch(e){}return {...EMPTY(),...seed()}}
 /* roller: yonetici her şey; resepsiyon rezervasyon+ödeme; mutfak sipariş+menü (misafir bilgisi görmez) */
 let ROLE=CLOUD?null:(()=>{try{return localStorage.getItem('avlu-demo-role')||'yonetici'}catch(e){return 'yonetici'}})();
@@ -849,6 +893,10 @@ let PLAN=(()=>{if(!DEMO)return PLANS[CFG.plan]?CFG.plan:'pro';const q=QS.get('pl
  if(PLANS[q]){try{localStorage.setItem('avlu-demo-plan',q)}catch(_){}return q}
  try{const v=localStorage.getItem('avlu-demo-plan');if(PLANS[v])return v}catch(_){}return 'pro'})();
 const has=f=>PLANS[PLAN].f.includes(f);
+/* abonelik: config.js'te müşteri başına bitis:'YYYY-AA-GG' (son gün dahil), deneme:true. Demo'da ?bitis= ile denenir */
+const LIC={end:(DEMO?QS.get('bitis'):CFG.bitis)||null,trial:DEMO?QS.has('deneme'):!!CFG.deneme};
+const RO=!!LIC.end&&TODAY>LIC.end;
+const PLAN_LIM={menu:{rooms:0,staff:3},pansiyon:{rooms:30,staff:8},pro:{rooms:150,staff:Infinity}};
 const VIEW_FEAT={misafirler:'pms',kbs:'pms',faturalar:'rapor',panel:'pms',takvim:'pms',odalar:'pms',rezervasyonlar:'pms',fiyatlar:'pms',raporlar:'rapor'};
 const roleOk=v=>!VIEW_NEED[v]||can(VIEW_NEED[v]);
 const allowed=v=>roleOk(v)&&(!VIEW_FEAT[v]||has(VIEW_FEAT[v]));
@@ -876,11 +924,11 @@ const MAP={
 function dbErr(e){if(!e)return true;
  toast(e.code==='23P01'?'Bu oda o tarihlerde dolu (başka bir cihazdan kaydedilmiş olabilir).':e.code==='23503'?'Bu kayda bağlı rezervasyon var, silinemez.':e.code==='42501'?'Yetkin yok.':'Kaydedilemedi: '+e.message);
  loadAll();return false}
-async function persist(kind,obj,isNew){save();render();if(!CLOUD)return true;const m=MAP[kind],row=m.to(obj,isNew);
+async function persist(kind,obj,isNew){if(RO)return roBlock();save();render();if(!CLOUD)return true;const m=MAP[kind],row=m.to(obj,isNew);
  const {error}=isNew?await sb.from(m.t).insert(row):await sb.from(m.t).update(row).eq(m.k,obj[m.k]);return dbErr(error)}
-async function removeRow(kind,key){save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
+async function removeRow(kind,key){if(RO)return roBlock();save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
 const SETKEYS=['email','kvkk_text','retention_mo','wa_tpl','booking_on','booking_note','kdv_room','kdv_food','acc_tax'];
-async function saveSettings(){save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').update({hotel:S.hotel,base:S.base,address:S.address,phone:S.phone,taxinfo:S.taxinfo,...Object.fromEntries(SETKEYS.map(k=>[k,S[k]]))}).eq('id',1);return dbErr(error)}
+async function saveSettings(){if(RO)return roBlock();save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').update({hotel:S.hotel,base:S.base,address:S.address,phone:S.phone,taxinfo:S.taxinfo,...Object.fromEntries(SETKEYS.map(k=>[k,S[k]]))}).eq('id',1);return dbErr(error)}
 let beepCtx=null;
 function beep(){try{beepCtx=beepCtx||new AudioContext();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,beepCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,beepCtx.currentTime+.5);o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.5)}catch(e){}}
 async function loadAll(){
@@ -904,6 +952,8 @@ async function onLogin(){
  await loadAll();subscribe()}
 if(CLOUD){let who=null;
  sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;
+  if(ev==='PASSWORD_RECOVERY')recovering=true;
+  if(/(^|&)(access_token|error|error_code)=/.test(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search+'#panel');
   if(id&&id!==who){who=id;setTimeout(onLogin,0)}
   else if(!id){who=null;ready=false;ROLE=null;S=EMPTY();if(chan){sb.removeChannel(chan);chan=null}render()}})}
 
@@ -977,6 +1027,22 @@ addEventListener('resize',fitWord);document.fonts?.ready.then(fitWord);
 {const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
  $$('[data-reveal]').forEach(el=>io?io.observe(el):el.classList.add('is-in'));setTimeout(()=>$$('[data-reveal]').forEach(el=>el.classList.add('is-in')),4000)}
 $$('[data-glide]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(lenis)lenis.scrollTo(t,{duration:1.6});else t.scrollIntoView()}));
+
+// iletişim formu: ana projeye talep olarak yazılır; Supabase yoksa WhatsApp/e-posta ile açılır
+queueMicrotask(function(){const box=$('#cdirect');if(box)box.innerHTML=contactHtml('Merhaba, Avlu hakkında bilgi almak istiyorum.');
+ $$('[data-pick]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=$('#leadf');f.lplan.value=a.dataset.pick;const t=$('#iletisim');if(lenis)lenis.scrollTo(t,{duration:1.4});else t.scrollIntoView();setTimeout(()=>f.lbusiness.focus({preventScroll:true}),900)}));
+ const f=$('#leadf');if(!f)return;f.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),err=$('#leaderr');err.textContent='';
+  if(v.lbusiness.trim().length<2||v.lname.trim().length<2){err.textContent='İşletme adını ve adınızı yazın.';return}
+  if(v.lphone.replace(/\D/g,'').length<10){err.textContent='Size ulaşabileceğimiz bir telefon numarası yazın.';return}
+  if(!v.lkvkk){err.textContent='Devam etmek için onay kutusunu işaretleyin.';return}
+  const msg=`Avlu talebi: ${v.lbusiness} (${v.lcity||'-'}), ${v.lrooms||'?'} oda, plan: ${v.lplan||'bilmiyorum'}. ${v.lname}, ${v.lphone}${v.cmail?', '+v.cmail:''}. ${v.lnote||''}`;
+  const btn=f.querySelector('.pri');btn.disabled=true;let ok=false;
+  const main=window.AVLU_CONFIG?.url&&window.supabase?window.supabase.createClient(AVLU_CONFIG.url,AVLU_CONFIG.key):null;
+  if(main){const {error}=await main.rpc('lead_create',{p_business:v.lbusiness.trim(),p_city:v.lcity.trim(),p_rooms:v.lrooms===''?null:+v.lrooms,p_plan:v.lplan,p_name:v.lname.trim(),p_phone:v.lphone.trim(),p_email:v.cmail.trim(),p_note:v.lnote.trim(),p_kvkk:true});
+   if(error&&/cok_fazla/.test(error.message)){btn.disabled=false;err.textContent='Bugün yeterince talep gönderildi; aşağıdaki iletişim yollarından ulaşın.';return}ok=!error}
+  btn.disabled=false;
+  f.innerHTML=`<div class="cdone"><h3>${ok?'Teşekkürler, talebiniz alındı.':'Bir adım kaldı.'}</h3><p>${ok?'Bir iş günü içinde '+esc(v.lphone)+' numarasından arayacağız.':'Talebiniz kaydedilemedi; aşağıdan doğrudan gönderin.'}</p><div class="cdirect">${contactHtml(msg)||(ok?'':'<p class="err">İletişim bilgisi tanımlı değil.</p>')}</div></div>`});
+});
 // pricing: monthly / yearly toggle — prices cross-fade when the reader switches
 $$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.bill;
  $$('[data-bill]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -988,7 +1054,7 @@ $$('[data-bill]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b
 const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler',masalar:'Masalar',fiyatlar:'Fiyatlar',raporlar:'Raporlar',ayarlar:'Ayarlar',misafirler:'Misafirler',kbs:'KBS bildirimi',faturalar:'Faturalar'};
 let view='giris';
 function route(){
- const h=location.hash.slice(1);
+ const h=AUTHHASH&&/(^|&)(access_token|error|error_code)=/.test(location.hash.slice(1))?'panel':location.hash.slice(1);
  if((TENANT||DEMO)&&!h){location.replace(home());return}
  if(h==='yolculuk'||h==='ozellikler'||h==='fiyat')return;
  view=VIEWS[h]?h:h.startsWith('misafir-')||h==='rezervasyon'?h:'giris';
@@ -1013,7 +1079,9 @@ function render(fresh){
  if(view.startsWith('misafir-'))return guest();
  if(view==='rezervasyon')return vBooking();
  foot();
+ licBand();
  if(CLOUD&&!session)return vLogin();
+ if(CLOUD&&recovering)return vNewPw();
  if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
  if(!ready){V().innerHTML='<p class="loading">Yükleniyor…</p>';return}
  $$('.side a.tab').forEach(a=>{const f=a.dataset.feat,lock=!!f&&!has(f);a.hidden=(!!a.dataset.need&&!can(a.dataset.need))||(lock&&!can('admin'));
@@ -1034,9 +1102,14 @@ function vLogin(){
  V().innerHTML=`<div class="login card"><div class="mono">Personel girişi</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Panele gir</h1>
  <form id="lf" novalidate><label class="f"><span>E-posta</span><input class="txt" name="email" type="email" autocomplete="username" required></label>
  <label class="f" style="margin-top:12px"><span>Şifre</span><input class="txt" name="pw" type="password" autocomplete="current-password" minlength="8" required></label>
- <p class="err" id="lerr"></p><div class="acts"><button class="pill pri" value="in">Giriş yap</button><button class="pill" value="up">Hesap oluştur</button></div></form>
+ <p class="err" id="lerr">${AUTHHASH?.err?(AUTHHASH.err==='otp_expired'?'Bağlantının süresi dolmuş ya da daha önce kullanılmış. Aşağıdan yeniden iste.':'Bağlantı geçersiz: '+esc(AUTHHASH.desc||AUTHHASH.err)):''}</p><div class="acts"><button class="pill pri" value="in">Giriş yap</button><button class="pill" value="up">Hesap oluştur</button></div>
+ <button class="linkbtn" value="forgot" formnovalidate style="margin-top:14px">Şifremi unuttum</button></form>
  <p class="sample">İlk oluşturulan hesap otomatik olarak yönetici olur. Sonraki hesapların personel listesine eklenmesi gerekir.</p></div>`;
  $('#lf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),err=$('#lerr'),btn=e.submitter;
+  if(btn.value==='forgot'){if(!/^\S+@\S+\.\S+$/.test(v.email||'')){err.textContent='Önce e-posta adresini yaz, sonra "Şifremi unuttum"a bas.';return}
+   btn.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(v.email.trim(),{redirectTo:location.href.split('#')[0]});btn.disabled=false;
+   if(error){err.textContent=/rate|security purposes/i.test(error.message)?'Çok sık istendi; bir dakika sonra yeniden dene.':error.message;return}
+   err.style.color='var(--accent)';err.textContent='Şifre yenileme bağlantısı gönderildi. E-postandaki bağlantıya tıkla; bu sayfa yeni şifre isteyecek.';return}
   if(!v.email||v.pw.length<8){err.textContent='E-posta ve en az 8 karakterli şifre gir.';return}
   btn.disabled=true;err.textContent='';
   const r=btn.value==='up'?await sb.auth.signUp({email:v.email,password:v.pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}}):await sb.auth.signInWithPassword({email:v.email,password:v.pw});
@@ -1044,6 +1117,31 @@ function vLogin(){
   if(r.error){err.textContent=r.error.message==='Invalid login credentials'?'E-posta ya da şifre hatalı.':r.error.message==='Email not confirmed'?'E-postanı onaylaman gerekiyor: gelen kutuna bak.':r.error.message;return}
   if(btn.value==='up'&&!r.data.session){err.style.color='var(--accent)';err.textContent='Hesap oluşturuldu. E-postana gelen bağlantıyla onayla, sonra giriş yap.'}})}
 
+const SATIS=window.AVLU_SATIS||{};
+const LEADST={yeni:'Yeni',arandi:'Arandı',kuruldu:'Kuruldu',olmadi:'Olmadı'},PLN={menu:'Menü',pansiyon:'Pansiyon',pro:'Pro',buyuk:'Büyük / çok tesis','':'—'};
+async function loadLeads(){const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false}).limit(100);if(error||view!=='ayarlar')return;
+ $('#view').insertAdjacentHTML('beforeend',`<div class="card" id="leadcard" style="margin-top:16px"><h2>Satış talepleri · ${data.filter(x=>x.status==='yeni').length} yeni</h2><p style="color:var(--mute);font-size:14px;margin:0 0 8px">Ana sayfadaki iletişim formundan gelenler. Yalnızca satıcının ana projesinde görünür.</p>
+ <table class="tbl stack"><thead><tr><th>İşletme</th><th>Kişi</th><th>Plan</th><th>Tarih</th><th>Durum</th></tr></thead><tbody>${data.map(l=>`<tr><td><b>${esc(l.business)}</b><br><span class="sample">${esc(l.city||'')}${l.rooms!=null?' · '+l.rooms+' oda':''}${l.note?' · '+esc(l.note):''}</span></td>
+ <td>${esc(l.name)}<br><a href="tel:${esc(l.phone.replace(/\s/g,''))}">${esc(l.phone)}</a>${l.email?' · '+esc(l.email):''}</td><td>${esc(PLN[l.plan]||l.plan)}</td><td>${dshort(l.created_at.slice(0,10))}</td>
+ <td><select class="txt" data-lead="${l.id}" style="width:auto;min-height:36px;padding:4px 10px" aria-label="Durum">${Object.entries(LEADST).map(([k,x])=>opt(k,x,l.status)).join('')}</select></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Henüz talep yok.</td></tr>'}</tbody></table></div>`)}
+document.addEventListener('change',async e=>{const id=e.target.dataset?.lead;if(!id)return;const {error}=await sb.from('leads').update({status:e.target.value}).eq('id',id);toast(error?'Kaydedilemedi: '+error.message:'Durum güncellendi')});
+const contactHtml=(msg)=>[SATIS.whatsapp&&`<a class="pill sm" href="https://wa.me/${String(SATIS.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>`,SATIS.telefon&&`<a class="pill sm" href="tel:${String(SATIS.telefon).replace(/\s/g,'')}">${esc(SATIS.telefon)}</a>`,SATIS.eposta&&`<a class="pill sm" href="mailto:${esc(SATIS.eposta)}?subject=${encodeURIComponent('Avlu aboneliği')}&body=${encodeURIComponent(msg)}">E-posta</a>`].filter(Boolean).join('');
+function licBand(){const el=$('#lic');if(!el)return;const show=!!LIC.end&&!isPub(view)&&view!=='giris';
+ const left=LIC.end?nights(TODAY,LIC.end):99;let html='';
+ if(show&&RO)html=`<div class="licb ro"><div><b>${LIC.trial?'Deneme süren bitti':'Aboneliğin bitti'}</b> · ${dshort(LIC.end)} ${LIC.end.slice(0,4)}. Panel salt okunur: kayıtlarını görebilir, yazdırabilir ve CSV alabilirsin, ama değişiklik yapamazsın. QR sipariş ve online rezervasyon kapalı. Verin silinmedi.</div><div class="acts">${contactHtml((S.hotel||TEN?.ad||'')+' için Avlu aboneliğimi yenilemek istiyorum.')}</div></div>`;
+ else if(show&&left<=7)html=`<div class="licb"><div><b>${LIC.trial?'Deneme sürenin':'Aboneliğinin'} bitmesine ${left===0?'bugün son gün':left+' gün'} kaldı</b> (${dshort(LIC.end)}). ${LIC.trial?'Devam etmek için bir plan seç;':'Yenilemezsen'} bitişten sonra panel salt okunur olur, verin silinmez.</div><div class="acts">${contactHtml((S.hotel||TEN?.ad||'')+(LIC.trial?' için Avlu planı seçmek istiyorum.':' için Avlu aboneliğimi yenilemek istiyorum.'))}</div></div>`;
+ el.innerHTML=html;el.hidden=!html}
+function roBlock(){toast('Abonelik süresi doldu; panel salt okunur.');if(CLOUD)loadAll();else{S=load();render()}return Promise.resolve(false)}
+function vNewPw(){
+ V().innerHTML=`<div class="login card"><div class="mono">${esc(session?.user?.email||'')}</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Yeni şifre belirle</h1>
+ <form id="npf" novalidate><label class="f"><span>Yeni şifre</span><input class="txt" name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
+ <label class="f" style="margin-top:12px"><span>Yeni şifre (tekrar)</span><input class="txt" name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+ <p class="err" id="nperr"></p><div class="acts"><button class="pill pri">Şifreyi kaydet</button></div></form></div>`;
+ $('#npf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),err=$('#nperr');
+  if(v.pw.length<8){err.textContent='Şifre en az 8 karakter olmalı.';return}if(v.pw!==v.pw2){err.textContent='İki şifre aynı değil.';return}
+  const b=e.submitter;b.disabled=true;const {error}=await sb.auth.updateUser({password:v.pw});b.disabled=false;
+  if(error){err.textContent=/weak|pwned|leaked/i.test(error.message)?'Bu şifre sızdırılmış şifre listelerinde var; başka bir şifre seç.':/same/i.test(error.message)?'Yeni şifre eskisiyle aynı olamaz.':error.message;return}
+  recovering=false;toast('Şifren değişti');render()}}
 /* ---------------- views ---------------- */
 const PLAN_GAIN={pansiyon:['Rezervasyon takvimi ve çakışma kontrolü','Oda durumu, check-in/out ve hesap dökümü','Odadan QR sipariş, tutarı oda hesabına','Sezon ve hafta sonu fiyatları','Aylık raporlar ve CSV'],pro:['Booking.com ve Airbnb takvim senkronu','QR\'dan kartla online ödeme (PayTR ya da iyzico)','Sınırsız personel, öncelikli destek']};
 function vUpsell(v){const p=FEAT_PLAN[VIEW_FEAT[v]];document.title=VIEWS[v]+' · Avlu';
@@ -1149,6 +1247,7 @@ function vSettings(){
  if($('#chanadd'))$('#chanadd').onsubmit=addChannel;
  if(CLOUD)loadPay();
  bindSettings2();
+ if(CLOUD&&can('admin'))loadLeads();
  $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
   Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
  if(CLOUD)loadStaff()}
@@ -1234,6 +1333,7 @@ async function loadStaff(){
  <form id="staffadd" novalidate style="margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px"><input class="txt" name="email" type="email" placeholder="personel@ornek.com" aria-label="Personelin e-postası"><select class="txt" name="role" style="width:auto" aria-label="Rol">${Object.entries(ROLES).map(([k,l])=>opt(k,l,'resepsiyon')).join('')}</select><button class="pill">Ekle</button></form>
  <p class="sample" style="margin-top:10px">Kişi önce giriş ekranından "Hesap oluştur" ile kaydolup e-postasını onaylamalı, sonra buradan eklenir.</p>${roleHelp}`;
  $('#staffadd').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.email.trim())return;
+  const lim=PLAN_LIM[PLAN].staff;if(data.length>=lim&&!data.some(x=>x.email===v.email.trim()))return toast(`${PLANS[PLAN].ad} planında en çok ${lim} personel hesabı olur. Daha fazlası için planını yükselt.`);
   const {error}=await sb.rpc('staff_set',{p_email:v.email.trim(),p_role:v.role});if(error)return toast(staffErr(error));toast('Personel eklendi');loadStaff()}}
 
 const DOW=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
@@ -1428,15 +1528,15 @@ function drawGuest(){
    :CLOUD&&ctx.pay&&has('odeme')?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
    :`<p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p>`}
   <button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
- const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
+ const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))],closed=RO;
  const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[k,q])=>t+(lineOf(k,ctx)?.unit||0)*q,0);
  const note=$('#gnote')?.value||'';
- g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${acts}${algBar(ctx)}
+ g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${closed?`<div class="paybox" role="status">${L.closed}</div>`:acts}${algBar(ctx)}
  <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(tc(c))}</a>`).join('')}</nav>
  ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(tc(c))}</h2>${menu.filter(m=>m.cat===c).map(gItem).join('')}`).join('')}
  ${cartList(ctx)}
  <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
- ${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
+ ${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count&&!closed?'':'disabled'}>${L.send}</button></div></div>`}
 async function startPay(btn){
  const code=gctx.code,L=T[lang];btn.disabled=true;btn.textContent=L.paying;
  const {data,error}=await sb.functions.invoke('odeme',{body:{action:'start',order_id:sentId,return_url:location.href.split('#')[0]+'#misafir-'+code,lang}});
@@ -1598,6 +1698,7 @@ function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
  f=>{const v=Object.fromEntries(new FormData(f));if(!v.no.trim()){$('#ferr').textContent='Oda no gerekli.';return false}
   if(isNew&&roomOf(v.no.trim())){$('#ferr').textContent='Bu oda zaten var.';return false}
+  const lim=PLAN_LIM[PLAN].rooms;if(isNew&&S.rooms.length>=lim){$('#ferr').textContent=lim?`${PLANS[PLAN].ad} planı ${lim} odaya kadar. Daha fazla oda için planını yükselt.`:'Menü planında oda yok; konaklama için Pansiyon planına geç.';return false}
   if(isNew&&!/^[A-Za-z0-9-]{1,10}$/.test(v.no.trim())){$('#ferr').textContent='Oda no yalnızca harf, rakam ve - içerebilir (en çok 10).';return false}
   let obj;if(isNew){obj={no:v.no.trim(),type:v.type.trim(),price:+v.price||0,cap:Math.max(1,+v.cap||2),clean:true,sort:S.rooms.length+1};S.rooms.push(obj)}else obj=Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0,cap:Math.max(1,+v.cap||2)});persist('room',obj,isNew)})}
 
@@ -1797,7 +1898,7 @@ async function vBooking(){const g=$('#guest'),B=BT[lang==='tr'?'tr':'en'];docume
  if(bk.info===undefined){g.innerHTML='<div class="guest"><p class="loading">…</p></div>';
   if(CLOUD){const {data,error}=await sb.rpc('booking_info');bk.info=error?null:data}else bk.info={hotel:S.hotel,on:!!S.booking_on,note:S.booking_note,address:S.address,phone:S.phone,email:S.email,kvkk:S.kvkk_text}}
  const I=bk.info||{},top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(I.hotel||'')}</span><div class="seg" role="group" aria-label="Dil / Language">${['tr','en'].map(l=>`<button aria-pressed="${(lang==='tr'?'tr':'en')===l}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>`;
- if(!I.on){g.innerHTML=`<div class="guest">${top}<h1>${B.closed}</h1>${I.phone?`<p><a class="pill pri" href="tel:${esc(I.phone.replace(/\s/g,''))}">${B.call}: ${esc(I.phone)}</a></p>`:''}</div>`;return}
+ if(!I.on||RO){g.innerHTML=`<div class="guest">${top}<h1>${B.closed}</h1>${I.phone?`<p><a class="pill pri" href="tel:${esc(I.phone.replace(/\s/g,''))}">${B.call}: ${esc(I.phone)}</a></p>`:''}</div>`;return}
  if(bk.done){g.innerHTML=`<div class="guest">${top}<h1>${B.done}</h1><p style="font-size:18px">${B.doneP}</p><div class="paybox"><div class="total"><span>${B.ref}</span><b class="num">${esc(bk.done.ref)}</b></div><div class="total"><span>${bk.done.nights} ${B.nights}</span><b class="num">${money(bk.done.total)}</b></div></div>${I.phone?`<p class="sample">${esc(I.phone)}</p>`:''}</div>`;return}
  const dates=`<form class="bkf" id="bksearch"><label class="f"><span>${B.in}</span><input class="txt" type="date" name="in" min="${TODAY}" value="${bk.in}" required></label><label class="f"><span>${B.out}</span><input class="txt" type="date" name="out" min="${addD(TODAY,1)}" value="${bk.out}" required></label><label class="f"><span>${B.pax}</span><input class="txt" type="number" name="pax" min="1" max="20" value="${bk.pax}"></label><button class="pill pri">${B.search}</button></form>`;
  const n=nights(bk.in,bk.out);
@@ -1895,10 +1996,10 @@ function moveRes(r,t){if(t.room===r.room&&t.in===r.in)return;const c=overlaps(t.
 
 /* ---- dil: TR EN DE RU ---- */
 const LANGS=['tr','en','de','ru'];
-Object.assign(T.tr,{sendErr:'Sipariş gönderilemedi, tekrar dene.',privacy:'Kişisel verileriniz hakkında',privacyTr:''});
-Object.assign(T.en,{sendErr:'The order could not be sent. Please try again.',privacy:'Your personal data',privacyTr:'This notice is published in Turkish under Turkish data protection law (KVKK).'});
-T.de={hi:'Willkommen',q:'Was dürfen wir bringen?',send:'Bestellung senden',note:'Anmerkung (optional)',items:'Artikel',sent:'Ihre Bestellung ist in der Küche',again:'Neue Bestellung',st:['Erhalten','In Zubereitung','Serviert'],bad:'Dieser QR-Code ist unbekannt.',room:'Zimmer',bill:'Der Betrag wird auf Ihre Zimmerrechnung gesetzt.',table:'Sie zahlen am Tisch.',pay:'Mit Karte zahlen',payRoom:'Zahlen Sie jetzt mit Karte oder lassen Sie es auf die Zimmerrechnung setzen.',payTable:'Ohne Warten am Tisch mit Karte zahlen.',paid:'Bezahlt, danke',paying:'Zahlungsseite wird geöffnet…',payErr:'Die Zahlungsseite konnte nicht geöffnet werden.',callW:'Kellner rufen',callB:'Rechnung bitte',seeTab:'Rechnung ansehen',called:'Ein Kellner kommt.',billCalled:'Ihre Rechnung kommt.',already:'Anfrage gesendet, gleich ist jemand bei Ihnen.',tabTitle:'Tischrechnung',tabEmpty:'Für diesen Tisch gibt es keine offene Rechnung.',remaining:'Offen',paidL:'Bezahlt',callErr:'Senden fehlgeschlagen, bitte erneut versuchen.',secure:'Ihre Kartendaten werden nicht mit der Pension geteilt; die Zahlung erfolgt auf der sicheren Seite des Anbieters.',sendErr:'Die Bestellung konnte nicht gesendet werden. Bitte erneut versuchen.',privacy:'Ihre personenbezogenen Daten',privacyTr:'Dieser Hinweis ist nach türkischem Datenschutzrecht (KVKK) auf Türkisch veröffentlicht.'};
-T.ru={hi:'Добро пожаловать',q:'Что вам принести?',send:'Отправить заказ',note:'Комментарий (необязательно)',items:'шт.',sent:'Ваш заказ на кухне',again:'Новый заказ',st:['Принят','Готовится','Подан'],bad:'Этот QR-код не распознан.',room:'Номер',bill:'Сумма будет добавлена к счёту номера.',table:'Оплата за столом.',pay:'Оплатить картой',payRoom:'Можно оплатить картой сейчас, иначе сумма будет добавлена к счёту номера.',payTable:'Оплатите картой, не дожидаясь официанта.',paid:'Оплачено, спасибо',paying:'Открываем страницу оплаты…',payErr:'Не удалось открыть страницу оплаты.',callW:'Позвать официанта',callB:'Попросить счёт',seeTab:'Посмотреть счёт',called:'Официант уже идёт.',billCalled:'Счёт несут.',already:'Запрос отправлен, к вам скоро подойдут.',tabTitle:'Счёт стола',tabEmpty:'Для этого стола нет открытого счёта.',remaining:'Осталось',paidL:'Оплачено',callErr:'Не удалось отправить, попробуйте ещё раз.',secure:'Данные карты не передаются отелю; оплата проходит на защищённой странице платёжного сервиса.',sendErr:'Не удалось отправить заказ. Попробуйте ещё раз.',privacy:'Ваши персональные данные',privacyTr:'Уведомление опубликовано на турецком языке в соответствии с турецким законом о защите данных (KVKK).'};
+Object.assign(T.tr,{closed:'Online sipariş şu an kapalı; menüye göz atabilir, siparişinizi personele iletebilirsiniz.',sendErr:'Sipariş gönderilemedi, tekrar dene.',privacy:'Kişisel verileriniz hakkında',privacyTr:''});
+Object.assign(T.en,{closed:'Online ordering is closed at the moment; you can browse the menu and order from our staff.',sendErr:'The order could not be sent. Please try again.',privacy:'Your personal data',privacyTr:'This notice is published in Turkish under Turkish data protection law (KVKK).'});
+T.de={closed:'Online-Bestellung ist derzeit geschlossen; bitte bestellen Sie beim Personal.',hi:'Willkommen',q:'Was dürfen wir bringen?',send:'Bestellung senden',note:'Anmerkung (optional)',items:'Artikel',sent:'Ihre Bestellung ist in der Küche',again:'Neue Bestellung',st:['Erhalten','In Zubereitung','Serviert'],bad:'Dieser QR-Code ist unbekannt.',room:'Zimmer',bill:'Der Betrag wird auf Ihre Zimmerrechnung gesetzt.',table:'Sie zahlen am Tisch.',pay:'Mit Karte zahlen',payRoom:'Zahlen Sie jetzt mit Karte oder lassen Sie es auf die Zimmerrechnung setzen.',payTable:'Ohne Warten am Tisch mit Karte zahlen.',paid:'Bezahlt, danke',paying:'Zahlungsseite wird geöffnet…',payErr:'Die Zahlungsseite konnte nicht geöffnet werden.',callW:'Kellner rufen',callB:'Rechnung bitte',seeTab:'Rechnung ansehen',called:'Ein Kellner kommt.',billCalled:'Ihre Rechnung kommt.',already:'Anfrage gesendet, gleich ist jemand bei Ihnen.',tabTitle:'Tischrechnung',tabEmpty:'Für diesen Tisch gibt es keine offene Rechnung.',remaining:'Offen',paidL:'Bezahlt',callErr:'Senden fehlgeschlagen, bitte erneut versuchen.',secure:'Ihre Kartendaten werden nicht mit der Pension geteilt; die Zahlung erfolgt auf der sicheren Seite des Anbieters.',sendErr:'Die Bestellung konnte nicht gesendet werden. Bitte erneut versuchen.',privacy:'Ihre personenbezogenen Daten',privacyTr:'Dieser Hinweis ist nach türkischem Datenschutzrecht (KVKK) auf Türkisch veröffentlicht.'};
+T.ru={closed:'Онлайн-заказ сейчас недоступен; пожалуйста, сделайте заказ у персонала.',hi:'Добро пожаловать',q:'Что вам принести?',send:'Отправить заказ',note:'Комментарий (необязательно)',items:'шт.',sent:'Ваш заказ на кухне',again:'Новый заказ',st:['Принят','Готовится','Подан'],bad:'Этот QR-код не распознан.',room:'Номер',bill:'Сумма будет добавлена к счёту номера.',table:'Оплата за столом.',pay:'Оплатить картой',payRoom:'Можно оплатить картой сейчас, иначе сумма будет добавлена к счёту номера.',payTable:'Оплатите картой, не дожидаясь официанта.',paid:'Оплачено, спасибо',paying:'Открываем страницу оплаты…',payErr:'Не удалось открыть страницу оплаты.',callW:'Позвать официанта',callB:'Попросить счёт',seeTab:'Посмотреть счёт',called:'Официант уже идёт.',billCalled:'Счёт несут.',already:'Запрос отправлен, к вам скоро подойдут.',tabTitle:'Счёт стола',tabEmpty:'Для этого стола нет открытого счёта.',remaining:'Осталось',paidL:'Оплачено',callErr:'Не удалось отправить, попробуйте ещё раз.',secure:'Данные карты не передаются отелю; оплата проходит на защищённой странице платёжного сервиса.',sendErr:'Не удалось отправить заказ. Попробуйте ещё раз.',privacy:'Ваши персональные данные',privacyTr:'Уведомление опубликовано на турецком языке в соответствии с турецким законом о защите данных (KVKK).'};
 const CAT18={en:catEn,de:{'Kahvaltı':'Frühstück','Sıcak içecekler':'Heißgetränke','Soğuk içecekler':'Kaltgetränke','Atıştırmalık':'Snacks','Akşam':'Abendessen','Tatlı':'Dessert','Ana yemek':'Hauptgerichte'},
  ru:{'Kahvaltı':'Завтрак','Sıcak içecekler':'Горячие напитки','Soğuk içecekler':'Холодные напитки','Atıştırmalık':'Закуски','Akşam':'Ужин','Tatlı':'Десерты','Ana yemek':'Основные блюда'}};
 const tn=m=>lang==='tr'?m.name:lang==='en'?(m.en||m.name):(m.i18n?.[lang]||m.en||m.name);

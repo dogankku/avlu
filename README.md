@@ -67,15 +67,39 @@ python3 build.py
 
 ## Yeni müşteri kurulumu
 
-Her pansiyon kendi Supabase projesini kullanır; uygulama tek adreste kalır, `?p=<kısa-ad>` hangi projeye bağlanılacağını seçer.
+Her işletme kendi Supabase projesini kullanır; uygulama tek adreste kalır, `?p=<kısa-ad>` hangi projeye bağlanılacağını seçer.
 
-1. **Supabase projesi aç:** Pro plandaki organizasyonda, bölge `eu-central-1` (Frankfurt), ad `avlu-<kısa-ad>`. Ücretsiz planda en fazla 2 aktif proje olur ve hareketsiz projeler 1 hafta sonra durur; satılan kurulumlar için uygun değildir.
-2. **Veritabanını kur:** `python3 tools/kurulum_sql.py --url https://<ref>.supabase.co --ad "Pansiyon Adı" > kurulum.sql` çıktısını projenin SQL Editor'ünde bir kez çalıştır. (`--ornek-veri-yok` ile örnek oda/menü eklenmez.)
-3. **Sunucu fonksiyonlarını yükle:** `supabase/functions/kanal` ve `supabase/functions/odeme`, ikisi de **JWT doğrulaması kapalı** (CLI: `supabase functions deploy kanal --no-verify-jwt --project-ref <ref>`, aynısı `odeme` için).
-4. **Giriş adresi:** Authentication → URL Configuration → Site URL: `https://dogankku.github.io/avlu/?p=<kısa-ad>`
-5. **Uygulamaya tanıt:** `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key, plan }` ekle (key: Settings → API Keys → publishable; plan: `'menu'`, `'pansiyon'` ya da `'pro'`, yazılmazsa `pro`). Push et.
-6. **Teslim:** Pansiyon sahibi `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar; ilk hesap otomatik yönetici olur. Odaları, menüyü ve Ayarlar'ı kendisi düzenler.
-7. İsterse: Ayarlar → Kanallar (Booking/Airbnb) ve Ayarlar → Online ödeme.
+**Tek komutla (önerilen):**
+
+```
+export SUPABASE_ACCESS_TOKEN=sbp_…      # supabase.com → Account → Access Tokens
+export SUPABASE_ORG=<organizasyon-slug>
+python3 tools/yeni_musteri.py --kisa deniz-kizi --ad "Deniz Kızı Pansiyon" --plan pansiyon
+git add config.js && git commit -m "Yeni müşteri: Deniz Kızı" && git push
+```
+
+Betik projeyi açar (Frankfurt), hazır olmasını bekler, veritabanını kurar (örnek menü çizimleri dahil; `--ornek-veri-yok` ile boş), giriş ayarlarını yapar (site adresi, yönlendirme izni, en az 8 karakter, sızdırılmış şifre koruması), `kanal` ve `odeme` fonksiyonlarını Supabase CLI ile yükler ve `config.js`'e müşteriyi 14 günlük denemeyle ekler (`--bitis 2027-12-31` ile abonelik). Veritabanı şifresi `.kurulum/<kısa-ad>.txt`'ye yazılır, git'e girmez. `--kuru` hiçbir şey yapmadan planı gösterir.
+
+**Elle (betik kullanılamazsa):**
+
+1. Pro plandaki organizasyonda `eu-central-1` bölgesinde `avlu-<kısa-ad>` projesi aç.
+2. `python3 tools/kurulum_sql.py --url https://<ref>.supabase.co --ad "İşletme Adı" > kurulum.sql` çıktısını SQL Editor'de bir kez çalıştır.
+3. `supabase functions deploy kanal --project-ref <ref> --no-verify-jwt`, aynısı `odeme` için.
+4. Authentication → URL Configuration: Site URL `https://dogankku.github.io/avlu/?p=<kısa-ad>`, Redirect URLs `https://dogankku.github.io/avlu/**`. Authentication → Password security: sızdırılmış şifre korumasını aç.
+5. `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key, plan, bitis, deneme }` ekle, push et.
+
+Teslim: müşteri `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar ve otomatik yönetici olur. Şifresini unutan personel giriş ekranındaki "Şifremi unuttum" ile e-postasına bağlantı alır.
+
+## Abonelik ve plan sınırları
+
+- `bitis` (son gün) ve `deneme` alanları `config.js`'te müşteri başına durur. Bitişe 7 gün kala panelde uyarı çıkar. Ertesi gün panel **salt okunur** olur: kayıtlar görülür, yazdırılır, CSV alınır ama değiştirilemez; QR sipariş ve online rezervasyon kapanır, veri silinmez. Uzatmak için `bitis`'i değiştirip push etmek yeterli.
+- Oda sınırı: Menü 0, Pansiyon 30, Pro 150. Personel: Menü 3, Pansiyon 8, Pro sınırsız. Sınıra gelince ekleme ekranı planı yükseltmeyi söyler.
+- Bu kontroller tarayıcı tarafındadır; müşteri veritabanına doğrudan erişemediği (gizli anahtar sende) için küçük işletmeler için yeterlidir.
+- Uyarılardaki ve ana sayfadaki iletişim düğmeleri `config.js` → `AVLU_SATIS` (telefon, WhatsApp, e-posta) bilgisinden gelir; doldurulmazsa gösterilmez.
+
+## Satış talepleri
+
+Ana sayfadaki "Kurulumu birlikte yapalım" formu ana projedeki `leads` tablosuna yazar (`supabase/satis/talepler.sql`, yalnızca ana projede kurulu). Talepler panelde Ayarlar → Satış talepleri'nde görünür, durumları (yeni, arandı, kuruldu, olmadı) oradan değişir. Aynı numaradan günde 3, toplamda saatte 30 talep sınırı vardır.
 
 Maliyet kabaca: Pro plan ayda 25 $ (organizasyon başına) + her proje için yaklaşık 10 $ sunucu ücreti; planla gelen 10 $ kredi bir projeyi karşılar. Güncel fiyat için supabase.com/pricing.
 
