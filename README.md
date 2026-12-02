@@ -17,6 +17,8 @@ Küçük pansiyonlar için tarayıcıda çalışan ön büro ve QR sipariş uygu
 | `#rezervasyonlar` | Liste, arama, check-in (kimlik no), check-out (hesap) |
 | `#menu-qr` | Menü yönetimi (TR/EN), her oda ve masa için QR kodu |
 | `#siparisler` | Mutfak panosu: yeni → hazırlanıyor → teslim |
+| `#fiyatlar` | Sezon / hafta sonu / oda bazlı fiyat kuralları, 14 günlük fiyat önizlemesi (yönetici) |
+| `#raporlar` | Aylık doluluk, konaklama geliri, ortalama gecelik fiyat, oda başı gelir, kanal dağılımı, tahsilat, QR satışları, CSV (yönetici) |
 | `#misafir-oda-201`, `#misafir-masa-1` | Misafirin QR ile açtığı menü |
 
 Odadan gelen sipariş teslim edilince tutarı misafirin oda hesabına yazılır, check-out'ta gece ücretiyle birlikte görünür.
@@ -26,7 +28,7 @@ Odadan gelen sipariş teslim edilince tutarı misafirin oda hesabına yazılır,
 Uygulama `config.js` içindeki Supabase projesine bağlanır. İçi boşsa demo modunda çalışır ve verileri tarayıcıda tutar.
 
 - **Proje:** `avlu` (Frankfurt, eu-central-1)
-- **Şema:** `supabase/migrations/` içindeki dosyalar, sırayla (001 kurulum, 002 ödemeler + döküm + roller, 003 kanal senkronu, 004 online ödeme)
+- **Şema:** `supabase/migrations/` içindeki dosyalar, sırayla (001 kurulum, 002 ödemeler + döküm + roller, 003 kanal senkronu, 004 online ödeme, 005 cron adresi, 006 fiyat kuralları)
 - **Sunucu fonksiyonları:** `supabase/functions/kanal` (iCal dışa/içe aktarma) ve `supabase/functions/odeme` (PayTR/iyzico). İkisinde de JWT doğrulaması kapalıdır; her biri kendi yetki/imza kontrolünü yapar.
 - **Personel ve roller:** Panele yalnızca `staff` tablosundaki hesaplar girebilir. **İlk açılan hesap otomatik olarak yönetici olur.**
   - *Yönetici:* her şey; silme, oda ve fiyat, ayarlar, personel
@@ -37,6 +39,8 @@ Uygulama `config.js` içindeki Supabase projesine bağlanır. İçi boşsa demo 
 - **Hesap dökümü:** rezervasyon penceresinden ya da check-out'tan yazdırılır (bilgi amaçlı, fatura yerine geçmez). İşletme bilgileri Ayarlar'dan girilir.
 - **Kanal senkronu (Booking.com, Airbnb):** iCal ile iki yönlü. Her odanın gizli anahtarlı takvim linki kanala verilir; kanalın takvim linki Ayarlar → Kanallar'dan eklenir. `kanal` edge function'ı 15 dakikada bir (pg_cron) okur: yeni rezervasyonu ekler, tarihi değişeni günceller, kanaldan kalkanı iptal eder. Çakışan rezervasyon eklenmez, Bugün ekranında uyarı çıkar. Avlu'nun kendi gönderdiği doluluk geri gelirse (yankı) ve Airbnb'nin "Not available" kapatmaları atlanır.
 - **QR'dan online ödeme (PayTR veya iyzico):** Her işletme Ayarlar → Online ödeme'den sağlayıcısını seçip kendi üye işyeri bilgilerini girer (anahtarlar yalnızca sunucuda, `private.pay_config`). Misafir siparişten sonra "Kartla öde" ile sağlayıcının güvenli sayfasına gider. Tutar her zaman veritabanındaki siparişten alınır. PayTR'de sonuç imzalı bildirimle (`odeme` fonksiyonu, Bildirim URL), iyzico'da dönüşte iyzico'dan sorgulanarak doğrulanır; tekrar gelen bildirimler bir kez işlenir. Kartla ödenen oda siparişi oda hesabına ayrıca yazılmaz; oda hesabına yazılmış sipariş kartla ödenemez.
+- **Fiyat kuralları:** tarih aralığı, oda (ya da tümü), gece günleri; sabit gecelik fiyat ya da taban fiyata yüzde. Çakışan kurallarda önceliği yüksek olan geçerli. Rezervasyonun konaklama tutarı kayıt anında hesaplanıp kilitlenir (`stay_price`); resepsiyon elle değiştirebilir, erken çıkışta gece oranında düşer.
+- **Raporlar:** ayın payı esasıyla (bir rezervasyonun yalnızca o aya düşen geceleri ve tutarı sayılır). CSV noktalı virgüllü, Türkçe Excel'de doğrudan açılır.
 - **Oda siparişi:** mutfak teslim ettiğinde tutar, odada kalan misafirin hesabına veritabanında otomatik yazılır.
 - **Misafir:** Giriş yapmaz, tablolara erişemez. Yalnızca üç fonksiyonu çağırabilir: `guest_menu` (menüyü okur), `place_order` (siparişi verir; fiyatı sunucu menüden hesaplar, 10 dakikada en fazla 15 sipariş), `order_status` (siparişin durumunu gösterir).
 - **Canlı güncelleme:** Misafirin siparişi panele anında düşer ve sesli uyarı verir. Bağlantı koparsa panel verileri 30 saniyede bir yeniden çeker.
