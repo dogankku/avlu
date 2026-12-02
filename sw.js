@@ -1,5 +1,5 @@
 // Avlu service worker: uygulama kabuğunu önbellekte tutar, veri (Supabase) hep ağdan gelir.
-const CACHE = 'avlu-v13';
+const CACHE = 'avlu-v14';
 const SHELL = ['./', './index.html', './config.js', './vendor/supabase.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
