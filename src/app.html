@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avlu · Pansiyon ve QR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, warm, Aegean guesthouse; the software stays out of the way
+   IDEA   the courtyard (avlu) of a small pension: one place where the stay is run
+   PICTURE drawn whitewashed pension with blue shutters; a guest's stay drawn as a route on scroll
+   COLOUR and TYPE stone paper ground, ink text, one Aegean blue accent; Inter + one Instrument Serif word + JetBrains Mono readouts (Scrolltide house style)
+   LAYOUT landing: hero, pinned drawn-path stage, feature bands, closing wordmark; app: side nav + working views */
+/*@LENISCSS@*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe9df,#0a0c10);--card:light-dark(#f7f3ec,#13161c);--card2:light-dark(#e6dfd2,#1a1e26);
+ --ink:light-dark(#18150f,#ece8e1);--mute:light-dark(#6b645a,#9b968f);--line:light-dark(rgba(24,21,15,.12),rgba(236,232,225,.12));
+ --accent:light-dark(#1b5b8a,#64a8db);--accent-ink:light-dark(#fff,#071420);--wall:light-dark(#fbf8f2,#20242c);--shade:light-dark(#d9d1c2,#151820);
+ --sans:'Inter',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+ --e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);letter-spacing:-.01em;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;font-weight:500;white-space:nowrap;transition:transform .2s var(--e1),background .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.pill.sm{min-height:36px;padding:0 14px;font-size:14px}
+.pill.ghost{background:transparent}
+.pill[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px var(--line)}
+[hidden]{display:none!important}
+
+/* ---------- landing ---------- */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+.nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav .links a{text-decoration:none;color:var(--mute)}.nav .links a:hover{color:var(--ink)}
+.nav .links a.pill{color:var(--accent-ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(40px,6vw,96px);max-width:1340px;margin:0 auto}
+.hero h1{font-size:clamp(42px,6vw,80px);line-height:.98;letter-spacing:-.035em;margin:14px 0 20px;font-weight:600;text-wrap:balance}
+.hero h1 .serif{font-size:1.08em}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.hero .facts b{display:block;font-size:22px;letter-spacing:-.02em}
+.scene{width:100%;height:auto;display:block}
+.stage{position:relative;height:420svh}
+.stage__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(70px,9vh,100px) max(5vw,16px) clamp(20px,4vh,40px);background:var(--ink);color:var(--bg)}
+.stage__pin .mono{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.stage h2{font-size:clamp(32px,5vw,64px);line-height:1;letter-spacing:-.03em;margin:8px 0 0;font-weight:600}
+.route{width:100%;height:100%;max-height:64svh;align-self:center}
+.stepbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.stepbox h3{margin:0 0 6px;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em;font-weight:600}
+.stepbox p{margin:0;max-width:36em;color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.clock{font-family:var(--mono);font-size:clamp(28px,4vw,52px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}
+.bars{display:flex;gap:6px;margin-top:14px}.bars i{height:3px;width:34px;border-radius:2px;background:color-mix(in srgb,var(--bg) 22%,transparent)}.bars i.on{background:var(--accent)}
+.band{padding:clamp(48px,7vw,112px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.band h2{font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.03em;margin:10px 0 18px;font-weight:600;text-wrap:balance;max-width:16em}
+.band .intro{color:var(--mute);font-size:18px;max-width:38em;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feat h3{margin:14px 0 8px;font-size:20px;letter-spacing:-.02em}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.feat svg{width:40px;height:40px;color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.phone{width:min(300px,100%);margin:0 auto;border-radius:38px;border:8px solid var(--ink);background:var(--card);padding:18px 16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.phone .row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.closing{background:var(--accent);color:var(--accent-ink);padding:clamp(48px,7vw,96px) max(5vw,16px) 28px;overflow:hidden}
+.closing .word{font-weight:700;letter-spacing:-.05em;line-height:.85;white-space:nowrap;display:block;margin-top:40px}
+.closing p{max-width:34em;font-size:18px;opacity:.85}
+.closing .pill{background:var(--accent-ink);color:var(--accent);border:0}
+.closing small{display:block;margin-top:24px;opacity:.7;font-size:13px}
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--e1),transform .8s var(--e1);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* ---------- app ---------- */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100svh}
+.side{position:sticky;top:0;height:100svh;padding:22px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side .brand{margin:0 8px 22px}
+.side a.tab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500}
+.side a.tab:hover{background:var(--card)}
+.side a.tab[aria-current=page]{background:var(--ink);color:var(--bg)}
+.badge{min-width:22px;height:22px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
+.side .foot{margin-top:auto;font-size:13px;color:var(--mute);padding:0 8px}
+.side .foot a{color:var(--mute)}
+.main{padding:clamp(20px,3vw,40px) max(3vw,16px) 80px;max-width:1240px;width:100%}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head h1{margin:6px 0 0;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;line-height:1.05;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:20px 22px}
+.stat b{display:block;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat span.sub{color:var(--mute);font-size:14px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.list li:first-child{border-top:0}
+.list .who b{display:block;font-weight:600}
+.list .who span{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.card h2{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:1px;border:1.5px solid var(--accent)}
+.dot.dolu{background:var(--accent)}.dot.temizlik{background:repeating-linear-gradient(45deg,var(--accent) 0 2px,transparent 2px 4px)}
+/* calendar */
+.cal{overflow-x:auto;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.calg{min-width:980px;display:grid;grid-template-columns:120px repeat(var(--n),minmax(0,1fr))}
+.calg .h{padding:12px 6px;text-align:center;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.calg .h b{display:block;color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.calg .h.today{color:var(--accent)}.calg .h.today b{color:var(--accent)}
+.calg .rl{padding:0 16px;display:flex;flex-direction:column;justify-content:center;height:58px;border-bottom:1px solid var(--line)}
+.calg .rl b{font-size:15px}.calg .rl span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calrow{grid-column:2/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));height:58px;border-bottom:1px solid var(--line)}
+.calrow .c{grid-row:1;border:0;border-left:1px solid var(--line);background:none;cursor:pointer;padding:0}
+.calrow .c:hover{background:var(--card2)}
+.calrow .c.today{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.calrow .bar{grid-row:1;z-index:1;margin:9px 3px;border-radius:999px;padding:0 12px;display:flex;align-items:center;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;text-align:left}
+.bar.bekliyor{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.bar.iceride{background:var(--accent);color:var(--accent-ink)}
+.bar.cikti{background:var(--card2);color:var(--mute)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:14px;align-items:center}
+.legend i{display:inline-block;width:26px;height:12px;border-radius:999px;margin-right:6px;vertical-align:-1px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:10px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:500;background:var(--card2);white-space:nowrap}
+.chip.iceride{background:var(--accent);color:var(--accent-ink)}.chip.bekliyor{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);background:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--card2);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;color:var(--mute);min-height:36px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input.txt,select.txt,textarea.txt{width:100%;min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+textarea.txt{min-height:80px;resize:vertical}
+label.f{display:block;font-size:14px;color:var(--mute)}
+label.f>span{display:block;margin-bottom:6px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fgrid .full{grid-column:1/-1}
+.err{color:#b3261e;font-size:14px;min-height:1.2em;margin:10px 0 0}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.room b.no{font-size:30px;letter-spacing:-.03em;display:block}
+.room .meta{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.room .st{font-size:14px;margin-bottom:14px}
+.room .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* menu & qr */
+.mcat{margin:18px 0 6px}
+.mitem{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mitem .nm b{font-weight:600}.mitem .nm span{display:block;color:var(--mute);font-size:13px}
+.mitem.off .nm{opacity:.45}
+.switch{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--card2);position:relative;cursor:pointer;margin:0;box-shadow:inset 0 0 0 1px var(--line);transition:background .25s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--e2)}
+.switch:checked{background:var(--accent)}.switch:checked::after{transform:translateX(18px)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.qr{text-align:center;padding:18px}
+.qr .code{background:#fff;border-radius:6px;padding:10px;aspect-ratio:1;display:grid;place-items:center}
+.qr .code svg{width:100%;height:100%}
+.qr b{display:block;margin:12px 0 2px;font-size:18px}
+.qr .acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+/* orders */
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.kcol{background:var(--card2);border-radius:28px;padding:14px}
+.kcol>h2{display:flex;justify-content:space-between;align-items:center;margin:4px 8px 12px;font-size:16px}
+.ord{background:var(--card);border-radius:20px;padding:16px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line)}
+.ord .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ord .top b{font-size:17px}
+.ord ul{margin:10px 0;padding:0;list-style:none;font-size:14px}
+.ord li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.ord .note{font-size:13px;color:var(--mute);background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.ord .bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord.fresh{animation:pop .6s var(--e2)}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+/* guest */
+.guest{max-width:520px;margin:0 auto;padding:20px 16px 140px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.guest h1{font-size:34px;letter-spacing:-.03em;line-height:1.05;margin:16px 0 4px;font-weight:600}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--card);font-size:14px;box-shadow:0 0 0 1px var(--line)}
+.gitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gitem b{display:block;font-weight:600}.gitem span{color:var(--mute);font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;line-height:1}
+.qty button.add{background:var(--accent);color:var(--accent-ink);border:0}
+.qty output{min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.cartbar .in{max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.track{display:flex;gap:6px;margin:18px 0}.track i{flex:1;height:4px;border-radius:2px;background:var(--card2)}.track i.on{background:var(--accent)}
+dialog{border:0;border-radius:28px;padding:0;width:min(620px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,12,16,.45);backdrop-filter:blur(2px)}
+dialog form{padding:26px}
+dialog h2{margin:0 0 18px;font-size:24px;letter-spacing:-.02em}
+dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.total{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.total.big{font-size:20px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:100;transition:transform .4s var(--e1);pointer-events:none}
+.toast.on{transform:translate(-50%,0)}
+.sample{font-size:13px;color:var(--mute);margin-top:28px}
+
+@media (max-width:980px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .grid3{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols2,.split,.kanban{grid-template-columns:minmax(0,1fr)}
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg);scrollbar-width:none}
+ .side .brand,.side .foot{display:none}
+ .side a.tab{flex:none;padding:9px 14px}
+}
+@media (max-width:600px){
+ .nav .links a:not(.pill){display:none}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .stepbox{grid-template-columns:minmax(0,1fr)}.clock{text-align:left}
+ .route{width:260%;max-height:none;height:auto;max-width:none}
+ .tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+ .tbl.stack td{border:0;padding:3px 0;display:flow-root;padding-inline-start:7.5em;text-align:start}
+ .tbl.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}
+ .tbl.stack td.r{text-align:start}.tbl.stack .acts{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+ .js [data-reveal]{opacity:1;transform:none;transition:none}
+ *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+<header class="nav">
+ <a class="brand" href="#giris"><i></i>Avlu</a>
+ <nav class="links" aria-label="Tanıtım">
+  <a href="#yolculuk" data-glide>Nasıl çalışır</a>
+  <a href="#ozellikler" data-glide>Özellikler</a>
+  <a class="pill sm pri" href="#panel">Demo paneli aç</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div>
+  <div class="mono">Pansiyon yönetimi + QR menü</div>
+  <h1>Pansiyonun, tek bir <span class="serif">avluda.</span></h1>
+  <p class="lead">Rezervasyon takvimi, oda durumu ve check-in/out tek ekranda. Her odaya ve masaya bir QR: misafir menüyü telefonundan açar, sipariş doğrudan mutfağa düşer, tutarı oda hesabına yazılır.</p>
+  <div class="ctas">
+   <a class="pill pri" href="#panel">Demo paneli aç</a>
+   <a class="pill" href="#misafir-oda-201">Misafir gibi sipariş ver</a>
+  </div>
+  <div class="facts">
+   <div><b class="num">8–40</b><span class="mono">oda için</span></div>
+   <div><b>Tarayıcıda</b><span class="mono">kurulum yok</span></div>
+   <div><b>TR · EN</b><span class="mono">misafir menüsü</span></div>
+  </div>
+ </div>
+ <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Mavi panjurlu, beyaz badanalı iki katlı bir pansiyon; önünde üzerinde QR kartı olan bir masa.">
+  <defs>
+   <g id="win"><rect width="58" height="74" rx="3" fill="var(--shade)"/><rect x="-16" width="16" height="74" rx="2" fill="var(--accent)"/><rect x="58" width="16" height="74" rx="2" fill="var(--accent)"/><path d="M29 0v74M0 37h58" stroke="var(--wall)" stroke-width="3"/></g>
+  </defs>
+  <ellipse cx="320" cy="470" rx="300" ry="26" fill="var(--shade)"/>
+  <path d="M90 150 L320 62 L550 150 Z" fill="var(--card2)"/>
+  <path d="M90 150 L320 62 L320 70 L104 152Z" fill="var(--wall)" opacity=".6"/>
+  <rect x="110" y="148" width="420" height="320" fill="var(--wall)"/>
+  <rect x="440" y="148" width="90" height="320" fill="var(--shade)" opacity=".55"/>
+  <rect x="100" y="140" width="440" height="14" rx="3" fill="var(--card2)"/>
+  <use href="#win" x="160" y="186"/><use href="#win" x="292" y="186"/><use href="#win" x="420" y="186"/>
+  <rect x="140" y="292" width="360" height="8" rx="2" fill="var(--card2)"/>
+  <path d="M286 468 V372 a34 34 0 0 1 68 0 V468Z" fill="var(--accent)"/>
+  <circle cx="342" cy="420" r="3" fill="var(--wall)"/>
+  <use href="#win" x="160" y="340"/><use href="#win" x="420" y="340"/>
+  <path d="M64 470 C60 380 92 330 74 270" stroke="var(--ink)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="74" cy="262" rx="56" ry="38" fill="var(--ink)" opacity=".75"/>
+  <ellipse cx="44" cy="290" rx="34" ry="22" fill="var(--ink)" opacity=".6"/>
+  <g transform="translate(470 392)">
+   <rect x="-6" y="0" width="140" height="10" rx="3" fill="var(--ink)"/>
+   <path d="M10 10 V78 M118 10 V78" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+   <path d="M48 0 L56 -54 H96 L104 0Z" fill="var(--card)" stroke="var(--line)"/>
+   <g fill="var(--ink)"><rect x="63" y="-46" width="9" height="9"/><rect x="81" y="-46" width="9" height="9"/><rect x="63" y="-28" width="9" height="9"/><rect x="75" y="-34" width="5" height="5"/><rect x="83" y="-26" width="6" height="6"/></g>
+  </g>
+ </svg>
+</section>
+
+<section class="stage" id="yolculuk" aria-labelledby="yt">
+ <div class="stage__pin">
+  <div>
+   <div class="mono">Bir konaklama, baştan sona</div>
+   <h2 id="yt">Misafirin yolu, <span class="serif">tek</span> çizgi.</h2>
+  </div>
+  <svg class="route" viewBox="0 0 1200 420" role="img" aria-label="Rezervasyondan check-out'a beş adımlık yol çizgisi.">
+   <path class="ghost" d="M60 300 C 200 120, 300 120, 330 200 S 520 360, 600 250 S 760 60, 870 170 S 1060 330, 1140 150" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="3 7"/>
+   <g class="legs" fill="none" stroke-width="3" stroke-linecap="round" stroke="var(--accent)">
+    <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M60 300 C 200 120, 300 120, 330 200"/>
+    <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M330 200 C 360 280, 520 360, 600 250"/>
+    <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M600 250 C 680 140, 760 60, 870 170"/>
+    <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M870 170 C 980 280, 1060 330, 1140 150"/>
+   </g>
+   <g class="stops" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="2">
+    <g transform="translate(60 300)"><circle r="7"/><text y="38" text-anchor="middle">REZERVASYON</text></g>
+    <g transform="translate(330 200)"><circle r="7"/><text y="-22" text-anchor="middle">CHECK-IN</text></g>
+    <g transform="translate(600 250)"><circle r="7"/><text y="38" text-anchor="middle">ODADAN QR</text></g>
+    <g transform="translate(870 170)"><circle r="7"/><text y="-22" text-anchor="middle">BAHÇEDE QR</text></g>
+    <g transform="translate(1140 150)"><circle r="7"/><text y="-22" text-anchor="middle">CHECK-OUT</text></g>
+   </g>
+   <g class="rider" transform="translate(60 300)"><circle r="18" fill="var(--accent)" opacity=".3"/><circle r="7" fill="var(--accent)"/></g>
+  </svg>
+  <div>
+   <div class="stepbox">
+    <div aria-live="polite"><h3 class="st-t">Rezervasyon</h3><p class="st-b"></p></div>
+    <div class="clock" aria-live="off">—</div>
+   </div>
+   <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ozellikler">
+ <div class="mono" data-reveal>Pansiyon tarafı</div>
+ <h2 data-reveal>Ön büro, bir defter kadar sade.</h2>
+ <p class="intro" data-reveal>Excel'deki renkli hücreler, kâğıttaki giriş listesi, WhatsApp'tan gelen rezervasyonlar: hepsi tek takvimde. Çakışan rezervasyona izin vermez.</p>
+ <div class="grid3">
+  <div class="card feat" data-reveal style="--i:0"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="4"/><path d="M5 16h30M13 4v8M27 4v8"/><path d="M11 24h10" stroke-linecap="round"/></svg><h3>Rezervasyon takvimi</h3><p>Odalar satırda, günler sütunda. Boş hücreye dokun, rezervasyon aç; çubuğa dokun, misafiri gör.</p></div>
+  <div class="card feat" data-reveal style="--i:1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 35V9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v26"/><path d="M4 35h32"/><circle cx="25" cy="21" r="1.8" fill="currentColor"/></svg><h3>Oda durumu</h3><p>Dolu, boş, temizlik bekliyor. Check-out olan oda otomatik temizliğe düşer; "Temizlendi" deyince satışa açılır.</p></div>
+  <div class="card feat" data-reveal style="--i:2"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="6" y="9" width="28" height="22" rx="4"/><circle cx="15" cy="19" r="4"/><path d="M10 27c1-3 9-3 10 0M24 17h6M24 22h4" stroke-linecap="round"/></svg><h3>Check-in ve hesap</h3><p>Kimlik bilgisi (KBS bildirimi için), gece sayısı, oda ücreti ve QR'dan gelen siparişler tek hesapta toplanır.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="mono" data-reveal>QR tarafı</div>
+ <h2 data-reveal>Menü masada, sipariş <span class="serif">mutfakta.</span></h2>
+ <p class="intro" data-reveal>Her oda ve masa için ayrı bir QR. Misafir uygulama indirmez, telefonun kamerasıyla okutur, Türkçe ya da İngilizce menüden seçer.</p>
+ <div class="split">
+  <div class="card" data-reveal>
+   <div class="phone" aria-label="Misafir menüsü örneği">
+    <div class="mono">Oda 201 · Menü</div>
+    <div style="font-size:22px;font-weight:600;margin:8px 0 6px;letter-spacing:-.02em">Ne getirelim?</div>
+    <div class="row"><span>Serpme kahvaltı</span><b class="num">2 ×</b></div>
+    <div class="row"><span>Türk kahvesi</span><b class="num">1 ×</b></div>
+    <div class="row"><span>Taze sıkma portakal</span><b class="num">2 ×</b></div>
+    <div class="pill pri" style="width:100%;margin-top:16px">Siparişi gönder</div>
+   </div>
+  </div>
+  <div class="card" data-reveal style="--i:1">
+   <h3 style="margin:0 0 8px;font-size:20px">Mutfak panosu</h3>
+   <p style="color:var(--mute);margin:0 0 16px">Sipariş üç sütunda ilerler: yeni, hazırlanıyor, teslim edildi. Odadan gelen sipariş, teslim edilince misafirin hesabına yazılır.</p>
+   <ul class="list">
+    <li><span class="who"><b>Oda 201</b><span>2 serpme kahvaltı, 1 Türk kahvesi</span></span><span class="chip bekliyor">Yeni</span></li>
+    <li><span class="who"><b>Bahçe 2</b><span>3 ayran, 1 gözleme</span></span><span class="chip">Hazırlanıyor</span></li>
+    <li><span class="who"><b>Oda 104</b><span>1 menemen</span></span><span class="chip iceride">Teslim</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="closing">
+ <div class="mono" style="color:inherit;opacity:.75">Demo hazır</div>
+ <h2 style="font-size:clamp(30px,4.4vw,56px);letter-spacing:-.03em;margin:10px 0 12px;line-height:1.02">Paneli kurcala, QR'ı okut.</h2>
+ <p>Örnek bir pansiyonun verileriyle açılır. Yaptığın değişiklikler bu tarayıcıda saklanır.</p>
+ <a class="pill" href="#panel">Demo paneli aç</a>
+ <span class="word" aria-hidden="true">AVLU</span>
+ <small>Avlu ve örnek pansiyon "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
+</footer>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="app" hidden>
+ <nav class="side" aria-label="Panel">
+  <a class="brand" href="#giris"><i></i>Avlu</a>
+  <a class="tab" href="#panel">Bugün</a>
+  <a class="tab" href="#takvim">Takvim</a>
+  <a class="tab" href="#odalar">Odalar</a>
+  <a class="tab" href="#rezervasyonlar">Rezervasyonlar</a>
+  <a class="tab" href="#menu-qr">Menü ve QR</a>
+  <a class="tab" href="#siparisler">Siparişler <span class="badge" id="obadge" hidden>0</span></a>
+  <div class="foot"><div class="mono" style="font-size:11px">Ege Taşı Pansiyon</div><p>Örnek veri. <button class="pill sm ghost" id="reset" type="button" style="margin-top:8px">Sıfırla</button></p><a href="#giris">← Tanıtım</a></div>
+ </nav>
+ <main class="main" id="view"></main>
+</div>
+
+<!-- ================= GUEST ================= -->
+<div id="guest" hidden></div>
+
+<dialog id="dlg" data-lenis-prevent></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>/*@LENIS@*/</script>
+<script>/*@QR@*/</script>
+<script>
+{
+/* ---------------- helpers ---------------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), range=(v,a,b)=>clamp((v-a)/(b-a)), easeOut=t=>1-(1-t)**3;
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const nights=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const TODAY=iso(new Date());
+const money=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+const dshort=s=>parse(s).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'şimdi':m<60?m+' dk önce':Math.round(m/60)+' sa önce'};
+
+/* ---------------- data ---------------- */
+const KEY='avlu-demo-v1';
+function seed(){
+ const rooms=[['101','Bahçe katı · çift',2400],['102','Bahçe katı · çift',2400],['103','Bahçe katı · üç kişilik',2900],['104','Bahçe katı · çift',2400],
+  ['201','Deniz manzaralı · çift',3200],['202','Deniz manzaralı · çift',3200],['203','Aile odası · 4 kişi',3800],['204','Deniz manzaralı · balkonlu',3500]]
+  .map(([no,type,price])=>({no,type,price,clean:true}));
+ rooms[3].clean=false;
+ const r=(guest,room,a,b,status,extra={})=>({id:uid(),guest,phone:'0532 000 00 00',idno:'',nation:'TC',room,in:addD(TODAY,a),out:addD(TODAY,b),pax:2,status,note:'',extras:[],...extra});
+ const res=[
+  r('Elif Yılmaz','201',-2,2,'iceride',{extras:[{name:'Serpme kahvaltı',q:2,price:450}]}),
+  r('Mark Jensen','202',-1,3,'iceride',{nation:'DK'}),
+  r('Ahmet Kaya','103',0,3,'bekliyor',{pax:3}),
+  r('Selin Arslan','101',0,2,'bekliyor'),
+  r('Hans Becker','204',-4,0,'iceride',{nation:'DE'}),
+  r('Zeynep Demir','104',-3,-1,'cikti'),
+  r('Murat Öz','203',2,6,'bekliyor',{pax:4}),
+  r('Anna Rossi','102',3,7,'bekliyor',{nation:'IT'}),
+  r('Can Polat','201',4,8,'bekliyor'),
+  r('Deniz Aksoy','202',5,9,'bekliyor'),
+ ];
+ const M=(cat,name,en,price)=>({id:uid(),cat,name,en,price,on:true});
+ const menu=[M('Kahvaltı','Serpme kahvaltı (kişi)','Turkish breakfast (per person)',450),M('Kahvaltı','Menemen','Menemen (scrambled eggs, tomato)',220),M('Kahvaltı','Sahanda sucuklu yumurta','Fried eggs with sucuk',240),
+  M('Sıcak içecekler','Çay','Turkish tea',40),M('Sıcak içecekler','Türk kahvesi','Turkish coffee',90),M('Sıcak içecekler','Filtre kahve','Filter coffee',110),
+  M('Soğuk içecekler','Taze sıkma portakal','Fresh orange juice',130),M('Soğuk içecekler','Ayran','Ayran (yogurt drink)',50),M('Soğuk içecekler','Su 0,5 L','Water 0.5 L',25),
+  M('Atıştırmalık','Peynirli gözleme','Cheese gözleme',190),M('Atıştırmalık','Meyve tabağı','Fruit plate',210),
+  M('Akşam','Izgara levrek','Grilled sea bass',620),M('Akşam','Mevsim salata','Seasonal salad',180),M('Akşam','Ev yapımı baklava','Homemade baklava',230)];
+ const tables=['Bahçe 1','Bahçe 2','Bahçe 3','Teras 1'];
+ const now=Date.now(), find=n=>menu.find(m=>m.name.startsWith(n)).id;
+ const orders=[
+  {id:uid(),src:'oda-201',items:[{id:find('Serpme'),q:2},{id:find('Türk'),q:1}],note:'Balkona bırakabilirsiniz',t:now-4*6e4,status:'yeni'},
+  {id:uid(),src:'masa-2',items:[{id:find('Ayran'),q:3},{id:find('Peynirli'),q:1}],note:'',t:now-11*6e4,status:'hazirlaniyor'},
+  {id:uid(),src:'oda-202',items:[{id:find('Menemen'),q:1}],note:'',t:now-40*6e4,status:'teslim',billed:true},
+ ];
+ res[1].extras.push({name:'Menemen',q:1,price:220});
+ return {v:1,hotel:'Ege Taşı Pansiyon',rooms,res,menu,tables,orders,base:''};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s}catch(e){}return seed()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const roomOf=no=>S.rooms.find(r=>r.no===no);
+const inHouse=no=>S.res.find(r=>r.room===no&&r.status==='iceride');
+const roomState=no=>inHouse(no)?'dolu':roomOf(no).clean?'bos':'temizlik';
+const stLabel={dolu:'Dolu',bos:'Boş',temizlik:'Temizlik bekliyor'};
+const resLabel={bekliyor:'Gelecek',iceride:'İçeride',cikti:'Çıktı'};
+const srcLabel=s=>s.startsWith('oda-')?'Oda '+s.slice(4):(S.tables[+s.slice(5)-1]||'Masa');
+const item=id=>S.menu.find(m=>m.id===id);
+const orderTotal=o=>o.items.reduce((t,i)=>t+(item(i.id)?.price||0)*i.q,0);
+const folio=r=>nights(r.in,r.out)*(roomOf(r.room)?.price||0)+r.extras.reduce((t,e)=>t+e.price*e.q,0);
+const overlaps=(room,a,b,skip)=>S.res.find(r=>r.id!==skip&&r.room===room&&r.status!=='cikti'&&a<r.out&&r.in<b);
+
+/* ---------------- scroll engine (Scrolltide pattern) ---------------- */
+let lenis=null,raf=0;const subs=new Set();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function startScroll(){if(raf)return;if(!reduced&&window.Lenis)lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9});
+ const loop=t=>{lenis?.raf(t);subs.forEach(f=>f(t));raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
+function stopScroll(){cancelAnimationFrame(raf);raf=0;lenis?.destroy();lenis=null}
+function drive(sec,render){let last=-1;subs.add(()=>{const r=sec.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
+ const p=clamp(-r.top/Math.max(1,r.height-vh));if(Math.abs(p-last)<5e-5)return;last=p;render(p)})}
+
+// journey stage — 0.06–0.92: four legs draw one after another; each stop updates the caption once
+const STEPS=[
+ {t:'Rezervasyon',b:'Telefon, WhatsApp ya da kapıdan: tarih ve oda seçilir, takvim çakışmayı anında gösterir.',c:'3 hafta önce'},
+ {t:'Check-in',b:'Kimlik bilgisi bir kez girilir, oda "dolu"ya geçer, hesap açılır.',c:'Gün 1 · 14:00'},
+ {t:'Odadan QR',b:'Kapının arkasındaki QR okutulur; gece çayı ve tatlı mutfağa düşer, tutarı oda hesabına yazılır.',c:'Gün 1 · 21:30'},
+ {t:'Bahçede QR',b:'Kahvaltı masasındaki QR, siparişi masa adıyla getirir. Garson not defteri taşımaz.',c:'Gün 2 · 09:15'},
+ {t:'Check-out',b:'Gece ücreti ve tüm QR siparişleri tek hesapta. Oda temizliğe düşer.',c:'Gün 3 · 11:00'},
+];
+{
+ const st=$('#yolculuk'),route=$('.route',st),legs=$$('.legs path',st),rider=$('.rider',st),bars=$$('.bars i',st),tt=$('.st-t',st),tb=$('.st-b',st),clock=$('.clock',st);
+ const lens=legs.map(p=>p.getTotalLength());let cur=-1;
+ drive(st,p=>{
+  const u=range(p,.06,.92)*legs.length;
+  const act=clamp(Math.floor(u),0,legs.length-1);
+  legs.forEach((path,i)=>{const k=easeOut(clamp(u-i));path.style.strokeDashoffset=String(1-k);
+   if(i===act){const pt=path.getPointAtLength(lens[i]*k);rider.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    if(innerWidth<=600){const W=route.getBoundingClientRect().width,vw=st.firstElementChild.clientWidth-32;route.style.transform=`translate3d(${clamp(vw/2-pt.x/1200*W,vw-W,0)}px,0,0)`}else route.style.transform=''}});
+  const stop=u>=legs.length-.02?STEPS.length-1:Math.min(STEPS.length-1,Math.floor(u+.02));
+  if(stop!==cur){cur=stop;tt.textContent=STEPS[stop].t;tb.textContent=STEPS[stop].b;clock.textContent=STEPS[stop].c;bars.forEach((b,i)=>b.classList.toggle('on',i<=stop))}
+ });
+}
+// fit the closing wordmark to its container by measurement
+function fitWord(){const w=$('.closing .word');if(!w)return;w.style.fontSize='100px';const P=w.parentElement,cs=getComputedStyle(P),k=(P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/w.scrollWidth;w.style.fontSize=Math.floor(100*k*.99)+'px'}
+addEventListener('resize',fitWord);document.fonts?.ready.then(fitWord);
+// reveals
+{const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
+ $$('[data-reveal]').forEach(el=>io?io.observe(el):el.classList.add('is-in'));setTimeout(()=>$$('[data-reveal]').forEach(el=>el.classList.add('is-in')),4000)}
+$$('[data-glide]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(lenis)lenis.scrollTo(t,{duration:1.6});else t.scrollIntoView()}));
+
+/* ---------------- router ---------------- */
+const VIEWS={panel:'Bugün',takvim:'Takvim',odalar:'Odalar',rezervasyonlar:'Rezervasyonlar','menu-qr':'Menü ve QR',siparisler:'Siparişler'};
+let view='giris';
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='yolculuk'||h==='ozellikler')return;
+ view=VIEWS[h]?h:h.startsWith('misafir-')?h:'giris';
+ const isLand=view==='giris',isGuest=view.startsWith('misafir-');
+ $('#landing').hidden=!isLand;$('#app').hidden=isLand||isGuest;$('#guest').hidden=!isGuest;
+ if(isLand){startScroll();requestAnimationFrame(fitWord)}else stopScroll();
+ if(!isLand)scrollTo(0,0);
+ render();
+}
+addEventListener('hashchange',route);
+addEventListener('storage',e=>{if(e.key===KEY){const old=S.orders.length;S=load();render(S.orders.length>old)}});
+
+function render(fresh){
+ const n=S.orders.filter(o=>o.status==='yeni').length,b=$('#obadge');b.hidden=!n;b.textContent=n;
+ if(view==='giris')return;
+ if(view.startsWith('misafir-'))return guest();
+ $$('.side a.tab').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ ({panel:vToday,takvim:vCal,odalar:vRooms,rezervasyonlar:vRes,'menu-qr':vMenu,siparisler:vOrders})[view](fresh);
+ document.title=VIEWS[view]+' · Avlu';
+}
+const head=(eyebrow,title,right='')=>`<div class="head"><div><div class="mono">${eyebrow}</div><h1>${title}</h1></div><div class="tools" style="margin:0">${right}</div></div>`;
+const V=()=>$('#view');
+
+/* ---------------- views ---------------- */
+function vToday(){
+ const occ=S.rooms.filter(r=>inHouse(r.no)).length;
+ const arr=S.res.filter(r=>r.in===TODAY&&r.status==='bekliyor'), dep=S.res.filter(r=>r.out<=TODAY&&r.status==='iceride');
+ const dirty=S.rooms.filter(r=>roomState(r.no)==='temizlik'), open=S.orders.filter(o=>o.status!=='teslim');
+ const d=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+ V().innerHTML=head(esc(S.hotel)+' · '+d,'Bugün',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
+ <div class="stats">
+  <div class="card stat"><span class="mono">Doluluk</span><b>%${Math.round(occ/S.rooms.length*100)}</b><span class="sub">${occ} / ${S.rooms.length} oda</span></div>
+  <div class="card stat"><span class="mono">Giriş</span><b>${arr.length}</b><span class="sub">bugün gelecek</span></div>
+  <div class="card stat"><span class="mono">Çıkış</span><b>${dep.length}</b><span class="sub">bugün çıkacak</span></div>
+  <div class="card stat"><span class="mono">Açık sipariş</span><b>${open.length}</b><span class="sub">QR'dan gelen</span></div>
+ </div>
+ <div class="cols2">
+  <div class="card"><h2>Bugün gelecekler</h2><ul class="list">${arr.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · ${nights(r.in,r.out)} gece · ${r.pax} kişi</span></span><button class="pill sm pri" data-ci="${r.id}">Check-in</button></li>`).join('')||'<li class="empty">Bugün giriş yok.</li>'}</ul></div>
+  <div class="card"><h2>Bugün çıkacaklar</h2><ul class="list">${dep.map(r=>`<li><span class="who"><b>${esc(r.guest)}</b><span>Oda ${esc(r.room)} · hesap ${money(folio(r))}</span></span><button class="pill sm" data-co="${r.id}">Check-out</button></li>`).join('')||'<li class="empty">Bugün çıkış yok.</li>'}</ul></div>
+  <div class="card"><h2>Temizlik bekleyen odalar</h2><ul class="list">${dirty.map(r=>`<li><span class="who"><b>Oda ${esc(r.no)}</b><span>${esc(r.type)}</span></span><button class="pill sm" data-clean="${esc(r.no)}">Temizlendi</button></li>`).join('')||'<li class="empty">Tüm boş odalar hazır.</li>'}</ul></div>
+  <div class="card"><h2>Açık siparişler</h2><ul class="list">${open.map(o=>`<li><span class="who"><b>${esc(srcLabel(o.src))}</b><span>${o.items.map(i=>i.q+' '+esc(item(i.id)?.name||'?')).join(', ')} · ${ago(o.t)}</span></span><a class="pill sm" href="#siparisler">${o.status==='yeni'?'Yeni':'Hazırlanıyor'}</a></li>`).join('')||'<li class="empty">Bekleyen sipariş yok.</li>'}</ul></div>
+ </div>`;
+}
+
+const DAYS=14;
+function vCal(){
+ const start=addD(TODAY,-2),days=[...Array(DAYS)].map((_,i)=>addD(start,i)),end=addD(start,DAYS);
+ const hd=days.map(d=>{const x=parse(d);return `<div class="h${d===TODAY?' today':''}">${x.toLocaleDateString('tr-TR',{weekday:'short'})}<b>${x.getDate()}</b></div>`}).join('');
+ const rows=S.rooms.map(rm=>{
+  const cells=days.map((d,i)=>`<button class="c${d===TODAY?' today':''}" style="grid-column:${i+1}" data-cell="${esc(rm.no)}|${d}" aria-label="Oda ${esc(rm.no)}, ${dshort(d)}: yeni rezervasyon"></button>`).join('');
+  const bars=S.res.filter(r=>r.room===rm.no&&r.in<end&&r.out>start).map(r=>{
+   const a=Math.max(0,nights(start,r.in)),b=Math.min(DAYS,nights(start,r.out));
+   return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}">${esc(r.guest)}</button>`}).join('');
+  return `<div class="rl"><b>${esc(rm.no)}</b><span>${esc(rm.type)}</span></div><div class="calrow">${cells}${bars}</div>`}).join('');
+ V().innerHTML=head(dshort(start)+' – '+dshort(addD(end,-1)),'Takvim',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+
+ `<div class="cal"><div class="calg" style="--n:${DAYS}"><div class="h"></div>${hd}${rows}</div></div>
+ <div class="legend"><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent)"></i>Gelecek</span><span><i style="background:var(--accent)"></i>İçeride</span><span><i style="background:var(--card2)"></i>Çıktı</span><span>Boş hücreye dokun: o gün için rezervasyon aç.</span></div>`;
+}
+
+function vRooms(){
+ V().innerHTML=head(S.rooms.length+' oda','Odalar',`<button class="pill" data-addroom>Oda ekle</button>`)+`<div class="rooms">${S.rooms.map(r=>{
+  const s=roomState(r.no),g=inHouse(r.no),next=S.res.filter(x=>x.room===r.no&&x.status==='bekliyor').sort((a,b)=>a.in<b.in?-1:1)[0];
+  return `<div class="card room"><b class="no">${esc(r.no)}</b><div class="meta">${esc(r.type)} · <span class="num">${money(r.price)}</span>/gece</div>
+  <div class="st"><span class="dot ${s}"></span>${stLabel[s]}${g?` · ${esc(g.guest)}, ${dshort(g.out)} çıkış`:next?` · sıradaki ${dshort(next.in)}`:''}</div>
+  <div class="acts">${s==='temizlik'?`<button class="pill sm pri" data-clean="${esc(r.no)}">Temizlendi</button>`:s==='bos'?`<button class="pill sm" data-dirty="${esc(r.no)}">Temizliğe al</button>`:`<button class="pill sm" data-edit="${g.id}">Misafir</button>`}
+  <button class="pill sm ghost" data-editroom="${esc(r.no)}">Düzenle</button></div></div>`}).join('')}</div>`;
+}
+
+let rf='hepsi',rq='';
+function vRes(){
+ const list=S.res.filter(r=>(rf==='hepsi'||r.status===rf)&&(!rq||(r.guest+' '+r.room).toLocaleLowerCase('tr').includes(rq))).sort((a,b)=>a.in<b.in?-1:1);
+ V().innerHTML=head(S.res.length+' kayıt','Rezervasyonlar',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+`
+ <div class="tools"><div class="seg" role="group" aria-label="Duruma göre">${[['hepsi','Hepsi'],['bekliyor','Gelecek'],['iceride','İçeride'],['cikti','Çıktı']].map(([k,l])=>`<button aria-pressed="${rf===k}" data-rf="${k}">${l}</button>`).join('')}</div>
+ <input class="txt" id="rq" type="search" placeholder="Misafir ya da oda ara" value="${esc(rq)}" style="max-width:280px" aria-label="Ara"></div>
+ <div class="card" style="padding:8px 18px"><table class="tbl stack"><thead><tr><th>Misafir</th><th>Oda</th><th>Tarih</th><th>Durum</th><th class="r">Hesap</th><th class="r"></th></tr></thead><tbody>
+ ${list.map(r=>`<tr><td><b>${esc(r.guest)}</b><br><span style="color:var(--mute);font-size:13px">${esc(r.nation)} · ${r.pax} kişi</span></td><td>${esc(r.room)}</td><td style="white-space:nowrap">${dshort(r.in)} – ${dshort(r.out)} <span style="color:var(--mute)">(${nights(r.in,r.out)} gece)</span></td>
+ <td><span class="chip ${r.status}">${resLabel[r.status]}</span></td><td class="r num">${money(folio(r))}</td>
+ <td class="r"><div class="acts">${r.status==='bekliyor'?`<button class="pill sm pri" data-ci="${r.id}">Check-in</button>`:r.status==='iceride'?`<button class="pill sm" data-co="${r.id}">Check-out</button>`:''}<button class="pill sm ghost" data-edit="${r.id}">Aç</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Kayıt yok.</td></tr>'}
+ </tbody></table></div>`;
+ const q=$('#rq');q.addEventListener('input',()=>{rq=q.value.toLocaleLowerCase('tr');const pos=q.selectionStart;vRes();const n=$('#rq');n.focus();n.setSelectionRange(pos,pos)});
+}
+
+function baseUrl(){return (S.base||location.href.split('#')[0]).replace(/#.*$/,'')}
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<span class="mono">QR yüklenemedi</span>'}}
+function vMenu(){
+ const cats=[...new Set(S.menu.map(m=>m.cat))];
+ const targets=[...S.rooms.map(r=>({code:'oda-'+r.no,label:'Oda '+r.no})),...S.tables.map((t,i)=>({code:'masa-'+(i+1),label:t}))];
+ V().innerHTML=head(S.menu.length+' ürün · '+targets.length+' QR','Menü ve QR',`<button class="pill pri" data-additem>Ürün ekle</button>`)+`
+ <div class="cols2" style="align-items:start">
+ <div class="card"><h2>Menü</h2><p style="color:var(--mute);margin:0;font-size:14px">Anahtarı kapatınca ürün misafir menüsünden kalkar (bitti, mevsimi değil…).</p>
+ ${cats.map(c=>`<div class="mono mcat">${esc(c)}</div>${S.menu.filter(m=>m.cat===c).map(m=>`<div class="mitem${m.on?'':' off'}"><span class="nm"><b>${esc(m.name)}</b><span>${esc(m.en)}</span></span><span class="num">${money(m.price)}</span>
+ <span style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="switch" data-toggle="${m.id}" ${m.on?'checked':''} aria-label="${esc(m.name)} menüde"><button class="pill sm ghost" data-edititem="${m.id}">Düzenle</button></span></div>`).join('')}`).join('')}
+ </div>
+ <div>
+ <div class="card" style="margin-bottom:14px"><h2>QR adresi</h2><p style="color:var(--mute);margin:0 0 10px;font-size:14px">QR'lar bu adrese gider. Uygulamayı kendi alan adında yayınlayınca buraya o adresi yaz, kodlar kendiliğinden yenilenir.</p>
+ <div style="display:flex;gap:8px"><input class="txt" id="base" value="${esc(baseUrl())}" aria-label="Menü adresi"><button class="pill" id="savebase">Kaydet</button></div></div>
+ <div class="qrs">${targets.map(t=>`<div class="card qr"><div class="code">${qrSvg(baseUrl()+'#misafir-'+t.code)}</div><b>${esc(t.label)}</b><span class="mono" style="font-size:10px">${esc(S.hotel)}</span>
+ <div class="acts"><a class="pill sm" href="#misafir-${t.code}">Menüyü aç</a><button class="pill sm ghost" data-copyqr="${t.code}">SVG kopyala</button></div></div>`).join('')}
+ <div class="card qr" style="display:grid;place-items:center"><button class="pill" data-addtable>Masa ekle</button></div></div>
+ </div></div>`;
+ $('#savebase').onclick=()=>{S.base=$('#base').value.trim();save();vMenu();toast('QR adresi güncellendi')};
+}
+
+const OST=[['yeni','Yeni'],['hazirlaniyor','Hazırlanıyor'],['teslim','Teslim edildi']];
+function vOrders(fresh){
+ const today=S.orders.filter(o=>o.status==='teslim'&&new Date(o.t).toDateString()===new Date().toDateString());
+ V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',`<a class="pill" href="#misafir-masa-1">Test siparişi ver</a>`)+
+ `<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
+ return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
+ ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
+ <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(item(i.id)?.name||'Silinmiş ürün')}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
+ ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
+ <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
+}
+
+/* ---------------- guest menu ---------------- */
+let cart={},lang='tr',sentId=null;
+const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.'},
+ en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.'}};
+const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk içecekler':'Cold drinks','Atıştırmalık':'Snacks','Akşam':'Dinner'};
+function guest(){
+ const code=view.slice(8),L=T[lang],g=$('#guest');
+ const ok=code.startsWith('oda-')?!!roomOf(code.slice(4)):code.startsWith('masa-')&&!!S.tables[+code.slice(5)-1];
+ const label=code.startsWith('oda-')?L.room+' '+code.slice(4):S.tables[+code.slice(5)-1];
+ const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(S.hotel)}</span><div class="seg"><button aria-pressed="${lang==='tr'}" data-lang="tr">TR</button><button aria-pressed="${lang==='en'}" data-lang="en">EN</button></div></div>`;
+ if(!ok){g.innerHTML=`<div class="guest">${top}<h1>${L.bad}</h1><p><a href="#panel">Panel</a></p></div>`;return}
+ const o=sentId&&S.orders.find(x=>x.id===sentId);
+ if(o){const si=OST.findIndex(([k])=>k===o.status);
+  g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1><div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
+  <p style="font-size:18px;font-weight:600;margin:0">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?item(i.id)?.en:item(i.id)?.name)}</span><span class="num">${money((item(i.id)?.price||0)*i.q)}</span></li>`).join('')}</ul>
+  <p style="color:var(--mute)">${code.startsWith('oda-')?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button><p class="sample">Demo: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p></div>`;return}
+ const menu=S.menu.filter(m=>m.on),cats=[...new Set(menu.map(m=>m.cat))];
+ const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(item(id)?.price||0)*q,0);
+ g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>
+ <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${code}" data-jump="g${i}">${esc(lang==='en'?catEn[c]||c:c)}</a>`).join('')}</nav>
+ ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(lang==='en'?catEn[c]||c:c)}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(lang==='en'?m.en:m.name)}</b><span class="num">${money(m.price)}</span></div>
+ <div class="qty">${cart[m.id]?`<button data-dec="${m.id}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${m.id}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
+ <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote"></textarea></label>
+ </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`;
+}
+
+/* ---------------- dialogs ---------------- */
+const dlg=$('#dlg');
+function openDlg(html,onSubmit){dlg.innerHTML=`<form method="dialog" novalidate>${html}</form>`;const f=$('form',dlg);
+ f.addEventListener('submit',e=>{const btn=e.submitter;if(btn&&btn.value==='cancel')return;e.preventDefault();if(onSubmit(f,btn?.value)!==false)dlg.close()});
+ dlg.showModal();setTimeout(()=>$('input,select',f)?.focus(),30)}
+const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
+
+function resForm(r){
+ const isNew=!r;r=r||{guest:'',phone:'',idno:'',nation:'TC',room:S.rooms[0].no,in:TODAY,out:addD(TODAY,1),pax:2,note:'',status:'bekliyor',extras:[]};
+ openDlg(`<h2>${isNew?'Yeni rezervasyon':esc(r.guest)}</h2>
+ <div class="fgrid">
+  <label class="f full"><span>Misafir adı soyadı</span><input class="txt" name="guest" required value="${esc(r.guest)}" autocomplete="off"></label>
+  <label class="f"><span>Telefon</span><input class="txt" name="phone" type="tel" value="${esc(r.phone)}"></label>
+  <label class="f"><span>Uyruk</span><input class="txt" name="nation" value="${esc(r.nation)}"></label>
+  <label class="f"><span>TC kimlik / pasaport no (KBS)</span><input class="txt" name="idno" value="${esc(r.idno)}" inputmode="text"></label>
+  <label class="f"><span>Kişi</span><input class="txt" name="pax" type="number" min="1" max="8" value="${r.pax}"></label>
+  <label class="f"><span>Oda</span><select class="txt" name="room">${S.rooms.map(x=>opt(x.no,x.no+' · '+x.type,r.room)).join('')}</select></label>
+  <label class="f"><span>Durum</span><select class="txt" name="status">${Object.entries(resLabel).map(([k,l])=>opt(k,l,r.status)).join('')}</select></label>
+  <label class="f"><span>Giriş</span><input class="txt" name="in" type="date" value="${r.in}"></label>
+  <label class="f"><span>Çıkış</span><input class="txt" name="out" type="date" value="${r.out}"></label>
+  <label class="f full"><span>Not</span><input class="txt" name="note" value="${esc(r.note)}"></label>
+ </div>
+ <div style="margin-top:16px"><div class="total"><span id="fn"></span><span class="num" id="fp"></span></div>
+ ${r.extras.map(e=>`<div class="total"><span>${e.q} × ${esc(e.name)}</span><span class="num">${money(e.price*e.q)}</span></div>`).join('')}
+ <div class="total big"><span>Toplam hesap</span><span class="num" id="ft"></span></div></div>
+ <p class="err" id="ferr"></p>
+ <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel" formnovalidate>Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ (f,act)=>{
+  if(act==='del'){S.res=S.res.filter(x=>x.id!==r.id);save();render();toast('Rezervasyon silindi');return}
+  const v=Object.fromEntries(new FormData(f));const err=$('#ferr');
+  if(!v.guest.trim()){err.textContent='Misafir adını yaz.';return false}
+  if(!v.in||!v.out||v.out<=v.in){err.textContent='Çıkış tarihi girişten sonra olmalı.';return false}
+  const c=v.status!=='cikti'&&overlaps(v.room,v.in,v.out,r.id);if(c){err.textContent=`Oda ${v.room} bu tarihlerde dolu: ${c.guest}, ${dshort(c.in)}–${dshort(c.out)}.`;return false}
+  if(v.status==='iceride'){const other=S.res.find(x=>x.id!==r.id&&x.room===v.room&&x.status==='iceride');if(other){err.textContent=`Oda ${v.room}'de şu an ${other.guest} kalıyor.`;return false}}
+  const data={guest:v.guest.trim(),phone:v.phone,idno:v.idno,nation:v.nation,room:v.room,in:v.in,out:v.out,pax:+v.pax||1,note:v.note,status:v.status};
+  if(isNew)S.res.push({id:uid(),extras:[],...data});else Object.assign(S.res.find(x=>x.id===r.id),data);
+  save();render();toast(isNew?'Rezervasyon eklendi':'Kaydedildi');
+ });
+ const f=$('form',dlg),upd=()=>{const v=Object.fromEntries(new FormData(f)),n=v.in&&v.out?Math.max(0,nights(v.in,v.out)):0,p=roomOf(v.room)?.price||0;
+  $('#fn').textContent=`${n} gece × ${money(p)}`;$('#fp').textContent=money(n*p);$('#ft').textContent=money(n*p+r.extras.reduce((t,e)=>t+e.price*e.q,0))};
+ f.addEventListener('input',upd);upd();
+}
+function checkIn(id){const r=S.res.find(x=>x.id===id);const o=S.res.find(x=>x.id!==id&&x.room===r.room&&x.status==='iceride');
+ if(o)return toast(`Oda ${r.room}'de hâlâ ${o.guest} var`);if(roomState(r.room)==='temizlik')toast(`Not: Oda ${r.room} temizlik bekliyordu`);
+ if(!r.idno)return resForm(r),$('#ferr').textContent='Check-in için kimlik/pasaport no gir, durumu "İçeride" yap.';
+ r.status='iceride';roomOf(r.room).clean=true;save();render();toast(`${r.guest} odaya yerleşti`)}
+function checkOut(id){const r=S.res.find(x=>x.id===id),n=nights(r.in,r.out),p=roomOf(r.room).price;
+ openDlg(`<h2>Check-out · Oda ${esc(r.room)}</h2><p style="margin:0 0 12px;color:var(--mute)">${esc(r.guest)} · ${dshort(r.in)} – ${dshort(r.out)}</p>
+ <div class="total"><span>${n} gece × ${money(p)}</span><span class="num">${money(n*p)}</span></div>
+ ${r.extras.map(e=>`<div class="total"><span>${e.q} × ${esc(e.name)} <span class="mono" style="font-size:10px">QR</span></span><span class="num">${money(e.price*e.q)}</span></div>`).join('')}
+ <div class="total big"><span>Ödenecek</span><span class="num">${money(folio(r))}</span></div>
+ <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Ödeme alındı, çıkış yap</button></div>`,
+ ()=>{r.status='cikti';if(r.out>TODAY)r.out=TODAY>r.in?TODAY:r.out;roomOf(r.room).clean=false;save();render();toast(`Oda ${r.room} temizliğe düştü`)})}
+function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'',en:'',price:0};const cats=[...new Set(S.menu.map(x=>x.cat))];
+ openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
+ <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
+ <label class="f full"><span>İngilizce adı</span><input class="txt" name="en" value="${esc(m.en)}"></label>
+ <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div><p class="err" id="ferr"></p>
+ <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);save();render();return}
+  const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
+  const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),cat:v.cat.trim(),price:+v.price||0};
+  if(isNew)S.menu.push({id:uid(),on:true,...d});else Object.assign(S.menu.find(x=>x.id===m.id),d);save();render();toast('Menü güncellendi')})}
+function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
+ openDlg(`<h2>${isNew?'Oda ekle':'Oda '+esc(r.no)}</h2><div class="fgrid">
+ <label class="f"><span>Oda no</span><input class="txt" name="no" value="${esc(r.no)}" ${isNew?'':'readonly'}></label>
+ <label class="f"><span>Gecelik (₺)</span><input class="txt" name="price" type="number" min="0" step="50" value="${r.price}"></label>
+ <label class="f full"><span>Oda tipi</span><input class="txt" name="type" value="${esc(r.type)}" placeholder="Deniz manzaralı · çift"></label></div><p class="err" id="ferr"></p>
+ <div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ f=>{const v=Object.fromEntries(new FormData(f));if(!v.no.trim()){$('#ferr').textContent='Oda no gerekli.';return false}
+  if(isNew&&roomOf(v.no.trim())){$('#ferr').textContent='Bu oda zaten var.';return false}
+  if(isNew)S.rooms.push({no:v.no.trim(),type:v.type.trim(),price:+v.price||0,clean:true});else Object.assign(roomOf(r.no),{type:v.type.trim(),price:+v.price||0});save();render()})}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if('new' in d)resForm();
+ else if(d.cell){const [room,day]=d.cell.split('|');resForm(null);const f=$('form',dlg);f.room.value=room;f.in.value=day;f.out.value=addD(day,1);f.dispatchEvent(new Event('input'))}
+ else if(d.edit)resForm(S.res.find(r=>r.id===d.edit));
+ else if(d.ci)checkIn(d.ci);
+ else if(d.co)checkOut(d.co);
+ else if(d.clean){roomOf(d.clean).clean=true;save();render();toast(`Oda ${d.clean} satışa hazır`)}
+ else if(d.dirty){roomOf(d.dirty).clean=false;save();render()}
+ else if(d.editroom)roomForm(roomOf(d.editroom));
+ else if('addroom' in d)roomForm();
+ else if(d.rf){rf=d.rf;vRes()}
+ else if('additem' in d)itemForm();
+ else if(d.edititem)itemForm(item(d.edititem));
+ else if('addtable' in d){S.tables.push('Masa '+(S.tables.length+1));save();render()}
+ else if(d.copyqr){const svg=qrSvg(baseUrl()+'#misafir-'+d.copyqr);navigator.clipboard?.writeText(svg).then(()=>toast('SVG panoya kopyalandı'),()=>toast('Kopyalanamadı'))}
+ else if(d.adv){const o=S.orders.find(x=>x.id===d.adv);o.status=o.status==='yeni'?'hazirlaniyor':'teslim';
+  if(o.status==='teslim'&&o.src.startsWith('oda-')){const r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>{const m=item(i.id);if(m)r.extras.push({name:m.name,q:i.q,price:m.price})});o.billed=true}}
+  o.t2=Date.now();save();render();if(o.billed&&o.status==='teslim')toast('Tutar oda hesabına yazıldı')}
+ else if(d.lang){lang=d.lang;guest()}
+ else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(guest)}
+ else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(guest)}
+ else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
+ else if('send' in d){const code=view.slice(8),note=$('#gnote')?.value.trim()||'';const o={id:uid(),src:code,items:Object.entries(cart).map(([id,q])=>({id,q})),note,t:Date.now(),status:'yeni'};
+  S.orders.push(o);save();cart={};sentId=o.id;guest();scrollTo(0,0)}
+ else if('again' in d){sentId=null;guest()}
+ else if(t.id==='reset'){S=seed();save();render();toast('Örnek veriler yüklendi')}
+});
+function keepScroll(fn){const y=scrollY,n=$('#gnote')?.value;fn();scrollTo(0,y);if(n&&$('#gnote'))$('#gnote').value=n}
+document.addEventListener('change',e=>{const id=e.target.dataset?.toggle;if(id){const m=item(id);m.on=e.target.checked;save();vMenu()}});
+setInterval(()=>{if(view==='siparisler'||view==='panel')render()},60000);
+route();
+}
+</script>
+</body>
+</html>
