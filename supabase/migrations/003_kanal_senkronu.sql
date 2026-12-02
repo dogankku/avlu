@@ -38,7 +38,7 @@ insert into private.secrets (name, value) values ('kanal_cron', encode(extension
 alter publication supabase_realtime add table public.channels;
 
 -- ---------------------------------------------------------------- 15 dakikada bir senkron
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;
 create extension if not exists pg_cron;
 select cron.schedule('avlu-kanal-senkron', '*/15 * * * *', $job$
   select net.http_post(
