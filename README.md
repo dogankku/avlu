@@ -24,8 +24,8 @@ Odadan gelen sipariş teslim edilince tutarı misafirin oda hesabına yazılır,
 Uygulama `config.js` içindeki Supabase projesine bağlanır. İçi boşsa demo modunda çalışır ve verileri tarayıcıda tutar.
 
 - **Proje:** `avlu` (Frankfurt, eu-central-1)
-- **Şema:** `supabase/migrations/` içindeki dosyalar, sırayla (001 kurulum, 002 ödemeler + döküm + roller, 003 kanal senkronu)
-- **Sunucu fonksiyonu:** `supabase/functions/kanal` (iCal dışa/içe aktarma; JWT doğrulaması kapalı, kendi yetki kontrolünü yapar)
+- **Şema:** `supabase/migrations/` içindeki dosyalar, sırayla (001 kurulum, 002 ödemeler + döküm + roller, 003 kanal senkronu, 004 online ödeme)
+- **Sunucu fonksiyonları:** `supabase/functions/kanal` (iCal dışa/içe aktarma) ve `supabase/functions/odeme` (PayTR/iyzico). İkisinde de JWT doğrulaması kapalıdır; her biri kendi yetki/imza kontrolünü yapar.
 - **Personel ve roller:** Panele yalnızca `staff` tablosundaki hesaplar girebilir. **İlk açılan hesap otomatik olarak yönetici olur.**
   - *Yönetici:* her şey; silme, oda ve fiyat, ayarlar, personel
   - *Resepsiyon:* rezervasyon, check-in/out, ödeme alma, siparişler
@@ -34,6 +34,7 @@ Uygulama `config.js` içindeki Supabase projesine bağlanır. İçi boşsa demo 
 - **İptal / gelmedi:** oda boşalır, alınan kapora "alıkonan" olarak kalır.
 - **Hesap dökümü:** rezervasyon penceresinden ya da check-out'tan yazdırılır (bilgi amaçlı, fatura yerine geçmez). İşletme bilgileri Ayarlar'dan girilir.
 - **Kanal senkronu (Booking.com, Airbnb):** iCal ile iki yönlü. Her odanın gizli anahtarlı takvim linki kanala verilir; kanalın takvim linki Ayarlar → Kanallar'dan eklenir. `kanal` edge function'ı 15 dakikada bir (pg_cron) okur: yeni rezervasyonu ekler, tarihi değişeni günceller, kanaldan kalkanı iptal eder. Çakışan rezervasyon eklenmez, Bugün ekranında uyarı çıkar. Avlu'nun kendi gönderdiği doluluk geri gelirse (yankı) ve Airbnb'nin "Not available" kapatmaları atlanır.
+- **QR'dan online ödeme (PayTR veya iyzico):** Her işletme Ayarlar → Online ödeme'den sağlayıcısını seçip kendi üye işyeri bilgilerini girer (anahtarlar yalnızca sunucuda, `private.pay_config`). Misafir siparişten sonra "Kartla öde" ile sağlayıcının güvenli sayfasına gider. Tutar her zaman veritabanındaki siparişten alınır. PayTR'de sonuç imzalı bildirimle (`odeme` fonksiyonu, Bildirim URL), iyzico'da dönüşte iyzico'dan sorgulanarak doğrulanır; tekrar gelen bildirimler bir kez işlenir. Kartla ödenen oda siparişi oda hesabına ayrıca yazılmaz; oda hesabına yazılmış sipariş kartla ödenemez.
 - **Oda siparişi:** mutfak teslim ettiğinde tutar, odada kalan misafirin hesabına veritabanında otomatik yazılır.
 - **Misafir:** Giriş yapmaz, tablolara erişemez. Yalnızca üç fonksiyonu çağırabilir: `guest_menu` (menüyü okur), `place_order` (siparişi verir; fiyatı sunucu menüden hesaplar, 10 dakikada en fazla 15 sipariş), `order_status` (siparişin durumunu gösterir).
 - **Canlı güncelleme:** Misafirin siparişi panele anında düşer ve sesli uyarı verir. Bağlantı koparsa panel verileri 30 saniyede bir yeniden çeker.
@@ -52,11 +53,21 @@ python3 build.py
 
 `config.js` ve `vendor/supabase.js` ayrı dosya olarak yüklenir. Geri kalan her şey `index.html`'de birleşir.
 
+## Online ödemeyi açmadan önce
+
+1. Ayarlar → Online ödeme'de **Test modu açıkken** sağlayıcı bilgilerini gir.
+2. PayTR: mağaza panelindeki Bildirim URL'sine `https://<proje>.supabase.co/functions/v1/odeme` adresini gir.
+3. iyzico: test modunda sandbox anahtarları kullanılır (sandbox-merchant.iyzipay.com).
+4. Bir masa QR'ından küçük bir sipariş verip sağlayıcının test kartıyla öde; panelde "Kartla ödendi" etiketini gör.
+5. Ancak bundan sonra test modunu kapat.
+
 ## Bilinen sınırlar
 
 - Fatura / e-Arşiv ve KBS bildirimi henüz yok.
 - iCal senkronu anlık değildir: Avlu 15 dakikada bir, kanallar kendi aralıklarıyla okur. Fiyat ve müsaitlik aktarımı (gerçek kanal yöneticisi API'si) yoktur; kanaldan gelen kayıtlarda misafir adı genelde bulunmaz.
 - Tek pansiyon içindir; birden çok işletme (abonelik) için tablolara `hotel_id` eklenmesi gerekir.
+- Online ödemede iade/iptal panelden yapılmaz; sağlayıcının kendi panelinden yapılır.
+- iyzico alıcı bilgileri (T.C. kimlik no vb.) misafirden istenmez, yer tutucu değerlerle gönderilir.
 - Odadan gelen sipariş, odada o an "İçeride" görünen rezervasyonun hesabına yazılır.
 
 ## Lisanslar

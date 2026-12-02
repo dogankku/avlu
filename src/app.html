@@ -225,6 +225,11 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .alert h2{color:#b3261e}
 .alert .list li{display:block}
 .chanadd{margin-top:14px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.paybox{margin:18px 0;padding:16px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.paybox .pill{width:100%}
+.paid{display:flex;align-items:center;gap:10px;margin:18px 0;padding:14px 16px;border-radius:18px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+.payfields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:600px){.payfields{grid-template-columns:minmax(0,1fr)}}
 .explink{display:flex;gap:6px}.explink input{font-size:13px;min-height:36px;padding:6px 10px}
 @media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd .f:nth-child(3),.chanadd button{grid-column:1/-1}}
 @media (max-width:980px){.demo-role{flex-direction:row;align-items:center;margin:0 0 0 8px;flex:none}.demo-role .mono{display:none}}
@@ -747,8 +752,9 @@ function vSettings(){
  <label class="f" style="margin-top:12px"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(S.taxinfo||'')}"></label>
  <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres (boşsa bu sayfanın adresi)</span><input class="txt" name="base" value="${esc(S.base||'')}" placeholder="${esc(location.href.split('#')[0])}"></label>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>
- <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${chanCard()}`;
+ <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${chanCard()}${payCard()}`;
  $('#chanadd').onsubmit=addChannel;
+ if(CLOUD)loadPay();
  $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
   Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
  if(CLOUD)loadStaff()}
@@ -768,6 +774,43 @@ function chanCard(){
  <label class="f"><span>Kanal</span>${sel('kind',SRC,'booking')}</label>
  <label class="f"><span>Kanalın iCal linki</span><input class="txt" name="url" inputmode="url" autocomplete="off" placeholder="https://…"></label>
  <button class="pill" ${CLOUD?'':'disabled'}>Ekle</button></form><p class="err" id="cherr"></p></div>`}
+const PROV={paytr:'PayTR',iyzico:'iyzico'};
+function payCard(){
+ return `<div class="card" id="paycard" style="margin-top:16px"><h2>Online ödeme (QR'dan kartla)</h2>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 12px">Misafir siparişini verdikten sonra telefonundan kartla ödeyebilir. Kendi PayTR ya da iyzico üye işyeri hesabınızın bilgilerini girin; anahtarlar yalnızca sunucuda saklanır, bu sayfaya bir daha gösterilmez.</p>
+ ${CLOUD?'<p class="loading" style="padding:4px 0">Yükleniyor…</p>':'<p class="sample" style="color:#b3261e;margin:0">Online ödeme Supabase bağlıyken çalışır.</p>'}</div>`}
+async function loadPay(){
+ const {data:c,error}=await sb.rpc('pay_config_get');const box=$('#paycard');if(!box||view!=='ayarlar')return;
+ if(error){box.querySelector('.loading').textContent='Ayarlar alınamadı: '+error.message;return}
+ const ph=set=>set?'Kayıtlı · değiştirmek için yazın':'';
+ const notify=`${CFG.url}/functions/v1/odeme`;
+ box.innerHTML=`<h2>Online ödeme (QR'dan kartla)</h2>
+ <p style="color:var(--mute);font-size:14px;margin:0 0 12px">Misafir siparişini verdikten sonra telefonundan kartla ödeyebilir. Kendi PayTR ya da iyzico üye işyeri bilgilerinizi girin; anahtarlar yalnızca sunucuda saklanır, bu sayfaya bir daha gösterilmez.</p>
+ <form id="payf" novalidate>
+ <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" class="switch" name="enabled" ${c.enabled?'checked':''}> Online ödeme açık</label>
+  <label class="f" style="display:flex;gap:8px;align-items:center"><span style="margin:0">Sağlayıcı</span>${sel('provider',PROV,c.provider).replace('class="txt"','class="txt" style="width:auto;min-height:38px"')}</label>
+  <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" class="switch" name="test_mode" ${c.test_mode?'checked':''}> Test modu</label>
+ </div>
+ <div data-prov="paytr" ${c.provider==='paytr'?'':'hidden'}><div class="payfields">
+  <label class="f"><span>Mağaza no (merchant_id)</span><input class="txt" name="paytr_merchant_id" value="${esc(c.paytr_merchant_id)}" autocomplete="off" inputmode="numeric"></label>
+  <label class="f"><span>Mağaza parola (merchant_key)</span><input class="txt" name="paytr_key" type="password" autocomplete="new-password" placeholder="${ph(c.paytr_key_set)}"></label>
+  <label class="f"><span>Mağaza gizli anahtar (merchant_salt)</span><input class="txt" name="paytr_salt" type="password" autocomplete="new-password" placeholder="${ph(c.paytr_salt_set)}"></label></div>
+  <p class="sample" style="margin:12px 0 0">PayTR mağaza panelindeki <b>Bildirim URL</b> ayarına şu adresi girin:</p>
+  <div class="explink" style="margin-top:6px"><input class="txt" readonly value="${esc(notify)}" aria-label="PayTR bildirim adresi"><button class="pill sm" type="button" data-copy="${esc(notify)}">Kopyala</button></div></div>
+ <div data-prov="iyzico" ${c.provider==='iyzico'?'':'hidden'}><div class="payfields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <label class="f"><span>API anahtarı</span><input class="txt" name="iyzico_api_key" autocomplete="off" placeholder="${c.iyzico_api_key_set?esc(c.iyzico_api_key)+' · değiştirmek için yazın':''}"></label>
+  <label class="f"><span>Güvenlik anahtarı (secret key)</span><input class="txt" name="iyzico_secret" type="password" autocomplete="new-password" placeholder="${ph(c.iyzico_secret_set)}"></label></div>
+  <p class="sample" style="margin:12px 0 0">Test modunda iyzico sandbox ortamı kullanılır; sandbox anahtarlarını sandbox-merchant.iyzipay.com'dan alırsınız. Ayrı bir dönüş adresi girmeniz gerekmez.</p></div>
+ <p class="sample" style="margin:12px 0 0">Durum: <b>${c.ready?'Hazır · misafirler kartla ödeyebilir':c.enabled?'Eksik bilgi var · misafire gösterilmiyor':'Kapalı'}</b>${c.ready&&c.test_mode?' (test modu: gerçek para çekilmez)':''}</p>
+ <div style="margin-top:14px"><button class="pill pri">Kaydet</button></div><p class="err" id="payerr"></p></form>`;
+ const f=$('#payf');
+ f.provider.onchange=()=>$$('[data-prov]',f).forEach(x=>x.hidden=x.dataset.prov!==f.provider.value);
+ f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));
+  const p={enabled:f.enabled.checked,test_mode:f.test_mode.checked,provider:v.provider,paytr_merchant_id:v.paytr_merchant_id||'',paytr_key:v.paytr_key||'',paytr_salt:v.paytr_salt||'',iyzico_api_key:v.iyzico_api_key||'',iyzico_secret:v.iyzico_secret||''};
+  if(p.provider==='paytr'&&p.paytr_merchant_id&&!/^\d+$/.test(p.paytr_merchant_id)){$('#payerr').textContent='PayTR mağaza numarası yalnızca rakamdan oluşur.';return}
+  const {error}=await sb.rpc('pay_config_set',{p});if(error){$('#payerr').textContent='Kaydedilemedi: '+error.message;return}
+  toast('Ödeme ayarları kaydedildi');loadPay()}}
 function chanAlerts(){
  if(!can('res'))return '';
  const items=(S.channels||[]).flatMap(c=>[
@@ -805,16 +848,16 @@ function vOrders(fresh){
  V().innerHTML=head('Bugün teslim: '+today.length+' sipariş · '+money(today.reduce((t,o)=>t+orderTotal(o),0)),'Siparişler',(S.tables[0]?`<a class="pill" href="#misafir-${esc(S.tables[0].code)}" target="_blank" rel="noopener">Test siparişi ver</a>`:''))+
  `<div class="kanban">${OST.map(([k,l],ci)=>{const os=S.orders.filter(o=>o.status===k).sort((a,b)=>k==='teslim'?b.t-a.t:a.t-b.t).slice(0,k==='teslim'?8:99);
  return `<section class="kcol"><h2>${l}<span class="badge"${k==='yeni'?'':' style="background:var(--card);color:var(--ink)"'}>${S.orders.filter(o=>o.status===k).length}</span></h2>
- ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
+ ${os.map((o,i)=>`<article class="ord${fresh&&k==='yeni'&&i===os.length-1?' fresh':''}"><div class="top"><b>${esc(srcLabel(o.src))}${o.paid?' <span class="chip iceride" style="margin-left:6px;vertical-align:2px">Kartla ödendi</span>':''}</b><span class="mono" style="font-size:11px">${ago(o.t)}</span></div>
  <ul>${o.items.map(i=>`<li><span>${i.q} × ${esc(iname(i))}</span><span class="num">${money((i.price??item(i.id)?.price??0)*i.q)}</span></li>`).join('')}</ul>
  ${o.note?`<div class="note">${esc(o.note)}</div>`:''}
- <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
+ <div class="bot"><b class="num">${money(orderTotal(o))}</b>${ci<2?`<button class="pill sm${ci===0?' pri':''}" data-adv="${o.id}">${ci===0?'Hazırlamaya al':'Teslim edildi'}</button>`:`<span class="mono" style="font-size:10px">${o.paid?'Kartla ödendi':o.billed?'Oda hesabına yazıldı':o.src.startsWith('oda-')?'Hesap yok':'Masada ödenir'}</span>`}</div></article>`).join('')||'<p class="empty" style="padding:8px">Boş</p>'}</section>`}).join('')}</div>`;
 }
 
 /* ---------------- guest menu ---------------- */
 let cart={},lang='tr',sentId=null;
-const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.'},
- en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.'}};
+const T={tr:{hi:'Hoş geldiniz',q:'Ne getirelim?',send:'Siparişi gönder',note:'Not (isteğe bağlı)',items:'ürün',sent:'Siparişiniz mutfakta',again:'Yeni sipariş',st:['Alındı','Hazırlanıyor','Teslim edildi'],bad:'Bu QR kodu tanınmadı.',room:'Oda',bill:'Tutar oda hesabınıza yazılacak.',table:'Ödeme masada alınır.',pay:'Kartla öde',payRoom:'İsterseniz şimdi kartla ödeyin; ödemezseniz tutar oda hesabınıza yazılır.',payTable:'Masada beklemeden kartla ödeyebilirsiniz.',paid:'Ödendi, teşekkürler',paying:'Ödeme sayfası açılıyor…',payErr:'Ödeme sayfası açılamadı.',secure:'Kart bilgileriniz pansiyonla paylaşılmaz; ödeme sağlayıcının güvenli sayfasında alınır.'},
+ en:{hi:'Welcome',q:'What can we bring you?',send:'Send order',note:'Note (optional)',items:'items',sent:'Your order is in the kitchen',again:'New order',st:['Received','Preparing','Delivered'],bad:'This QR code is not recognised.',room:'Room',bill:'It will be added to your room bill.',table:'You can pay at the table.',pay:'Pay by card',payRoom:'Pay by card now if you like; otherwise it goes on your room bill.',payTable:'Pay by card without waiting at the table.',paid:'Paid, thank you',paying:'Opening the payment page…',payErr:'The payment page could not be opened.',secure:'Your card details are not shared with the guesthouse; payment is taken on the provider\'s secure page.'}};
 const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk içecekler':'Cold drinks','Atıştırmalık':'Snacks','Akşam':'Dinner'};
 let gctx={code:null,data:undefined},gorder=null,gpoll=0;
 async function loadGuest(code){
@@ -829,7 +872,8 @@ async function pollOrder(){
  if(view.startsWith('misafir-'))drawGuest()}
 function guest(){
  const code=view.slice(8);
- if(gctx.code!==code){gctx={code,data:undefined};cart={};sentId=null;gorder=null;clearInterval(gpoll)}
+ if(gctx.code!==code){gctx={code,data:undefined};cart={};sentId=null;gorder=null;clearInterval(gpoll);
+  if(CLOUD){let k=null;try{k=sessionStorage.getItem('avlu-sent-'+code)}catch(_){}if(k){sentId=k;pollOrder();gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}}}
  if(!CLOUD){loadGuest(code).then(d=>{gctx.data=d;if(sentId)gorder=S.orders.find(x=>x.id===sentId)||gorder;drawGuest()});return}
  if(gctx.data===undefined){$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yükleniyor…</p></div>';
   loadGuest(code).then(d=>{if(gctx.code===code){gctx.data=d;drawGuest()}},()=>{$('#guest').innerHTML='<div class="guest"><p class="loading">Menü yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></div>'});return}
@@ -842,7 +886,10 @@ function drawGuest(){
  if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1><div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
   <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(lang==='en'?(i.en||i.name):i.name)}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
-  <p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p><button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
+  ${o.paid?`<div class="paid" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.paid} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</div>`
+   :CLOUD&&ctx.pay?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
+   :`<p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p>`}
+  <button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
  const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
  const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
  const note=$('#gnote')?.value||'';
@@ -852,6 +899,13 @@ function drawGuest(){
  <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
  <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
  </div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
+async function startPay(btn){
+ const code=gctx.code,L=T[lang];btn.disabled=true;btn.textContent=L.paying;
+ const {data,error}=await sb.functions.invoke('odeme',{body:{action:'start',order_id:sentId,return_url:location.href.split('#')[0]+'#misafir-'+code,lang}});
+ let msg=data?.error;if(error){try{msg=(await error.context?.json())?.error}catch(_){}}
+ if(!data?.url){btn.disabled=false;btn.textContent=L.pay;$('#perr').textContent=L.payErr+(msg&&lang==='tr'?' '+msg:'');return}
+ try{sessionStorage.setItem('avlu-sent-'+code,sentId)}catch(_){}
+ location.href=data.url}
 async function sendOrder(btn){
  const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([id,q])=>({id,q}));
  if(!lines.length)return;btn.disabled=true;
@@ -859,7 +913,7 @@ async function sendOrder(btn){
   S.orders.push(o);save();sentId=o.id;gorder=o}
  else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
   if(error){btn.disabled=false;$('#gerr').textContent=lang==='en'?'The order could not be sent. Please try again.':error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
-  sentId=data;gorder=null;await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
+  sentId=data;gorder=null;try{sessionStorage.setItem('avlu-sent-'+code,data)}catch(_){}await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
  cart={};drawGuest();scrollTo(0,0)}
 
 /* ---------------- dialogs ---------------- */
@@ -1003,7 +1057,8 @@ document.addEventListener('click',e=>{
  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(drawGuest)}
  else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
  else if('send' in d)sendOrder(t);
- else if('again' in d){sentId=null;gorder=null;clearInterval(gpoll);drawGuest()}
+ else if('again' in d){try{sessionStorage.removeItem('avlu-sent-'+gctx.code)}catch(_){}sentId=null;gorder=null;clearInterval(gpoll);drawGuest()}
+ else if('pay' in d)startPay(t);
  else if(t.id==='reset'&&!CLOUD){S=seed();save();render();toast('Örnek veriler yüklendi')}
  else if('logout' in d)sb?.auth.signOut();
  else if(d.copy!==undefined){const txt=d.copy;(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Link kopyalandı'),()=>{const i=t.previousElementSibling;if(i&&i.select){i.select();toast('Link seçildi, kopyala (Ctrl+C)')}})}
