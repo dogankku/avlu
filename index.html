@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avlu · Pansiyon ve QR</title>
+<title>Avlu · Pansiyon, otel ve QR menü</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f2a3d">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -353,7 +353,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .plan.top ul li::before{border-color:var(--sky)}
 .plan.top .pill.pri{background:var(--sky);color:var(--night)}
 .plan .tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(140,195,234,.16);color:var(--sky)}
-.pfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+.pfoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
 .pfoot b{display:block;margin-bottom:4px}.pfoot p{margin:0;color:var(--mute)}
 /* panel */
 .side{background:var(--night);color:var(--on-night);border-right:0;gap:2px;padding:24px 14px;overflow-y:auto;scrollbar-width:none}
@@ -416,6 +416,58 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 }
 
 
+
+.calt{margin-bottom:14px}.calt select.txt{max-width:240px}
+.calg .rl.occ,.calrow.occrow{height:46px;background:color-mix(in srgb,var(--card2) 45%,transparent)}
+.occrow .oc{display:grid;place-items:center;align-content:center;gap:4px;font-size:13px;color:var(--mute)}
+.occrow .oc b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.occrow .oc i{width:60%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent) calc(var(--p)*100%),color-mix(in srgb,var(--accent) 15%,transparent) 0)}
+.occrow .oc.today b{color:var(--accent)}
+.calg.dense .rl:not(.occ),.calg.dense .calrow:not(.occrow){height:42px}
+.calg.dense .calrow .bar{margin:6px 3px;font-size:12px}
+.calg.dense .rl span{display:none}
+
+/* ---------- v11 · menü ---------- */
+.gitem.ph{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:start}
+.gitem .gtx{min-width:0}
+.gph{padding:0;border:0;background:var(--card2);border-radius:14px;overflow:hidden;width:76px;height:76px;cursor:pointer}
+.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gitem .gd{margin:3px 0 4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.gtags{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 4px}
+.gtags .dt{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,#2e7d4f 14%,transparent);color:#256b43}
+.gtags .dt-aci{background:rgba(179,38,30,.1);color:#9c2a1f}
+.gtags .al{font-size:12px;color:var(--mute)}
+.gitem.warn .gtx>b{text-decoration:line-through;text-decoration-color:rgba(179,38,30,.5)}
+.galg{margin:2px 0 4px;font-size:13px;font-weight:600;color:#9c2a1f}
+.gitem .qty{align-self:center}
+.algbar{margin:10px 0 0}
+.algp{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.algp .sample{flex-basis:100%;margin:0 0 4px}
+.chipb{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chipb[aria-pressed=true]{background:#9c2a1f;border-color:#9c2a1f;color:#fff}
+.gcart{margin-top:26px;padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:var(--lift)}
+.gcart h2{margin:0 0 6px}
+.gline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gline:first-of-type{border-top:0}
+.gline small{display:block;color:var(--mute);font-size:13px}
+.gline .qty button{width:34px;height:34px;font-size:17px}
+.sheet .sheetimg{width:calc(100% + 52px);margin:-26px -26px 18px;max-height:260px;object-fit:cover;display:block;border-radius:24px 24px 0 0}
+.sheet h2{margin-bottom:6px}
+.og{border:0;padding:14px 0 4px;margin:0;border-top:1px solid var(--line);display:grid;gap:10px}
+.og legend{font-weight:600;padding:0;margin-bottom:8px;float:left;width:100%}
+.og .req{font-weight:500;font-size:12px;color:var(--accent);margin-left:6px}
+.og .chk{align-items:center}.og .chk .cn{flex:1}
+.sheetq{justify-content:center;margin:18px 0 6px}
+.sheetq output{font-size:20px;min-width:36px}
+.mitem .nm .mth{float:left;width:40px;height:40px;border-radius:10px;object-fit:cover;margin-right:10px}
+.phrow{display:flex;gap:16px;align-items:center}
+.phbox{width:96px;height:96px;border-radius:16px;background:var(--card2);display:grid;place-items:center;overflow:hidden;flex:none;font-size:12px;color:var(--mute);text-align:center}
+.phbox img{width:100%;height:100%;object-fit:cover}
+.phrow label.pill{cursor:pointer}
+.algg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.ogrp{padding:12px 0;border-bottom:1px dashed var(--line)}
+.ogf{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0}
+@media (max-width:600px){.gitem.ph{grid-template-columns:64px minmax(0,1fr) auto}.gph{width:64px;height:64px}.sheet .sheetimg{max-height:200px}}
 /* ---------- v10 ---------- */
 .bar.talep{background:repeating-linear-gradient(135deg,var(--card) 0 6px,color-mix(in srgb,var(--accent) 14%,var(--card)) 6px 12px);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
 .calrow .bar{touch-action:none}
@@ -484,17 +536,17 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 
 <section class="hero">
  <div>
-  <div class="mono">Pansiyon yönetimi + QR menü</div>
-  <h1>Pansiyonun, tek bir <span class="serif">avluda.</span></h1>
-  <p class="lead">Rezervasyon takvimi, oda durumu ve check-in/out tek ekranda. Her odaya ve masaya bir QR: misafir menüyü telefonundan açar, sipariş doğrudan mutfağa düşer, tutarı oda hesabına yazılır.</p>
+  <div class="mono">Pansiyon ve otel yönetimi + QR menü</div>
+  <h1>Pansiyonun da otelin de tek bir <span class="serif">avluda.</span></h1>
+  <p class="lead">Beş odalı pansiyondan yüz elli odalı otele: rezervasyon takvimi, oda durumu ve check-in/out tek ekranda. Her odaya ve masaya bir QR: misafir menüyü telefonundan açar, sipariş doğrudan mutfağa düşer, tutarı oda hesabına yazılır.</p>
   <div class="ctas">
    <a class="pill pri" href="?demo#panel">Demo paneli aç</a>
    <a class="pill" href="?demo#misafir-oda-201">Misafir gibi sipariş ver</a>
   </div>
   <div class="facts">
-   <div><b class="num">8–40</b><span class="mono">oda için</span></div>
+   <div><b class="num">1–150</b><span class="mono">oda, pansiyondan otele</span></div>
    <div><b>Tarayıcıda</b><span class="mono">kurulum yok</span></div>
-   <div><b>TR · EN</b><span class="mono">misafir menüsü</span></div>
+   <div><b>4 dil</b><span class="mono">TR, EN, DE, RU misafir menüsü</span></div>
   </div>
  </div>
  <svg class="scene" viewBox="0 0 640 520" role="img" aria-label="Mavi panjurlu, beyaz badanalı iki katlı bir pansiyon; önünde üzerinde QR kartı olan bir masa.">
@@ -558,7 +610,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 </section>
 
 <section class="band" id="ozellikler">
- <div class="mono" data-reveal>Pansiyon tarafı</div>
+ <div class="mono" data-reveal>Konaklama tarafı</div>
  <h2 data-reveal>Ön büro, bir defter kadar sade.</h2>
  <p class="intro" data-reveal>Excel'deki renkli hücreler, kâğıttaki giriş listesi, WhatsApp'tan gelen rezervasyonlar: hepsi tek takvimde. Çakışan rezervasyona izin vermez.</p>
  <div class="grid3">
@@ -620,7 +672,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
   </article>
   <article class="plan top" data-reveal style="--i:1">
    <span class="tag">En çok seçilen</span>
-   <h3>Pansiyon</h3><p class="for">20 odaya kadar pansiyon ve butik otel</p>
+   <h3>Pansiyon</h3><p class="for">30 odaya kadar pansiyon ve butik otel</p>
    <div class="price"><b data-ay="1.790" data-yil="1.492">1.790</b><span>₺ / ay</span></div>
    <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 17.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
    <a class="pill pri" href="?demo&amp;plan=pansiyon#panel">Pansiyon planını dene</a>
@@ -639,9 +691,9 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
    </ul>
   </article>
   <article class="plan" data-reveal style="--i:2">
-   <h3>Pro</h3><p class="for">40 odaya kadar, kanallarda satış yapanlar</p>
+   <h3>Pro</h3><p class="for">Otel ve tatil köyü, 150 odaya kadar</p>
    <div class="price"><b data-ay="2.790" data-yil="2.325">2.790</b><span>₺ / ay</span></div>
-   <p class="bn" data-ay="Aylık faturalanır, istediğin ay bırak." data-yil="Yılda bir 27.900 ₺ faturalanır.">Aylık faturalanır, istediğin ay bırak.</p>
+   <p class="bn" data-ay="40 odaya kadar. Üstündeki her oda ayda 35 ₺." data-yil="Yılda bir 27.900 ₺; 40 odanın üstündeki her oda ayda 35 ₺.">40 odaya kadar. Üstündeki her oda ayda 35 ₺.</p>
    <a class="pill" href="?demo&amp;plan=pro#panel">Pro planını dene</a>
    <ul>
     <li class="inh">Pansiyon planındaki her şey</li>
@@ -655,6 +707,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
  <div class="pfoot">
   <div><b>Kurulum 2.500 ₺, yıllık planda ücretsiz</b><p>Odalar, menü ve fiyatlar girilir; QR'ların baskı dosyaları hazırlanır, personele bir saatlik eğitim verilir.</p></div>
   <div><b>14 gün ücretsiz deneme</b><p>Kart bilgisi istenmez. Deneme bitince plan seçmezsen panel salt okunur kalır, verin silinmez.</p></div>
+  <div><b>150 odadan büyük ya da birden çok tesis</b><p>Zincir oteller ve tatil köyleri için kurulum ve fiyat ayrıca konuşulur.</p></div>
   <div><b>Fiyatlara KDV dahil değildir</b><p>Online ödemede PayTR ya da iyzico komisyonu kendi üye işyeri sözleşmene göre ayrıca kesilir.</p></div>
  </div>
 </section>
@@ -665,7 +718,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
  <p>Personel e-posta ile giriş yapar; misafir hiçbir şey indirmeden QR'dan sipariş verir.</p>
  <a class="pill" href="?demo#panel">Demo paneli aç</a>
  <span class="word" aria-hidden="true">AVLU</span>
- <small>Avlu ve örnek pansiyon "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
+ <small>Avlu ve örnek işletme "Ege Taşı" uydurma isimlerdir; fiyatlar ve misafirler örnek veridir.</small>
 </footer>
 </div>
 
@@ -814,7 +867,7 @@ const MAP={
  tpay:{t:'tab_payments',k:'id',to:p=>({id:p.id,tab_id:p.tab_id,amount:p.amount,method:p.method,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
  call:{t:'calls',k:'id',to:c=>({id:c.id,done_at:c.done_at}),from:c=>c},
  pay:{t:'payments',k:'id',to:p=>({id:p.id,res_id:p.res_id,amount:p.amount,method:p.method,kind:p.kind,note:p.note||''}),from:p=>({...p,amount:+p.amount})},
- item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,i18n:m.i18n||{},price:m.price,available:m.on,sort:m.sort||0}),from:m=>({...m,price:+m.price,on:m.available})},
+ item:{t:'menu_items',k:'id',to:m=>({id:m.id,cat:m.cat,name:m.name,en:m.en,i18n:m.i18n||{},price:m.price,available:m.on,sort:m.sort||0,opts:m.opts||[],photo:m.photo||'',descr:m.descr||{},allergens:m.allergens||[],diet:m.diet||[]}),from:m=>({...m,price:+m.price,on:m.available,opts:m.opts||[],allergens:m.allergens||[],diet:m.diet||[],descr:m.descr||{}})},
  table:{t:'seating',k:'code',to:t=>({code:t.code,label:t.label,sort:t.sort||0}),from:t=>t},
  prof:{t:'guest_profiles',k:'key',to:p=>({key:p.key,note:p.note||'',birth:p.birth||null,vip:!!p.vip,updated_at:new Date().toISOString()}),from:p=>p},
  order:{t:'orders',k:'id',to:o=>({id:o.id,src:o.src,items:o.items,note:o.note||'',status:o.status,billed:!!o.billed,total:orderTotal(o)}),from:o=>({...o,total:+o.total,t:Date.parse(o.created_at)})},
@@ -1017,17 +1070,26 @@ function vToday(){
 }
 
 const DAYS=14;
+let calOff=0,calType='',calFloor='';
+const floorOf=no=>/^\d{3,}$/.test(no)?no.slice(0,-2):'';
 function vCal(){
- const start=addD(TODAY,-2),days=[...Array(DAYS)].map((_,i)=>addD(start,i)),end=addD(start,DAYS);
+ const start=addD(TODAY,-2+calOff),days=[...Array(DAYS)].map((_,i)=>addD(start,i)),end=addD(start,DAYS);
+ const types=[...new Set(S.rooms.map(r=>r.type).filter(Boolean))],floors=[...new Set(S.rooms.map(r=>floorOf(r.no)).filter(Boolean))].sort((a,b)=>a-b);
+ if(calType&&!types.includes(calType))calType='';if(calFloor&&!floors.includes(calFloor))calFloor='';
+ const shown=S.rooms.filter(r=>(!calType||r.type===calType)&&(!calFloor||floorOf(r.no)===calFloor));
+ const occ=days.map(d=>shown.filter(rm=>S.res.some(r=>r.room===rm.no&&ACT(r.status)&&r.in<=d&&r.out>d)).length);
  const hd=days.map(d=>{const x=parse(d);return `<div class="h${d===TODAY?' today':''}">${x.toLocaleDateString('tr-TR',{weekday:'short'})}<b>${x.getDate()}</b></div>`}).join('');
- const rows=S.rooms.map(rm=>{
+ const rows=shown.map(rm=>{
   const cells=days.map((d,i)=>`<button class="c${d===TODAY?' today':''}" style="grid-column:${i+1}" data-cell="${esc(rm.no)}|${d}" aria-label="Oda ${esc(rm.no)}, ${dshort(d)}: yeni rezervasyon"></button>`).join('');
   const bars=S.res.filter(r=>r.room===rm.no&&r.status!=='iptal'&&r.status!=='gelmedi'&&r.in<end&&r.out>start).map(r=>{
    const a=Math.max(0,nights(start,r.in)),b=Math.min(DAYS,nights(start,r.out));
    return `<button class="bar ${r.status}" style="grid-column:${a+1}/${b+1}" data-edit="${r.id}" data-drag="${r.id}" title="${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}${r.source&&r.source!=='direkt'?' · '+SRC[r.source]:''}">${srcTag(r)}${esc(r.guest)}</button>`}).join('');
   return `<div class="rl"><b>${esc(rm.no)}</b><span>${esc(rm.type)}</span></div><div class="calrow">${cells}${bars}</div>`}).join('');
- V().innerHTML=head(dshort(start)+' – '+dshort(addD(end,-1)),'Takvim',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+
- `<div class="cal"><div class="calg" style="--n:${DAYS}"><div class="h"></div>${hd}${rows}</div></div>
+ V().innerHTML=head(dshort(start)+' – '+dshort(addD(end,-1))+' · '+shown.length+' oda','Takvim',`<button class="pill pri" data-new>Yeni rezervasyon</button>`)+
+ `<div class="tools calt"><div class="seg" role="group" aria-label="Tarih"><button data-calnav="-7" aria-label="Önceki hafta">‹</button><button data-calnav="0" aria-pressed="${calOff===0}">Bugün</button><button data-calnav="7" aria-label="Sonraki hafta">›</button></div>
+ ${types.length>1?`<select class="txt" id="caltype" aria-label="Oda tipi"><option value="">Tüm oda tipleri</option>${types.map(t=>opt(t,t,calType)).join('')}</select>`:''}
+ ${floors.length>1?`<select class="txt" id="calfloor" aria-label="Kat"><option value="">Tüm katlar</option>${floors.map(f=>opt(f,f+'. kat',calFloor)).join('')}</select>`:''}</div>
+ <div class="cal"><div class="calg${shown.length>24?' dense':''}" style="--n:${DAYS}"><div class="h"></div>${hd}<div class="rl occ"><b>Dolu</b><span>${shown.length} odadan</span></div><div class="calrow occrow">${occ.map((n,i)=>`<span class="oc${days[i]===TODAY?' today':''}" title="${n} dolu, ${shown.length-n} boş"><b>${n}</b><i style="--p:${shown.length?n/shown.length:0}"></i></span>`).join('')}</div>${rows||'<p class="empty" style="grid-column:1/-1;padding:18px">Bu filtrede oda yok.</p>'}</div></div>
  <div class="legend"><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent);background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--accent) 18%,transparent) 4px 8px)"></i>Online talep</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--accent)"></i>Gelecek</span><span><i style="background:var(--accent)"></i>İçeride</span><span><i style="background:var(--card2)"></i>Çıktı</span><span>Boş hücreye dokun: o gün için rezervasyon aç. Çubuğu sürükle: başka oda ya da tarihe taşı.</span></div>`;
 }
 
@@ -1062,7 +1124,7 @@ function vMenu(){
  V().innerHTML=head(S.menu.length+' ürün · '+targets.length+' QR','Menü ve QR',can('menu')?`<button class="pill pri" data-additem>Ürün ekle</button>`:'')+`
  <div class="cols2" style="align-items:start">
  <div class="card"><h2>Menü</h2><p style="color:var(--mute);margin:0;font-size:14px">Anahtarı kapatınca ürün misafir menüsünden kalkar (bitti, mevsimi değil…).</p>
- ${cats.map(c=>`<div class="mono mcat">${esc(c)}</div>${S.menu.filter(m=>m.cat===c).map(m=>`<div class="mitem${m.on?'':' off'}"><span class="nm"><b>${esc(m.name)}</b><span>${esc(m.en)}</span></span><span class="num">${money(m.price)}</span>
+ ${cats.map(c=>`<div class="mono mcat">${esc(c)}</div>${S.menu.filter(m=>m.cat===c).map(m=>`<div class="mitem${m.on?'':' off'}"><span class="nm">${m.photo?`<img class="mth" src="${esc(m.photo)}" alt="" loading="lazy">`:''}<b>${esc(m.name)}</b><span>${esc(m.en)}${m.opts?.length?' · '+m.opts.length+' seçenek grubu':''}${m.allergens?.length?' · alerjen: '+m.allergens.map(a=>ALG[a][0]).join(', '):''}</span></span><span class="num">${money(m.price)}</span>
  <span style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="switch" data-toggle="${m.id}" ${m.on?'checked':''} ${can('menu')?'':'disabled'} aria-label="${esc(m.name)} menüde">${can('menu')?`<button class="pill sm ghost" data-edititem="${m.id}">Düzenle</button>`:''}</span></div>`).join('')}`).join('')}
  </div>
  <div>
@@ -1360,18 +1422,18 @@ function drawGuest(){
  const acts=`<div class="gacts"><button class="pill sm" data-gcall="garson">${L.callW}</button>${ctx.kind==='masa'?`<button class="pill sm" data-gcall="hesap">${L.callB}</button><button class="pill sm ghost" data-gtab>${L.seeTab}</button>`:''}</div><p class="sample" id="gmsg" aria-live="polite" style="margin:4px 0 0;min-height:1.2em"></p><div class="paybox" id="gtab" hidden></div>`;
  if(sentId&&gorder){const o=gorder,si=Math.max(0,OST.findIndex(([k])=>k===o.status));
   g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)}</div><h1>${L.sent}</h1>${acts}<div class="track">${OST.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}</div>
-  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(tn({...i,...(gi(i.id)||{})}))}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
+  <p style="font-size:18px;font-weight:600;margin:0" aria-live="polite">${L.st[si]}</p><ul class="list" style="margin:18px 0">${o.items.map(i=>`<li><span>${i.q} × ${esc(tnOrder(i,gi(i.id)))}</span><span class="num">${money(i.price*i.q)}</span></li>`).join('')}</ul>
   ${o.paid?`<div class="paid" role="status"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.paid} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</div>`
    :CLOUD&&ctx.pay&&has('odeme')?`<div class="paybox"><p style="margin:0 0 12px">${ctx.kind==='oda'?L.payRoom:L.payTable}</p><button class="pill pri" data-pay>${L.pay} · ${money(o.items.reduce((t,i)=>t+i.price*i.q,0))}</button><p class="err" id="perr"></p><p class="sample" style="margin:8px 0 0">${L.secure}</p></div>`
    :`<p style="color:var(--mute)">${ctx.kind==='oda'?L.bill:L.table}</p>`}
   <button class="pill" data-again>${L.again}</button>${CLOUD?'':'<p class="sample">Demo modu: sipariş, aynı tarayıcıda açık paneldeki "Siparişler" ekranına düşer.</p>'}</div>`;return}
  const menu=ctx.items,cats=[...new Set(menu.map(m=>m.cat))];
- const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[id,q])=>t+(gi(id)?.price||0)*q,0);
+ const count=Object.values(cart).reduce((a,b)=>a+b,0),sum=Object.entries(cart).reduce((t,[k,q])=>t+(lineOf(k,ctx)?.unit||0)*q,0);
  const note=$('#gnote')?.value||'';
- g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${acts}
+ g.innerHTML=`<div class="guest">${top}<div class="mono" style="margin-top:18px">${esc(label)} · ${L.hi}</div><h1>${L.q}</h1>${acts}${algBar(ctx)}
  <nav class="cats">${cats.map((c,i)=>`<a href="#misafir-${esc(code)}" data-jump="g${i}">${esc(tc(c))}</a>`).join('')}</nav>
- ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(tc(c))}</h2>${menu.filter(m=>m.cat===c).map(m=>`<div class="gitem"><div><b>${esc(tn(m))}</b><span class="num">${money(m.price)}</span></div>
- <div class="qty">${cart[m.id]?`<button data-dec="${esc(m.id)}" aria-label="Azalt">−</button><output>${cart[m.id]}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="Ekle: ${esc(m.name)}">+</button></div></div>`).join('')}`).join('')}
+ ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(tc(c))}</h2>${menu.filter(m=>m.cat===c).map(gItem).join('')}`).join('')}
+ ${cartList(ctx)}
  <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
  ${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${money(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}</span></span><button class="pill pri" data-send ${count?'':'disabled'}>${L.send}</button></div></div>`}
 async function startPay(btn){
@@ -1393,13 +1455,13 @@ async function guestTab(){const L=T[lang],code=gctx.code,box=$('#gtab');let d;
  box.innerHTML=`<div class="mono" style="margin-bottom:6px">${L.tabTitle}</div><ul class="list">${agg.map(x=>`<li><span>${x.q} × ${esc(x.name)}</span><span class="num">${money(x.price*x.q)}</span></li>`).join('')}</ul>
  ${+d.paid+ +d.discount>0?`<div class="total"><span>${L.paidL}</span><span class="num">${money(+d.paid+ +d.discount)}</span></div>`:''}<div class="total big"><span>${L.remaining}</span><span class="num">${money(d.remaining)}</span></div>`;box.hidden=false}
 async function sendOrder(btn){
- const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([id,q])=>({id,q}));
+ const code=gctx.code,ctx=gctx.data,note=$('#gnote')?.value.trim()||'',lines=Object.entries(cart).map(([k,q])=>{const l=lineOf(k,ctx);return l&&{id:l.m.id,q,...(l.o.length?{o:l.o}:{})}}).filter(Boolean);
  if(!lines.length)return;btn.disabled=true;
- if(!CLOUD){const o={id:uid(),src:code,items:lines.map(({id,q})=>{const m=ctx.items.find(x=>x.id===id);return {id,name:m.name,en:m.en,price:m.price,q}}),note,t:Date.now(),status:'yeni'};
+ if(!CLOUD){const o={id:uid(),src:code,items:Object.entries(cart).map(([k,q])=>{const l=lineOf(k,ctx);return l&&{id:l.m.id,name:l.m.name+(l.lbl.length?' ('+l.lbl.join(', ')+')':''),en:(l.m.en||l.m.name)+(l.lbl.length?' ('+l.lblEn.join(', ')+')':''),price:l.unit,q}}).filter(Boolean),note,t:Date.now(),status:'yeni'};
   if(code.startsWith('masa-'))o.tab_id=ensureTab(code).id;
   S.orders.push(o);save();sentId=o.id;gorder=o}
  else{const {data,error}=await sb.rpc('place_order',{p_code:code,p_items:lines,p_note:note});
-  if(error){btn.disabled=false;$('#gerr').textContent=lang!=='tr'?L.sendErr:error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
+  if(error){btn.disabled=false;$('#gerr').textContent=lang!=='tr'?T[lang].sendErr:error.message.includes('too_many')?'Çok fazla sipariş gönderildi, biraz sonra tekrar dene.':'Sipariş gönderilemedi, tekrar dene.';return}
   sentId=data;gorder=null;try{sessionStorage.setItem('avlu-sent-'+code,data)}catch(_){}await pollOrder();clearInterval(gpoll);gpoll=setInterval(()=>{if(sentId&&view.startsWith('misafir-'))pollOrder()},8000)}
  cart={};drawGuest();scrollTo(0,0)}
 
@@ -1525,19 +1587,7 @@ function checkOut(id){const r=S.res.find(x=>x.id===id),out=r.out>TODAY?(TODAY>r.
    r.status='cikti';r.out=out;r.stay_price=sp;const rm=roomOf(r.room);rm.clean=false;
    const [a,c]=await Promise.all([persist('res',r),persist('room',rm)]);
    if(a&&c){const left=balance(r);toast(left>0?`Çıkış yapıldı. Kalan bakiye: ${money(left)}`:`Oda ${r.room} temizliğe düştü`)}})()})}
-function itemForm(m){const isNew=!m;m=m||{cat:S.menu[0]?.cat||'Kahvaltı',name:'',en:'',price:0};const cats=[...new Set(S.menu.map(x=>x.cat))];
- openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
- <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
- <label class="f full"><span>İngilizce adı</span><input class="txt" name="en" value="${esc(m.en)}"></label>
- <label class="f"><span>Almanca adı</span><input class="txt" name="de" lang="de" value="${esc(m.i18n?.de||'')}"></label>
- <label class="f"><span>Rusça adı</span><input class="txt" name="ru" lang="ru" value="${esc(m.i18n?.ru||'')}"></label>
- <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
- <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div><p class="err" id="ferr"></p>
- <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
- (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);removeRow('item',m.id);return}
-  const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
-  const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),i18n:{...(v.de.trim()?{de:v.de.trim()}:{}),...(v.ru.trim()?{ru:v.ru.trim()}:{})},cat:v.cat.trim(),price:+v.price||0};
-  let obj;if(isNew){obj={id:uid(),on:true,sort:S.menu.length+1,...d};S.menu.push(obj)}else obj=Object.assign(S.menu.find(x=>x.id===m.id),d);persist('item',obj,isNew).then(ok=>ok&&toast('Menü güncellendi'))})}
+function itemForm(m){itemForm2(m)}
 function roomForm(r){const isNew=!r;r=r||{no:'',type:'',price:2500};
  openDlg(`<h2>${isNew?'Oda ekle':'Oda '+esc(r.no)}</h2><div class="fgrid">
  <label class="f"><span>Oda no</span><input class="txt" name="no" value="${esc(r.no)}" ${isNew?'':'readonly'}></label>
@@ -1572,7 +1622,7 @@ document.addEventListener('click',e=>{
   else{let r=null;if(o.status==='teslim'&&o.src.startsWith('oda-')&&!o.billed){r=inHouse(o.src.slice(4));if(r){o.items.forEach(i=>r.extras.push({name:iname(i),q:i.q,price:i.price??item(i.id)?.price??0}));o.billed=true}}
   persist('order',o).then(ok=>{if(ok&&r)toast('Tutar oda hesabına yazıldı')})}}
  else if(d.lang){lang=d.lang;document.documentElement.lang=lang;view==='rezervasyon'?vBooking():drawGuest()}
- else if(d.inc){cart[d.inc]=(cart[d.inc]||0)+1;keepScroll(drawGuest)}
+ else if(d.inc){cart[d.inc]=Math.min(20,(cart[d.inc]||0)+1);keepScroll(drawGuest)}
  else if(d.dec){cart[d.dec]--;if(cart[d.dec]<=0)delete cart[d.dec];keepScroll(drawGuest)}
  else if(d.jump){e.preventDefault();$('#'+d.jump).scrollIntoView({behavior:reduced?'auto':'smooth'})}
  else if('send' in d)sendOrder(t);
@@ -1854,6 +1904,14 @@ const tn=m=>lang==='tr'?m.name:lang==='en'?(m.en||m.name):(m.i18n?.[lang]||m.en|
 const tc=c=>lang==='tr'?c:(CAT18[lang]?.[c]||catEn[c]||c);
 const DEMO18={'Serpme kahvaltı (kişi)':['Türkisches Frühstück (pro Person)','Турецкий завтрак (на человека)'],'Menemen':['Menemen (Rührei mit Tomaten)','Менемен (яичница с томатами)'],'Sahanda sucuklu yumurta':['Spiegeleier mit Sucuk','Яичница с суджуком'],'Çay':['Türkischer Tee','Турецкий чай'],'Türk kahvesi':['Türkischer Kaffee','Турецкий кофе'],'Filtre kahve':['Filterkaffee','Фильтр-кофе'],'Taze sıkma portakal':['Frisch gepresster Orangensaft','Свежевыжатый апельсиновый сок'],'Ayran':['Ayran (Joghurtgetränk)','Айран'],'Su 0,5 L':['Wasser 0,5 l','Вода 0,5 л'],'Peynirli gözleme':['Gözleme mit Käse','Гёзлеме с сыром'],'Meyve tabağı':['Obstteller','Фруктовая тарелка'],'Izgara levrek':['Gegrillter Wolfsbarsch','Сибас на гриле'],'Mevsim salata':['Salat der Saison','Сезонный салат'],'Ev yapımı baklava':['Hausgemachte Baklava','Домашняя пахлава']};
 if(!CLOUD)S.menu.forEach(m=>{if(!m.i18n&&DEMO18[m.name])m.i18n={de:DEMO18[m.name][0],ru:DEMO18[m.name][1]}});
+const DEMOX={'Serpme kahvaltı (kişi)':{allergens:['gluten','sut','yumurta'],diet:['vejetaryen'],descr:{tr:'Ezine peyniri, zeytin, bal-kaymak, domates, salatalık, sıcak pişi',en:'White cheese, olives, honey and clotted cream, tomatoes, fresh pişi bread'}},
+ 'Menemen':{allergens:['yumurta'],diet:['vejetaryen'],opts:[{n:'Ekstra',en:'Extras',multi:true,ch:[{n:'Sucuk',en:'Sucuk',p:40},{n:'Kaşar',en:'Kashar cheese',p:30}]}]},
+ 'Türk kahvesi':{opts:[{n:'Şeker',en:'Sugar',req:true,ch:[{n:'Sade',en:'No sugar',p:0},{n:'Az şekerli',en:'Little sugar',p:0},{n:'Orta',en:'Medium',p:0},{n:'Şekerli',en:'Sweet',p:0}]},{n:'Yanında',en:'On the side',multi:true,ch:[{n:'Lokum',en:'Turkish delight',p:20}]}]},
+ 'Çay':{opts:[{n:'Bardak',en:'Glass',req:true,ch:[{n:'İnce belli',en:'Tulip glass',p:0},{n:'Fincan (duble)',en:'Large cup',p:25}]}]},
+ 'Peynirli gözleme':{allergens:['gluten','sut'],diet:['vejetaryen']},
+ 'Izgara levrek':{allergens:['balik'],descr:{tr:'Günlük levrek, roka ve közlenmiş sebze ile',en:'Daily sea bass with rocket and grilled vegetables'},opts:[{n:'Garnitür',en:'Side',req:true,ch:[{n:'Közlenmiş sebze',en:'Grilled vegetables',p:0},{n:'Patates kızartması',en:'French fries',p:0}]}]},
+ 'Mevsim salata':{diet:['vegan','glutensiz']},'Ev yapımı baklava':{allergens:['gluten','sut','kuruyemis'],opts:[{n:'Porsiyon',en:'Portion',req:true,ch:[{n:'Tam',en:'Full',p:0},{n:'Yarım',en:'Half',p:-100}]}]}};
+if(!CLOUD)S.menu.forEach(m=>{const x=DEMOX[m.name];if(x&&!m.opts&&!m.allergens)Object.assign(m,{opts:[],allergens:[],diet:[],descr:{}},x)});
 
 /* ---- v10 tıklamaları ---- */
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;const d=t.dataset;
@@ -1872,10 +1930,110 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,input')
  else if(d.guest)guestDlg(d.guest);
  else if(d.im){invMonth=addMonth(invMonth,+d.im);vInvoices()}
  else if(d.invcsv)invCSV(d.invcsv);
+ else if(d.calnav!==undefined){calOff=+d.calnav===0?0:calOff+ +d.calnav;vCal()}
  else if(d.bksel!==undefined){bk.sel=+d.bksel<0?null:+d.bksel;vBooking();requestAnimationFrame(()=>$('#bkreq')?.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'}))}
 });
+document.addEventListener('change',e=>{if(e.target.id==='caltype'){calType=e.target.value;vCal()}else if(e.target.id==='calfloor'){calFloor=e.target.value;vCal()}});
 document.addEventListener('change',e=>{if(e.target.id==='autoprint'){try{localStorage.setItem('avlu-autoprint',e.target.checked?'1':'0')}catch(_){}toast(e.target.checked?'Yeni siparişler bu cihazda yazdırılacak':'Otomatik fiş kapalı')}});
 
+/* ================= v11: ürün seçenekleri · fotoğraf · açıklama · alerjen ================= */
+const ALG={gluten:['Gluten','Gluten','Gluten','Глютен'],kabuklu:['Kabuklu deniz ürünü','Crustaceans','Krebstiere','Ракообразные'],yumurta:['Yumurta','Egg','Ei','Яйца'],balik:['Balık','Fish','Fisch','Рыба'],yerfistigi:['Yer fıstığı','Peanuts','Erdnüsse','Арахис'],soya:['Soya','Soy','Soja','Соя'],sut:['Süt','Milk','Milch','Молоко'],kuruyemis:['Sert kabuklu yemiş','Tree nuts','Schalenfrüchte','Орехи'],kereviz:['Kereviz','Celery','Sellerie','Сельдерей'],hardal:['Hardal','Mustard','Senf','Горчица'],susam:['Susam','Sesame','Sesam','Кунжут'],sulfit:['Sülfit','Sulphites','Sulfite','Сульфиты'],acibakla:['Acı bakla','Lupin','Lupinen','Люпин'],yumusakca:['Yumuşakça','Molluscs','Weichtiere','Моллюски']};
+const DIET={vegan:['Vegan','Vegan','Vegan','Веган'],vejetaryen:['Vejetaryen','Vegetarian','Vegetarisch','Вегетарианское'],glutensiz:['Glutensiz','Gluten-free','Glutenfrei','Без глютена'],aci:['Acı','Spicy','Scharf','Острое']};
+const LI=()=>Math.max(0,LANGS.indexOf(lang));
+const algName=a=>ALG[a]?.[LI()]||a, dietName=a=>DIET[a]?.[LI()]||a;
+const tg=x=>lang==='tr'?x.n:(x.en||x.n);
+// sipariş satırı: ad sunucuda seçeneklerle birlikte yazılır ("Türk kahvesi (Orta)"); DE/RU'da ürün çevirisi + İngilizce seçenekler
+const tnOrder=(i,m)=>{if(lang==='tr')return i.name;const en=i.en||i.name;if(lang==='en'||!m?.i18n?.[lang])return en;const sfx=(en.match(/ \(.*\)$/)||[''])[0];return m.i18n[lang]+sfx};
+const tdesc=m=>(m.descr&&(m.descr[lang]||(lang!=='tr'&&m.descr.en)||m.descr.tr))||'';
+Object.assign(T.tr,{contains:'İçerir',alg:'Alerjen filtresi',algHint:'İçermesini istemediklerini seç; o ürünler işaretlenir.',cartT:'Sepetiniz',add:'Sepete ekle',required:'seçin',choose:'Seç',back:'Vazgeç',allergens:'Alerjenler',reqErr:'Lütfen zorunlu seçimi yapın.'});
+Object.assign(T.en,{contains:'Contains',alg:'Allergen filter',algHint:'Pick what you want to avoid; those dishes are flagged.',cartT:'Your order',add:'Add to order',required:'required',choose:'Choose',back:'Cancel',allergens:'Allergens',reqErr:'Please make the required choice.'});
+Object.assign(T.de,{contains:'Enthält',alg:'Allergenfilter',algHint:'Wählen Sie, was Sie meiden möchten; diese Gerichte werden markiert.',cartT:'Ihre Bestellung',add:'Hinzufügen',required:'Pflicht',choose:'Wählen',back:'Abbrechen',allergens:'Allergene',reqErr:'Bitte treffen Sie die Pflichtauswahl.'});
+Object.assign(T.ru,{contains:'Содержит',alg:'Фильтр аллергенов',algHint:'Отметьте то, чего хотите избежать; такие блюда будут помечены.',cartT:'Ваш заказ',add:'Добавить',required:'обязательно',choose:'Выбрать',back:'Отмена',allergens:'Аллергены',reqErr:'Пожалуйста, сделайте обязательный выбор.'});
+let algSel=new Set((()=>{try{return JSON.parse(sessionStorage.getItem('avlu-alg')||'[]')}catch(_){return []}})()),algOpen=false;
+function lineOf(k,ctx){const [id,os]=k.split('~'),m=(ctx||gctx.data)?.items.find(x=>x.id===id);if(!m)return null;
+ const o=os?os.split(',').map(p=>p.split('.').map(Number)):[];let ex=0;const lbl=[],lblEn=[],lblL=[];
+ for(const [g,c] of o){const ch=m.opts?.[g]?.ch?.[c];if(!ch)return null;ex+=+ch.p||0;lbl.push(ch.n);lblEn.push(ch.en||ch.n);lblL.push(tg(ch))}
+ return {m,o,unit:Math.max(0,m.price+ex),lbl,lblEn,lblL}}
+const tagLine=m=>{const d=(m.diet||[]).map(x=>`<span class="dt dt-${x}">${esc(dietName(x))}</span>`).join(''),a=(m.allergens||[]).length?`<span class="al">${T[lang].allergens}: ${m.allergens.map(algName).join(', ')}</span>`:'';return d||a?`<div class="gtags">${d}${a}</div>`:''};
+function gItem(m){const L=T[lang],hasO=m.opts?.length,n=hasO?Object.entries(cart).filter(([k])=>k.split('~')[0]===m.id).reduce((t,[,q])=>t+q,0):(cart[m.id]||0);
+ const bad=(m.allergens||[]).filter(a=>algSel.has(a)),d=tdesc(m);
+ return `<div class="gitem${m.photo?' ph':''}${bad.length?' warn':''}">${m.photo?`<button class="gph" type="button" data-gopt="${esc(m.id)}" aria-label="${esc(tn(m))}"><img src="${esc(m.photo)}" alt="" loading="lazy"></button>`:''}
+ <div class="gtx"><b>${esc(tn(m))}</b>${d?`<p class="gd">${esc(d)}</p>`:''}${tagLine(m)}${bad.length?`<p class="galg">${L.contains}: ${bad.map(algName).join(', ')}</p>`:''}<span class="num">${money(m.price)}${hasO&&m.opts.some(g=>g.ch.some(c=>+c.p>0))?'+':''}</span></div>
+ <div class="qty">${hasO?`${n?`<output>${n}</output>`:''}<button class="add" data-gopt="${esc(m.id)}" aria-label="${L.choose}: ${esc(tn(m))}">+</button>`
+  :`${n?`<button data-dec="${esc(m.id)}" aria-label="−">−</button><output>${n}</output>`:''}<button class="add" data-inc="${esc(m.id)}" aria-label="+ ${esc(tn(m))}">+</button>`}</div></div>`}
+function cartList(ctx){const L=T[lang],es=Object.entries(cart).map(([k,q])=>[k,q,lineOf(k,ctx)]).filter(x=>x[2]);if(!es.length)return '';
+ return `<section class="gcart"><h2 class="mono">${L.cartT}</h2>${es.map(([k,q,l])=>`<div class="gline"><span>${esc(tn(l.m))}${l.lblL.length?`<small>${esc(l.lblL.join(', '))}</small>`:''}</span><span class="num">${money(l.unit*q)}</span><span class="qty"><button data-dec="${esc(k)}" aria-label="−">−</button><output>${q}</output><button class="add" data-inc="${esc(k)}" aria-label="+">+</button></span></div>`).join('')}</section>`}
+function algBar(ctx){const L=T[lang],have=Object.keys(ALG).filter(a=>ctx.items.some(m=>(m.allergens||[]).includes(a)));if(!have.length)return '';
+ return `<div class="algbar"><button class="linkbtn" type="button" data-algf aria-expanded="${algOpen}">${L.alg}${algSel.size?` · ${algSel.size}`:''}</button>${algOpen?`<div class="algp"><p class="sample">${L.algHint}</p>${have.map(a=>`<button class="chipb" type="button" data-algt="${a}" aria-pressed="${algSel.has(a)}">${esc(algName(a))}</button>`).join('')}</div>`:''}</div>`}
+function optSheet(id){const ctx=gctx.data,m=ctx?.items.find(x=>x.id===id),L=T[lang];if(!m)return;let q=1;
+ openDlg(`<div class="sheet">${m.photo?`<img class="sheetimg" src="${esc(m.photo)}" alt="">`:''}<h2>${esc(tn(m))}</h2>${tdesc(m)?`<p class="gd">${esc(tdesc(m))}</p>`:''}${tagLine(m)}
+ ${(m.opts||[]).map((g,gi)=>`<fieldset class="og"><legend>${esc(tg(g))}${g.req?` <span class="req">${L.required}</span>`:''}</legend>${g.ch.map((c,ci)=>`<label class="chk"><input type="${g.multi?'checkbox':'radio'}" name="g${gi}" value="${ci}"${!g.multi&&g.req&&ci===0?' checked':''}> <span class="cn">${esc(tg(c))}</span>${+c.p?`<span class="num">${c.p>0?'+':'−'}${money(Math.abs(c.p))}</span>`:''}</label>`).join('')}</fieldset>`).join('')}
+ <div class="sheetq qty"><button type="button" data-sq="-1" aria-label="−">−</button><output id="sq">1</output><button type="button" class="add" data-sq="1" aria-label="+">+</button></div>
+ <p class="err" id="ferr"></p><div class="acts"><button class="pill" value="cancel">${L.back}</button><button class="pill pri" value="ok" id="sheetok">${L.add}</button></div></div>`,
+ f=>{const o=[];for(const [gi,g] of (m.opts||[]).entries()){const ch=$$(`[name=g${gi}]:checked`,f).map(x=>[gi,+x.value]);if(g.req&&!ch.length){$('#ferr').textContent=L.reqErr;return false}o.push(...ch)}
+  const k=m.id+(o.length?'~'+o.map(x=>x.join('.')).join(','):'');cart[k]=Math.min(20,(cart[k]||0)+q);keepScroll(drawGuest)});
+ const f=$('form',dlg),upd=()=>{const o=(m.opts||[]).flatMap((g,gi)=>$$(`[name=g${gi}]:checked`,f).map(x=>[gi,+x.value]));const ex=o.reduce((t,[g,c])=>t+(+m.opts[g].ch[c].p||0),0);$('#sq').textContent=q;$('#sheetok').textContent=`${L.add} · ${money(Math.max(0,m.price+ex)*q)}`};
+ f.addEventListener('input',upd);f.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){q=Math.min(20,Math.max(1,q+ +b.dataset.sq));upd()}});upd()}
+
+/* ---- panel: ürün formu ---- */
+const LN={tr:'Türkçe',en:'İngilizce',de:'Almanca',ru:'Rusça'};
+let itemPhoto='',photoBusy=false;
+const ogRow=g=>`<div class="ogrp"><div class="fgrid"><label class="f"><span>Grup adı</span><input class="txt" name="ogn" value="${esc(g.n||'')}" placeholder="Porsiyon"></label><label class="f"><span>İngilizce</span><input class="txt" name="ogen" value="${esc(g.en||'')}" placeholder="Portion"></label></div>
+ <div class="ogf"><label class="chk sm"><input type="checkbox" name="ogreq" ${g.req?'checked':''}> Zorunlu</label><label class="chk sm"><input type="checkbox" name="ogmulti" ${g.multi?'checked':''}> Birden çok seçilebilir</label><button class="linkbtn" type="button" data-delog>Grubu sil</button></div>
+ <label class="f"><span>Seçenekler: her satıra bir tane, "Ad | İngilizce | fiyat farkı"</span><textarea class="txt" name="ogch" rows="3" placeholder="Tam | Full&#10;Yarım | Half | -60&#10;Duble | Double | +80">${esc((g.ch||[]).map(c=>[c.n,c.en||'',c.p?(c.p>0?'+':'')+c.p:''].join(' | ').replace(/( \| )+$/,'')).join('\n'))}</textarea></label></div>`;
+function parseCh(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).slice(0,20).map(l=>{const ps=l.split('|').map(x=>x.trim());const c={n:ps[0].slice(0,60),en:'',p:0};
+ ps.slice(1).forEach(x=>{if(/^[+-]?\s*\d+([.,]\d+)?$/.test(x))c.p=num(x.replace(/\s/g,''));else if(x)c.en=x.slice(0,60)});return c}).filter(c=>c.n)}
+function itemForm2(m){const isNew=!m;m=m?{...m}:{id:uid(),cat:S.menu[0]?.cat||'Kahvaltı',name:'',en:'',price:0,i18n:{},opts:[],photo:'',descr:{},allergens:[],diet:[]};
+ m.opts=m.opts||[];m.allergens=m.allergens||[];m.diet=m.diet||[];m.descr=m.descr||{};itemPhoto=m.photo||'';const cats=[...new Set(S.menu.map(x=>x.cat))];
+ openDlg(`<h2>${isNew?'Yeni ürün':'Ürünü düzenle'}</h2><div class="fgrid">
+ <label class="f full"><span>Ürün adı (TR)</span><input class="txt" name="name" value="${esc(m.name)}"></label>
+ <label class="f full"><span>İngilizce adı</span><input class="txt" name="en" value="${esc(m.en)}"></label>
+ <label class="f"><span>Almanca adı</span><input class="txt" name="de" lang="de" value="${esc(m.i18n?.de||'')}"></label>
+ <label class="f"><span>Rusça adı</span><input class="txt" name="ru" lang="ru" value="${esc(m.i18n?.ru||'')}"></label>
+ <label class="f"><span>Kategori</span><input class="txt" name="cat" list="catl" value="${esc(m.cat)}"><datalist id="catl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <label class="f"><span>Fiyat (₺)</span><input class="txt" name="price" type="number" min="0" step="5" value="${m.price}"></label></div>
+ <div class="fsec phrow"><div class="phbox" id="phbox">${itemPhoto?`<img src="${esc(itemPhoto)}" alt="">`:'<span>Fotoğraf yok</span>'}</div><div><label class="pill sm">Fotoğraf seç<input type="file" accept="image/*" id="phin" hidden></label> <button class="linkbtn" type="button" data-phdel ${itemPhoto?'':'hidden'}>Kaldır</button><p class="sample" id="phmsg">Telefonla çekilmiş fotoğraf yeter; otomatik küçültülür.</p></div></div>
+ <details class="fsec"${Object.values(m.descr).some(Boolean)?' open':''}><summary>Kısa açıklama <span class="sample">misafir menüsünde ürün adının altında</span></summary><div class="fgrid">${Object.keys(LN).map(l=>`<label class="f full"><span>${LN[l]}</span><input class="txt" name="d_${l}" lang="${l}" maxlength="160" value="${esc(m.descr[l]||'')}"></label>`).join('')}</div></details>
+ <details class="fsec"${m.allergens.length||m.diet.length?' open':''}><summary>Alerjen ve etiketler <span class="sample">${m.allergens.length?m.allergens.length+' alerjen':'yok'}</span></summary><div class="algg">${Object.keys(ALG).map(a=>`<label class="chk sm"><input type="checkbox" name="al_${a}" ${m.allergens.includes(a)?'checked':''}> ${ALG[a][0]}</label>`).join('')}</div>
+ <div class="algg" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">${Object.keys(DIET).map(a=>`<label class="chk sm"><input type="checkbox" name="dt_${a}" ${m.diet.includes(a)?'checked':''}> ${DIET[a][0]}</label>`).join('')}</div></details>
+ <details class="fsec"${m.opts.length?' open':''}><summary>Seçenekler <span class="sample">porsiyon, şeker, pişme, ekstra</span></summary><div id="ogs">${m.opts.map(ogRow).join('')}</div><button class="pill sm" type="button" data-addog>Seçenek grubu ekle</button></details>
+ <p class="err" id="ferr"></p>
+ <div class="acts">${isNew?'':'<button class="pill ghost" value="del" style="margin-right:auto">Sil</button>'}<button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Kaydet</button></div>`,
+ (f,act)=>{if(act==='del'){S.menu=S.menu.filter(x=>x.id!==m.id);removeRow('item',m.id);return}
+  if(photoBusy){$('#ferr').textContent='Fotoğraf yükleniyor, birkaç saniye bekle.';return false}
+  const v=Object.fromEntries(new FormData(f));if(!v.name.trim()||!v.cat.trim()){$('#ferr').textContent='Ad ve kategori gerekli.';return false}
+  const opts=[];for(const row of $$('.ogrp',f)){const n=$('[name=ogn]',row).value.trim(),ch=parseCh($('[name=ogch]',row).value);if(!n&&!ch.length)continue;
+   if(!n||!ch.length){$('#ferr').textContent='Her seçenek grubunun bir adı ve en az bir seçeneği olmalı.';return false}
+   opts.push({n:n.slice(0,60),en:$('[name=ogen]',row).value.trim().slice(0,60),req:$('[name=ogreq]',row).checked,multi:$('[name=ogmulti]',row).checked,ch})}
+  if(opts.length>8){$('#ferr').textContent='En çok 8 seçenek grubu olabilir.';return false}
+  const descr={};Object.keys(LN).forEach(l=>{if(v['d_'+l]?.trim())descr[l]=v['d_'+l].trim()});
+  const d={name:v.name.trim(),en:v.en.trim()||v.name.trim(),i18n:{...(v.de.trim()?{de:v.de.trim()}:{}),...(v.ru.trim()?{ru:v.ru.trim()}:{})},cat:v.cat.trim(),price:+v.price||0,
+   opts,descr,photo:itemPhoto,allergens:Object.keys(ALG).filter(a=>v['al_'+a]),diet:Object.keys(DIET).filter(a=>v['dt_'+a])};
+  const old=isNew?'':(S.menu.find(x=>x.id===m.id)?.photo||'');
+  let obj;if(isNew){obj={id:m.id,on:true,sort:S.menu.length+1,...d};S.menu.push(obj)}else obj=Object.assign(S.menu.find(x=>x.id===m.id),d);
+  persist('item',obj,isNew).then(ok=>{if(!ok)return;toast('Menü güncellendi');if(CLOUD&&old&&old!==obj.photo)dropPhoto(old)})});
+ $('form',dlg).dataset.item=m.id}
+const bucketPath=url=>{const i=url.indexOf('/object/public/menu/');return i<0?'':decodeURIComponent(url.slice(i+20))};
+function dropPhoto(url){const p=bucketPath(url);if(p)sb.storage.from('menu').remove([p]).catch(()=>{})}
+async function resizeImg(file,max,q){const bmp=await createImageBitmap(file),k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+ c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const w=await new Promise(r=>c.toBlob(r,'image/webp',q));return w&&w.type==='image/webp'?w:await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function onPhoto(file,id){const msg=$('#phmsg'),box=$('#phbox');if(!file)return;if(!/^image\//.test(file.type)){msg.textContent='Bu dosya bir resim değil.';return}
+ photoBusy=true;msg.textContent='Hazırlanıyor…';
+ try{if(!CLOUD){const b=await resizeImg(file,480,.72);itemPhoto=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+  else{const b=await resizeImg(file,900,.82),path=`${id}-${Date.now()}.${b.type==='image/webp'?'webp':'jpg'}`;msg.textContent='Yükleniyor…';
+   const {error}=await sb.storage.from('menu').upload(path,b,{contentType:b.type,upsert:true});if(error)throw error;itemPhoto=sb.storage.from('menu').getPublicUrl(path).data.publicUrl}
+  box.innerHTML=`<img src="${esc(itemPhoto)}" alt="">`;$('[data-phdel]').hidden=false;msg.textContent='Hazır. Kaydet\'e basınca menüde görünür.'}
+ catch(e){msg.textContent='Fotoğraf yüklenemedi: '+(e.message||e)}finally{photoBusy=false}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.gopt){optSheet(d.gopt)}
+ else if('algf' in d){algOpen=!algOpen;keepScroll(drawGuest)}
+ else if(d.algt){algSel.has(d.algt)?algSel.delete(d.algt):algSel.add(d.algt);try{sessionStorage.setItem('avlu-alg',JSON.stringify([...algSel]))}catch(_){}keepScroll(drawGuest)}
+ else if('addog' in d){$('#ogs').insertAdjacentHTML('beforeend',ogRow({ch:[]}));$('#ogs .ogrp:last-child [name=ogn]').focus()}
+ else if('delog' in d)t.closest('.ogrp').remove();
+ else if('phdel' in d){itemPhoto='';$('#phbox').innerHTML='<span>Fotoğraf yok</span>';t.hidden=true}});
+document.addEventListener('change',e=>{if(e.target.id==='phin')onPhoto(e.target.files[0],$('#dlg form')?.dataset.item||uid())});
 function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y)}
 document.addEventListener('change',e=>{const t=e.target,id=t.dataset?.toggle;
  if(id){const m=item(id);m.on=t.checked;persist('item',m)}

@@ -1,6 +1,6 @@
-# Avlu · Pansiyon yönetimi + QR menü
+# Avlu · Pansiyon ve otel yönetimi + QR menü
 
-Küçük pansiyonlar için tarayıcıda çalışan ön büro ve QR sipariş uygulaması. Veriler Supabase'de.
+Pansiyonlar ve oteller (1–150 oda) için tarayıcıda çalışan ön büro ve QR sipariş uygulaması. Veriler Supabase'de.
 
 - **Tanıtım:** https://dogankku.github.io/avlu/
 - **Demo (sunucusuz, tarayıcıda):** https://dogankku.github.io/avlu/?demo
@@ -12,12 +12,12 @@ Küçük pansiyonlar için tarayıcıda çalışan ön büro ve QR sipariş uygu
 |---|---|
 | `#giris` | Tanıtım sayfası, kaydırınca çizilen "misafirin yolu" |
 | `#panel` | Bugün: doluluk, giriş/çıkış, temizlik, açık siparişler |
-| `#takvim` | 14 günlük oda × gün takvimi, boş hücreden rezervasyon, çubuğu sürükleyip başka oda / tarihe taşıma |
+| `#takvim` | 14 günlük oda × gün takvimi, haftalık ileri/geri, oda tipi ve kat filtresi, günlük doluluk satırı, boş hücreden rezervasyon, çubuğu sürükleyip başka oda / tarihe taşıma |
 | `#odalar` | Oda durumu (dolu / boş / temizlik), fiyat |
 | `#rezervasyonlar` | Liste, arama, online talepleri onaylama, check-in (KBS bilgileri, refakatçiler), check-out (hesap), fatura bilgisi, WhatsApp mesajları |
 | `#misafirler` | Misafir geçmişi: tekrar gelenler, harcama, VIP, not, yaklaşan doğum günleri |
 | `#kbs` | KBS'ye bildirilecek giriş ve çıkışlar (her kişi ayrı), CSV / yazdır, "bildirildi" işareti |
-| `#menu-qr` | Menü yönetimi (TR/EN/DE/RU), her oda ve masa için QR kodu |
+| `#menu-qr` | Menü yönetimi (TR/EN/DE/RU): fotoğraf, kısa açıklama, 14 alerjen ve diyet etiketleri, seçenek grupları (porsiyon, şeker, ekstra; fiyat farklı, zorunlu/çoklu); her oda ve masa için QR kodu |
 | `#siparisler` | Mutfak panosu: yeni → hazırlanıyor → teslim; 80 mm mutfak fişi, isteğe bağlı otomatik yazdırma |
 | `#masalar` | Masa adisyonları: açık hesaplar, ödeme al (nakit/kart), eşit ya da kalem kalem böl, ikram, kapat, yazdır; garson çağrıları |
 | `#fiyatlar` | Sezon / hafta sonu / oda bazlı fiyat kuralları, 14 günlük fiyat önizlemesi (yönetici) |
@@ -84,10 +84,10 @@ Maliyet kabaca: Pro plan ayda 25 $ (organizasyon başına) + her proje için yak
 | Plan | Aylık | Yıllık (2 ay bedava) | Kimin için | Açılan ekranlar |
 |---|---|---|---|---|
 | Menü | 890 ₺ | 8.900 ₺ | Kafe, restoran, plaj barı | Menü ve QR (yalnız masalar), Siparişler, Masalar, Ayarlar; 3 personel |
-| Pansiyon | 1.790 ₺ | 17.900 ₺ | 20 odaya kadar | + Bugün, Takvim, Odalar, Rezervasyonlar, Fiyatlar, Raporlar, oda QR'ı; 8 personel |
-| Pro | 2.790 ₺ | 27.900 ₺ | 40 odaya kadar | + Booking.com/Airbnb senkronu, QR'dan online ödeme; sınırsız personel, öncelikli destek |
+| Pansiyon | 1.790 ₺ | 17.900 ₺ | 30 odaya kadar pansiyon, butik otel | + Bugün, Takvim, Odalar, Rezervasyonlar, Fiyatlar, Raporlar, oda QR'ı; 8 personel |
+| Pro | 2.790 ₺ + 40 odanın üstünde oda başı 35 ₺/ay | 27.900 ₺ + aynı ek | Otel, tatil köyü, 150 odaya kadar (daha büyüğü teklifle) | + Booking.com/Airbnb senkronu, QR'dan online ödeme; sınırsız personel, öncelikli destek |
 
-Kurulum 2.500 ₺ (yıllıkta ücretsiz), 14 gün deneme, fiyatlara KDV dahil değil. Fiyatlar 2026 sonu Türkiye pazarına göre (QR menü abonelikleri ayda yaklaşık 300–1.500 ₺; pansiyon programları ayda 10–15 $ / oda bandında) ve müşteri başına ~10 $/ay Supabase maliyeti düşülerek konuldu; değiştirmek için `src/app.html` içindeki `#fiyat` bölümü.
+Örnek: 120 odalı otel Pro'da ayda 2.790 + 80 × 35 = 5.590 ₺. Kurulum 2.500 ₺ (yıllıkta ücretsiz), 14 gün deneme, fiyatlara KDV dahil değil. Fiyatlar 2026 sonu Türkiye pazarına göre (QR menü abonelikleri ayda yaklaşık 300–1.500 ₺; pansiyon programları ayda 10–15 $ / oda bandında) ve müşteri başına ~10 $/ay Supabase maliyeti düşülerek konuldu; değiştirmek için `src/app.html` içindeki `#fiyat` bölümü.
 
 Plan, `config.js`'teki `plan` alanıyla müşteri başına seçilir. Kapalı ekranlar yöneticiye kilitli görünür ("Pansiyon" / "Pro" etiketi) ve yükseltme kartı gösterir; mutfak ve resepsiyon rolleri hiç görmez. Kısıt tarayıcı tarafındadır: veritabanı kurulumu her planda aynıdır, bu yüzden yükseltme yalnızca `plan` değerini değiştirip push etmektir. Oda ve personel sayısı sınırı yazılımda zorlanmaz, sözleşmede yer alır.
 
@@ -100,6 +100,12 @@ Demo: `?demo&plan=menu`, `?demo&plan=pansiyon`, `?demo&plan=pro` ya da paneldeki
 3. iyzico: test modunda sandbox anahtarları kullanılır (sandbox-merchant.iyzipay.com).
 4. Bir masa QR'ından küçük bir sipariş verip sağlayıcının test kartıyla öde; panelde "Kartla ödendi" etiketini gör.
 5. Ancak bundan sonra test modunu kapat.
+
+## Menü: seçenekler, fotoğraf, alerjen
+
+- **Seçenek grupları:** Ürün düzenle → Seçenekler. Her satıra bir seçenek: `Yarım | Half | -60` (ad, İngilizce ad, fiyat farkı). Grup "zorunlu" ya da "birden çok seçilebilir" olabilir. Fiyat ve sipariş adı ("Türk kahvesi (Orta)") sunucuda hesaplanır; misafir fiyatı değiştiremez.
+- **Fotoğraf:** Ürün düzenle → Fotoğraf seç. Tarayıcıda 900 px'e küçültülüp Supabase Storage'daki herkese açık `menu` klasörüne yüklenir (yalnız yönetici ve mutfak yükleyebilir, dosya en çok 1 MB).
+- **Alerjen:** AB'nin 14 alerjeni ve vegan / vejetaryen / glutensiz / acı etiketleri. Misafir "Alerjen filtresi"nden kaçındığı alerjenleri seçer, o ürünler işaretlenir.
 
 ## KVKK, KBS ve fatura
 
@@ -121,9 +127,8 @@ Panel tarayıcıda "Ana ekrana ekle" ile uygulama gibi kurulur; açılınca en s
 
 - e-Arşiv faturası ve KBS bildirimi doğrudan gönderilmez; Avlu listeyi hazırlar, gönderim entegratör / KBS ekranından yapılır.
 - Misafirler ekranındaki eşleştirme telefon numarasının son 10 hanesine (telefon yoksa ada) göre yapılır.
-- Ürün seçenekleri (porsiyon, şekerli/şekersiz) ve menü fotoğrafları henüz yok.
 - iCal senkronu anlık değildir: Avlu 15 dakikada bir, kanallar kendi aralıklarıyla okur. Fiyat ve müsaitlik aktarımı (gerçek kanal yöneticisi API'si) yoktur; kanaldan gelen kayıtlarda misafir adı genelde bulunmaz.
-- Tek pansiyon içindir; birden çok işletme (abonelik) için tablolara `hotel_id` eklenmesi gerekir.
+- Her kurulum tek tesis içindir (150 odaya kadar denendi); birden çok tesisi tek panelde yönetmek için tablolara `hotel_id` eklenmesi gerekir.
 - Online ödemede iade/iptal panelden yapılmaz; sağlayıcının kendi panelinden yapılır.
 - iyzico alıcı bilgileri (T.C. kimlik no vb.) misafirden istenmez, yer tutucu değerlerle gönderilir.
 - Odadan gelen sipariş, odada o an "İçeride" görünen rezervasyonun hesabına yazılır.
