@@ -468,6 +468,7 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 .ogrp{padding:12px 0;border-bottom:1px dashed var(--line)}
 .ogf{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0}
 @media (max-width:600px){.gitem.ph{grid-template-columns:64px minmax(0,1fr) auto}.gph{width:64px;height:64px}.sheet .sheetimg{max-height:200px}}
+@media (max-width:600px){.ghead .seg button{padding:6px 9px;font-size:13px}.ghead .brand{font-size:20px!important;line-height:1.15}}
 /* ---------- v10 ---------- */
 .bar.talep{background:repeating-linear-gradient(135deg,var(--card) 0 6px,color-mix(in srgb,var(--accent) 14%,var(--card)) 6px 12px);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
 .calrow .bar{touch-action:none}
@@ -1912,6 +1913,9 @@ const DEMOX={'Serpme kahvaltı (kişi)':{allergens:['gluten','sut','yumurta'],di
  'Izgara levrek':{allergens:['balik'],descr:{tr:'Günlük levrek, roka ve közlenmiş sebze ile',en:'Daily sea bass with rocket and grilled vegetables'},opts:[{n:'Garnitür',en:'Side',req:true,ch:[{n:'Közlenmiş sebze',en:'Grilled vegetables',p:0},{n:'Patates kızartması',en:'French fries',p:0}]}]},
  'Mevsim salata':{diet:['vegan','glutensiz']},'Ev yapımı baklava':{allergens:['gluten','sut','kuruyemis'],opts:[{n:'Porsiyon',en:'Portion',req:true,ch:[{n:'Tam',en:'Full',p:0},{n:'Yarım',en:'Half',p:-100}]}]}};
 if(!CLOUD)S.menu.forEach(m=>{const x=DEMOX[m.name];if(x&&!m.opts&&!m.allergens)Object.assign(m,{opts:[],allergens:[],diet:[],descr:{}},x)});
+// örnek menünün çizimleri (img/menu). Gerçek işletme kendi fotoğrafını panelden yükler.
+const DEMOPH={'Serpme kahvaltı (kişi)':'kahvalti','Menemen':'menemen','Sahanda sucuklu yumurta':'sucuk','Çay':'cay','Türk kahvesi':'turkkahvesi','Filtre kahve':'filtre','Taze sıkma portakal':'portakal','Ayran':'ayran','Su 0,5 L':'su','Peynirli gözleme':'gozleme','Meyve tabağı':'meyve','Izgara levrek':'levrek','Mevsim salata':'salata','Ev yapımı baklava':'baklava'};
+if(!CLOUD)S.menu.forEach(m=>{if(!m.photo&&DEMOPH[m.name])m.photo='img/menu/'+DEMOPH[m.name]+'.webp'});
 
 /* ---- v10 tıklamaları ---- */
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;const d=t.dataset;
