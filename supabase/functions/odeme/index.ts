@@ -77,7 +77,11 @@ async function start(req: Request, body: any) {
   const [{ n }] = await sql`select count(*)::int n from public.payment_intents where order_id = ${o.id}`;
   if (n >= 10) return json({ error: 'Çok fazla ödeme denemesi. Lütfen personele haber verin.' }, 429);
 
-  const [st] = await sql`select hotel, address, phone, base from public.settings where id = 1`;
+  const [st] = await sql`select hotel, address, phone, base, currency from public.settings where id = 1`;
+  // PayTR ve iyzico'nun kabul ettiği para birimleri (işletmenin ana para birimi)
+  const CUR = String(st?.currency || 'TRY');
+  const PAYTR_CUR: Record<string, string> = { TRY: 'TL', USD: 'USD', EUR: 'EUR', GBP: 'GBP', RUB: 'RUB' };
+  if (!PAYTR_CUR[CUR]) return json({ error: `${CUR} ile online ödeme desteklenmiyor` }, 400);
   const ret = String(body.return_url ?? '');
   let retUrl: URL;
   try { retUrl = new URL(ret); } catch { return json({ error: 'Geçersiz dönüş adresi' }, 400); }
@@ -111,7 +115,7 @@ async function start(req: Request, body: any) {
   if (cfg.provider === 'paytr') {
     const basket = encodeBase64(enc.encode(JSON.stringify(items.map((i) => [i.name.slice(0, 100), fmt(i.price), i.q]))));
     const amount = String(totalC);
-    const test = cfg.test_mode ? '1' : '0', noInst = '1', maxInst = '0', cur = 'TL';
+    const test = cfg.test_mode ? '1' : '0', noInst = '1', maxInst = '0', cur = PAYTR_CUR[CUR];
     const hashStr = cfg.paytr_merchant_id + ip + oid + mail + amount + basket + noInst + maxInst + cur + test;
     const token = await hmacSha256(cfg.paytr_key, hashStr + cfg.paytr_salt, 'base64');
     const form = new URLSearchParams({
@@ -132,7 +136,7 @@ async function start(req: Request, body: any) {
   const base = cfg.test_mode ? IYZICO.test : IYZICO.live;
   const contact = ('Misafir ' + label).slice(0, 100);
   const reqBody = {
-    locale: lang, conversationId: it.id, price: iyziPrice(totalC), paidPrice: iyziPrice(totalC), currency: 'TRY',
+    locale: lang, conversationId: it.id, price: iyziPrice(totalC), paidPrice: iyziPrice(totalC), currency: CUR,
     basketId: o.id, paymentGroup: 'PRODUCT', enabledInstallments: [1],
     callbackUrl: `${SUPABASE_URL}/functions/v1/odeme?p=iyzico&i=${it.id}`,
     buyer: {

@@ -125,6 +125,15 @@ Demo: `?demo&plan=menu`, `?demo&plan=pansiyon`, `?demo&plan=pro` ya da paneldeki
 4. Bir masa QR'ından küçük bir sipariş verip sağlayıcının test kartıyla öde; panelde "Kartla ödendi" etiketini gör.
 5. Ancak bundan sonra test modunu kapat.
 
+## Diller ve para birimleri
+
+- **Ana sayfa** Türkçe, İngilizce, Almanca, Rusça ve Arapça. Ziyaretçi sağ üstteki menüden seçer; ilk girişte tarayıcı diline göre açılır (`?lang=ar` ile de seçilebilir). Arapçada sayfa sağdan sola dizilir ve Arapça yazı tipleri yüklenir. Fiyatlar ₺, $, €, £, SAR ve AED ile gösterilir; para birimi dile göre önerilir, fiyat bölümünden değiştirilir. Çeviriler `tools/ceviri_kaynak.py`'de; düzenleyip çalıştırınca `src/lang.js` yeniden yazılır.
+- **Misafir menüsü ve online rezervasyon** de beş dilde; ürünlerin Almanca, Rusça ve Arapça adları ürün düzenleme ekranından girilir. Misafirin telefon dili otomatik seçilir.
+- **Panel** Türkçedir.
+- **Ana para birimi:** Ayarlar → Para birimi ve kurlar. Varsayılan TRY; USD, EUR, GBP, SAR, AED ve RUB seçilebilir (ilk kurulumda seçilmeli, kayıtlı tutarlar çevrilmez). QR'dan kartla ödeme TRY, USD, EUR, GBP ve RUB ile çalışır (PayTR/iyzico).
+- **Dövizle tahsilat:** Kur girilen dövizler ödeme alırken (rezervasyon, çıkış, masa hesabı) seçilebilir. Misafir 50 € öderse kurla çevrilip hesaptan düşülür; alınan euro ve kur ödeme satırında ayrıca görünür. "Güncel kurları getir" günlük kurları open.er-api.com'dan çeker; kaydetmeden önce kontrol edilebilir.
+- **Misafir için yaklaşık fiyat:** Kur girilmişse misafir menüsünde ve rezervasyon sayfasında para birimi seçilir, fiyatlar "≈" ile o para biriminde gösterilir; ödeme ana para birimiyle alınır.
+
 ## Menü: seçenekler, fotoğraf, alerjen
 
 - **Seçenek grupları:** Ürün düzenle → Seçenekler. Her satıra bir seçenek: `Yarım | Half | -60` (ad, İngilizce ad, fiyat farkı). Grup "zorunlu" ya da "birden çok seçilebilir" olabilir. Fiyat ve sipariş adı ("Türk kahvesi (Orta)") sunucuda hesaplanır; misafir fiyatı değiştiremez.
