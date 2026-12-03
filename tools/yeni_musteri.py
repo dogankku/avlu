@@ -5,12 +5,14 @@ Ne yapar:
   1. Supabase'de yeni proje açar (avlu-<kısa-ad>, Frankfurt)
   2. Proje hazır olana kadar bekler
   3. Veritabanını kurar (tools/kurulum_sql.py ile aynı SQL; tablolar, güvenlik kuralları, örnek veri)
-  4. Giriş ayarlarını yapar: site adresi, yönlendirme izni, en az 8 karakter şifre, sızdırılmış şifre koruması
+  4. Giriş ayarlarını yapar: site adresi, yönlendirme izni, en az 10 karakter ve harf+rakam içeren şifre,
+     sızdırılmış şifre koruması (yalnızca ücretli Supabase planında açılır)
   5. Sunucu fonksiyonlarını (kanal, odeme) Supabase CLI ile yükler
   6. config.js'e müşteriyi ekler (plan, deneme bitiş tarihi)
 
 Gerekenler:
-  SUPABASE_ACCESS_TOKEN   supabase.com → Account → Access Tokens'tan alınan kişisel anahtar
+  SUPABASE_ACCESS_TOKEN   supabase.com/dashboard/account/tokens adresinden alınan kişisel anahtar (sbp_ ile başlar).
+                          Ortam değişkeni yerine .kurulum/token dosyasına tek satır olarak da yazılabilir (git'e girmez).
   SUPABASE_ORG            organizasyonun kısa adı (slug); --org ile de verilebilir
   Supabase CLI (npx supabase) fonksiyon yüklemek için; yoksa komutlar ekrana yazılır
 
@@ -23,6 +25,8 @@ Gerekenler:
 Veritabanı şifresi .kurulum/<kısa-ad>.txt dosyasına yazılır (git'e girmez). Bir şifre yöneticisine taşıyın.
 """
 import argparse
+
+PW_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789'   # harf ve rakam
 import datetime as dt
 import json
 import os
@@ -133,9 +137,15 @@ def main():
         print('\n--kuru: hiçbir şey yapılmadı.')
         return
 
-    token = os.environ.get('SUPABASE_ACCESS_TOKEN', '')
+    token = os.environ.get('SUPABASE_ACCESS_TOKEN', '').strip()
+    tfile = ROOT / '.kurulum' / 'token'
+    if not token and tfile.exists():
+        token = tfile.read_text(encoding='utf-8').strip()
     if not token:
-        sys.exit('SUPABASE_ACCESS_TOKEN tanımlı değil (supabase.com → Account → Access Tokens).')
+        sys.exit('Supabase erişim anahtarı yok. supabase.com/dashboard/account/tokens adresinden "Generate new token" ile\n'
+                 'oluştur, sonra ya SUPABASE_ACCESS_TOKEN ortam değişkenine ya da .kurulum/token dosyasına yaz.')
+    if not token.startswith('sbp_'):
+        sys.exit('Erişim anahtarı sbp_ ile başlamalı. Proje anahtarını (anon/publishable) değil, hesap anahtarını kullan.')
     if not a.org:
         sys.exit('Organizasyon belirtilmedi: --org <slug> ya da SUPABASE_ORG.')
     api = Api(a.api, token)
@@ -188,16 +198,22 @@ def main():
 
     # 4 ── giriş ayarları
     step(4, 'Giriş ayarları yapılıyor')
-    auth = {'site_url': f'{site}?p={slug}', 'uri_allow_list': f'{site}**', 'password_min_length': 8,
-            'password_hibp_enabled': True}
+    auth = {'site_url': f'{site}?p={slug}', 'uri_allow_list': f'{site}**', 'password_min_length': 10,
+            'password_required_characters': PW_CHARS, 'password_hibp_enabled': True}
     try:
         api.call('PATCH', f'/v1/projects/{ref}/config/auth', auth)
     except ApiError as e:
         if e.status not in (400, 402, 403):
             raise
-        auth.pop('password_hibp_enabled')            # sızdırılmış şifre koruması planla gelir
-        api.call('PATCH', f'/v1/projects/{ref}/config/auth', auth)
-        print('   not: sızdırılmış şifre koruması bu planda açılamadı')
+        auth.pop('password_hibp_enabled')            # sızdırılmış şifre koruması yalnızca ücretli planda
+        try:
+            api.call('PATCH', f'/v1/projects/{ref}/config/auth', auth)
+        except ApiError as e2:
+            if e2.status != 400:
+                raise
+            auth.pop('password_required_characters')  # uygulama harf+rakam kuralını kendisi de uygular
+            api.call('PATCH', f'/v1/projects/{ref}/config/auth', auth)
+        print('   not: sızdırılmış şifre koruması bu planda açılamadı (Supabase Pro gerekir)')
     print(f'   site adresi {site}?p={slug}')
 
     # 5 ── fonksiyonlar

@@ -72,23 +72,23 @@ Her işletme kendi Supabase projesini kullanır; uygulama tek adreste kalır, `?
 **Tek komutla (önerilen):**
 
 ```
-export SUPABASE_ACCESS_TOKEN=sbp_…      # supabase.com → Account → Access Tokens
+export SUPABASE_ACCESS_TOKEN=sbp_…      # supabase.com/dashboard/account/tokens (ya da .kurulum/token dosyasına yaz)
 export SUPABASE_ORG=<organizasyon-slug>
 python3 tools/yeni_musteri.py --kisa deniz-kizi --ad "Deniz Kızı Pansiyon" --plan pansiyon
 git add config.js && git commit -m "Yeni müşteri: Deniz Kızı" && git push
 ```
 
-Betik projeyi açar (Frankfurt), hazır olmasını bekler, veritabanını kurar (örnek menü çizimleri dahil; `--ornek-veri-yok` ile boş), giriş ayarlarını yapar (site adresi, yönlendirme izni, en az 8 karakter, sızdırılmış şifre koruması), `kanal` ve `odeme` fonksiyonlarını Supabase CLI ile yükler ve `config.js`'e müşteriyi 14 günlük denemeyle ekler (`--bitis 2027-12-31` ile abonelik). Veritabanı şifresi `.kurulum/<kısa-ad>.txt`'ye yazılır, git'e girmez. `--kuru` hiçbir şey yapmadan planı gösterir.
+Betik projeyi açar (Frankfurt), hazır olmasını bekler, veritabanını kurar (örnek menü çizimleri dahil; `--ornek-veri-yok` ile boş), giriş ayarlarını yapar (site adresi, yönlendirme izni, en az 10 karakter ve harf+rakam; sızdırılmış şifre koruması yalnızca ücretli Supabase planında açılır), `kanal` ve `odeme` fonksiyonlarını Supabase CLI ile yükler ve `config.js`'e müşteriyi 14 günlük denemeyle ekler (`--bitis 2027-12-31` ile abonelik). Veritabanı şifresi `.kurulum/<kısa-ad>.txt`'ye yazılır, git'e girmez. `--kuru` hiçbir şey yapmadan planı gösterir.
 
 **Elle (betik kullanılamazsa):**
 
 1. Pro plandaki organizasyonda `eu-central-1` bölgesinde `avlu-<kısa-ad>` projesi aç.
 2. `python3 tools/kurulum_sql.py --url https://<ref>.supabase.co --ad "İşletme Adı" > kurulum.sql` çıktısını SQL Editor'de bir kez çalıştır.
 3. `supabase functions deploy kanal --project-ref <ref> --no-verify-jwt`, aynısı `odeme` için.
-4. Authentication → URL Configuration: Site URL `https://dogankku.github.io/avlu/?p=<kısa-ad>`, Redirect URLs `https://dogankku.github.io/avlu/**`. Authentication → Password security: sızdırılmış şifre korumasını aç.
+4. Authentication → URL Configuration: Site URL `https://dogankku.github.io/avlu/?p=<kısa-ad>`, Redirect URLs `https://dogankku.github.io/avlu/**`. Authentication → Providers → Email: en az şifre uzunluğu 10, şifre gereksinimi "harf ve rakam" (ücretli planda sızdırılmış şifre korumasını da aç).
 5. `config.js` → `AVLU_MUSTERILER` içine `'<kısa-ad>': { ad, url, key, plan, bitis, deneme }` ekle, push et.
 
-Teslim: müşteri `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar ve otomatik yönetici olur. Şifresini unutan personel giriş ekranındaki "Şifremi unuttum" ile e-postasına bağlantı alır.
+Teslim: müşteri `https://dogankku.github.io/avlu/?p=<kısa-ad>` adresinde "Hesap oluştur" ile ilk hesabı açar ve otomatik yönetici olur. İlk girişte **İşletmeni tanıt** ekranı çıkar: işletme adı, ticari unvan, telefon, WhatsApp, e-posta, adres, vergi bilgisi ve ana para birimi. Bunlar misafir menüsündeki Ara/WhatsApp düğmelerinde, online rezervasyonda, hesap dökümünde ve KVKK aydınlatma metninde kullanılır; sonradan Ayarlar'dan değişir. `config.js`'teki `AVLU_SATIS` ise yalnızca senin (satıcının) bilgilerindir. Şifresini unutan personel giriş ekranındaki "Şifremi unuttum" ile e-postasına bağlantı alır.
 
 ## Abonelik ve plan sınırları
 
@@ -142,7 +142,9 @@ Demo: `?demo&plan=menu`, `?demo&plan=pansiyon`, `?demo&plan=pro` ya da paneldeki
 
 ## KVKK, KBS ve fatura
 
-- **Aydınlatma metni:** Ayarlar → KVKK. Boşsa işletme bilgileriyle doldurulan şablon kullanılır; misafir menüsünde, online rezervasyonda ve imzalı yazdırılan formda çıkar. Şablon bir başlangıçtır, hukukçuya kontrol ettirilmeli.
+- **Aydınlatma metni:** Ayarlar → KVKK. Boşsa işletme bilgileriyle doldurulan şablon kullanılır; misafir menüsünde, online rezervasyonda ve imzalı yazdırılan formda çıkar. Şablon KVKK m.10'daki unsurları (veri sorumlusu, amaç, hukuki sebep, toplama yöntemi, aktarılanlar, m.11 hakları) ve yurt dışına aktarımı (Frankfurt sunucuları) içerir; yine de bir hukukçuya kontrol ettirilmeli.
+- **Yurt dışına aktarım:** Supabase sunucuları Almanya'da olduğu için KVKK m.9 geçerlidir. Metinde yazan güvencenin gerçekten sağlanması gerekir: Kurul'un standart sözleşmesi imzalanır ve imzadan sonra 5 iş günü içinde Kurum'a bildirilir. Bu, satıcı (veri işleyen) ile her işletme (veri sorumlusu) arasındaki veri işleme sözleşmesiyle birlikte hukukçuyla hazırlanmalı.
+- **Yazı tipleri:** Sayfa yazı tiplerini kendi sunucusundan yükler (`fonts/`); ziyaretçinin IP adresi Google'a gitmez.
 - **Açık rıza:** Rezervasyonda "aydınlatma iletildi" ve "kampanya mesajı rızası" ayrı işaretlenir. WhatsApp'ta kampanya şablonu yalnızca rıza verenlerde açılır. Toplu ticari ileti göndermeden önce İYS kaydı gerekir.
 - **Saklama süresi:** Ayarlar'daki süre (varsayılan 36 ay) dolan konaklamalarda "Süresi dolanları anonimleştir" kişisel veriyi siler; tutarlar raporlar için kalır, faturası kesilmiş kayıtların fatura bilgisi korunur (VUK).
 - **KBS:** Avlu Emniyet/Jandarma KBS'ye bağlanmaz. Check-in için kimlik no, yabancıda doğum tarihi ve cinsiyet, odadaki diğer kişilerin bilgisi istenir; KBS ekranı bildirilecek herkesi listeler, girdikten sonra "Bildirildi" işaretlenir.
@@ -172,3 +174,4 @@ Panel tarayıcıda "Ana ekrana ekle" ile uygulama gibi kurulur; açılınca en s
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) — MIT
 - [supabase-js](https://github.com/supabase/supabase-js) — MIT
 - Arayüz stili Scrolltide AI Studio skill'inin ev stili ve kaydırma desenlerinden (MIT) uyarlandı.
+- Yazı tipleri (`fonts/`): Inter, Instrument Serif, JetBrains Mono, IBM Plex Sans Arabic, Noto Naskh Arabic — SIL Open Font License 1.1 (Fontsource paketlerinden)

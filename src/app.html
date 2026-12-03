@@ -9,9 +9,7 @@
 <meta name="theme-color" content="#0f2a3d">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/*@FONTS@*/</style>
 <style>
 /* VOICE  calm, warm, Aegean guesthouse; the software stays out of the way
    IDEA   the courtyard (avlu) of a small pension: one place where the stay is run
@@ -254,6 +252,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex
 .callband li{flex-wrap:wrap}
 .split{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .gacts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.gcontact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}.gcontact .sample{flex-basis:100%}
 .explink{display:flex;gap:6px}.explink input{font-size:13px;min-height:36px;padding:6px 10px}
 @media (max-width:600px){.payadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chanadd .f:nth-child(3),.chanadd button{grid-column:1/-1}}
 @media (max-width:980px){.demo-role{flex-direction:row;align-items:center;margin:0 0 0 8px;flex:none}.demo-role .mono{display:none}}
@@ -581,10 +580,10 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
 .walinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .walinks .sample{margin:0 4px 0 0}
 .copyrow{display:flex;gap:6px}.copyrow .txt{flex:1;min-width:0}
-.privacy{margin-top:20px;font-size:14px;color:var(--mute)}
-.privacy summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.privacy .ptext{margin-top:8px;max-height:300px;overflow:auto;padding:12px 14px;border-radius:12px;background:var(--card);line-height:1.55}
-.privacy .ptext p{margin:0 0 10px}
+.privacy,.lpriv{margin-top:20px;font-size:14px;color:var(--mute)}
+.privacy summary,.lpriv summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.privacy .ptext,.lpriv .ptext{margin-top:8px;max-height:300px;overflow:auto;padding:12px 14px;border-radius:12px;background:var(--card);line-height:1.55}
+.privacy .ptext p,.lpriv .ptext p{margin:0 0 10px}
 .tbl tr.sub td{color:var(--mute);border-top:0}
 .bk h1{margin-bottom:8px}
 .bkf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:18px 0 6px}
@@ -816,7 +815,8 @@ dialog h2{font-size:34px;line-height:1.05;margin-bottom:20px}
     <label class="f full"><span>E-posta (isteğe bağlı)</span><input class="txt" name="cmail" type="email" autocomplete="email"></label>
     <label class="f full"><span>Notunuz (isteğe bağlı)</span><textarea class="txt" name="lnote" rows="2" maxlength="1000" placeholder="Şu an ne kullanıyorsunuz, ne zaman başlamak istersiniz?"></textarea></label>
    </div>
-   <label class="chk" style="margin-top:14px"><input type="checkbox" name="lkvkk"> Bilgilerimin yalnızca bu talep için kullanılmasını ve benimle iletişime geçilmesini kabul ediyorum.</label>
+   <details class="lpriv"><summary>Aydınlatma metni</summary><div class="ptext"><p>Formdaki bilgileri (işletme, şehir, oda sayısı, ad soyad, telefon, e-posta, not) yalnızca talebinize dönmek ve teklif hazırlamak için, KVKK m.5/2-c (sözleşmenin kurulmasıyla doğrudan ilgili olma) ve m.5/2-f (meşru menfaat) uyarınca, bu form aracılığıyla elektronik ortamda topluyor ve işliyoruz. Bilgiler pazarlama listesine eklenmez, üçüncü kişilerle paylaşılmaz; Avrupa Birliği'ndeki (Almanya) bulut veritabanı sunucularında, KVKK m.9'daki standart sözleşme güvencesiyle saklanır ve talebin sonuçlanmasından itibaren en geç 2 yıl içinde silinir. KVKK m.11'deki haklarınız (bilgi isteme, düzeltme, silme, itiraz ve diğerleri) için aşağıdaki e-posta adresine yazabilirsiniz; 30 gün içinde ücretsiz yanıtlanır. Yanıtı yetersiz bulursanız Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p><p><b>Veri sorumlusu:</b> <span id="lvs"></span></p></div></details>
+   <label class="chk" style="margin-top:10px"><input type="checkbox" name="lkvkk"> Aydınlatma metnini okudum; bilgilerimin talebime dönülmesi için işleneceğini biliyorum.</label>
    <p class="err" id="leaderr"></p>
    <button class="pill pri" style="margin-top:6px">Gönder, beni arayın</button>
   </form>
@@ -944,7 +944,7 @@ function seed(){
  res[1].extras.push({name:'Menemen',q:1,price:220});
  const P=(r,amount,method,kind,dago)=>({id:uid(),res_id:r.id,amount,method,kind,note:'',created_at:new Date(now-dago*864e5).toISOString()});
  const pay=[P(res[0],2000,'kart','kapora',20),P(res[2],1500,'havale','kapora',9),P(res[4],8000,'nakit','odeme',1),P(res[6],3000,'havale','kapora',5)];
- return {v:3,booking_on:true,currency:'TRY',fx:{USD:42.5,EUR:49.2,GBP:56.8,SAR:11.3,AED:11.6,RUB:0.53},fx_at:new Date().toISOString(),hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),tabs:[{id:'demo-tab-2',src:'masa-2',status:'acik',discount:0,note:'',opened_at:new Date(now-14*6e4).toISOString()}],tabPays:[],calls:[{id:uid(),src:'masa-3',kind:'garson',created_at:new Date(now-2*6e4).toISOString(),done_at:null}],base:''};
+ return {v:3,legal_name:'Ege Taşı Turizm Ltd. Şti. (örnek)',whatsapp:'0532 000 00 00',email:'info@egetasi.example',setup_done:true,booking_on:true,currency:'TRY',fx:{USD:42.5,EUR:49.2,GBP:56.8,SAR:11.3,AED:11.6,RUB:0.53},fx_at:new Date().toISOString(),hotel:'Ege Taşı Pansiyon',address:'Sahil Yolu No: 12, Ayvalık / Balıkesir (örnek adres)',phone:'0266 000 00 00',taxinfo:'Ayvalık VD · 0000000000 (örnek)',rooms,res,menu,tables,orders,pay,channels:[],rates:demoRates(),tabs:[{id:'demo-tab-2',src:'masa-2',status:'acik',discount:0,note:'',opened_at:new Date(now-14*6e4).toISOString()}],tabPays:[],calls:[{id:uid(),src:'masa-3',kind:'garson',created_at:new Date(now-2*6e4).toISOString(),done_at:null}],base:''};
 }
 /* Supabase varsa bulut modu, yoksa tarayıcıda çalışan demo modu */
 /* Müşteri seçimi: ?p=<kısa ad> → config.js'teki AVLU_MUSTERILER; ?demo → tarayıcıda demo; ikisi de yoksa AVLU_CONFIG */
@@ -957,7 +957,7 @@ const CLOUD=!!sb;
 /* abonelik bitince panelden yazan sunucu çağrıları ve misafir siparişi/rezervasyonu da durur */
 if(sb&&CFG.bitis){const _rpc=sb.rpc.bind(sb),W=['staff_set','staff_remove','pay_config_set','tab_close','anonymize_guests','place_order','booking_request','guest_call'];
  sb.rpc=(n,a)=>new Date().toISOString().slice(0,10)>CFG.bitis&&W.includes(n)?Promise.resolve({data:null,error:{message:'Abonelik süresi doldu; işlem yapılamıyor.',code:'avlu_expired'}}):_rpc(n,a)}
-const EMPTY=()=>({v:3,currency:'TRY',fx:{},fx_at:null,email:'',kvkk_text:'',retention_mo:36,wa_tpl:{},booking_on:false,booking_note:'',kdv_room:10,kdv_food:10,acc_tax:2,profiles:[],hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
+const EMPTY=()=>({v:3,legal_name:'',whatsapp:'',setup_done:false,currency:'TRY',fx:{},fx_at:null,email:'',kvkk_text:'',retention_mo:36,wa_tpl:{},booking_on:false,booking_note:'',kdv_room:10,kdv_food:10,acc_tax:2,profiles:[],hotel:'',address:'',phone:'',taxinfo:'',rooms:[],res:[],menu:[],tables:[],orders:[],pay:[],channels:[],rates:[],tabs:[],tabPays:[],calls:[],base:''});
 let session=null,ready=!CLOUD,staffDenied=false,recovering=AUTHHASH?.type==='recovery';
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===3)return {...EMPTY(),booking_on:true,...s}}catch(e){}return {...EMPTY(),...seed()}}
 /* roller: yonetici her şey; resepsiyon rezervasyon+ödeme; mutfak sipariş+menü (misafir bilgisi görmez) */
@@ -1006,7 +1006,7 @@ function dbErr(e){if(!e)return true;
 async function persist(kind,obj,isNew){if(RO)return roBlock();save();render();if(!CLOUD)return true;const m=MAP[kind],row=m.to(obj,isNew);
  const {error}=isNew?await sb.from(m.t).insert(row):await sb.from(m.t).update(row).eq(m.k,obj[m.k]);return dbErr(error)}
 async function removeRow(kind,key){if(RO)return roBlock();save();render();if(!CLOUD)return true;const m=MAP[kind];const {error}=await sb.from(m.t).delete().eq(m.k,key);return dbErr(error)}
-const SETKEYS=['currency','fx','fx_at','email','kvkk_text','retention_mo','wa_tpl','booking_on','booking_note','kdv_room','kdv_food','acc_tax'];
+const SETKEYS=['legal_name','whatsapp','setup_done','currency','fx','fx_at','email','kvkk_text','retention_mo','wa_tpl','booking_on','booking_note','kdv_room','kdv_food','acc_tax'];
 async function saveSettings(){if(RO)return roBlock();save();render();if(!CLOUD)return true;const {error}=await sb.from('settings').update({hotel:S.hotel,base:S.base,address:S.address,phone:S.phone,taxinfo:S.taxinfo,...Object.fromEntries(SETKEYS.map(k=>[k,S[k]]))}).eq('id',1);return dbErr(error)}
 let beepCtx=null;
 function beep(){try{beepCtx=beepCtx||new AudioContext();const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.12,beepCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,beepCtx.currentTime+.5);o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.5)}catch(e){}}
@@ -1140,7 +1140,7 @@ function applyLandLang(l){const root=$('#landing');if(!root)return;
  $$('[data-th]',root).forEach(e=>{const h=LAND_H[l]?.[e.dataset.th];if(h)e.innerHTML=h});
  STEPS=l==='tr'?STEPS_TR:LAND_STEPS[l];stageRefresh();
  const ls=$('#llang');if(ls)ls.value=l;renderPrices();fitWord&&fitWord();
- if(l==='ar'&&!$('#arfont')){const k=document.createElement('link');k.id='arfont';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap';document.head.append(k)}
+
  const box=$('#cdirect');if(box&&typeof contactHtml==='function')box.innerHTML=contactHtml(l==='tr'?'Merhaba, Avlu hakkında bilgi almak istiyorum.':'Hello, I would like to learn more about Avlu.')}
 function setDocLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
 $('#llang')?.addEventListener('change',e=>{landLang=e.target.value;try{localStorage.setItem(LANG_KEY,landLang)}catch(_){}
@@ -1198,6 +1198,7 @@ function render(fresh){BASE=S.currency||'TRY';
  if(CLOUD&&recovering)return vNewPw();
  if(CLOUD&&staffDenied){V().innerHTML=head('Yetki yok','Bu hesap personel değil')+`<p>Panele yalnızca personel listesindeki hesaplar girebilir. Pansiyon sahibinden seni eklemesini iste.</p><button class="pill" data-logout>Çıkış yap</button>`;return}
  if(!ready){V().innerHTML='<p class="loading">Yükleniyor…</p>';return}
+ if(CLOUD&&!S.setup_done&&can('admin')&&!RO&&!setupLater)return vSetup();
  $$('.side a.tab').forEach(a=>{const f=a.dataset.feat,lock=!!f&&!has(f);a.hidden=(!!a.dataset.need&&!can(a.dataset.need))||(lock&&!can('admin'));
   a.classList.toggle('locked',lock);let k=a.querySelector('.lk');if(lock&&!k)a.insertAdjacentHTML('beforeend',`<span class="lk">${PLANS[FEAT_PLAN[f]].ad}</span>`);else if(!lock&&k)k.remove()});
  $$('.side .grp').forEach(g=>{let n=g.nextElementSibling,vis=false;while(n&&n.classList.contains('tab')){if(!n.hidden)vis=true;n=n.nextElementSibling}g.hidden=!vis});
@@ -1215,7 +1216,7 @@ function foot(){$('#fhotel').innerHTML=`<span class="planchip">${PLANS[PLAN].ad}
 function vLogin(){
  V().innerHTML=`<div class="login card"><div class="mono">Personel girişi</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Panele gir</h1>
  <form id="lf" novalidate><label class="f"><span>E-posta</span><input class="txt" name="email" type="email" autocomplete="username" required></label>
- <label class="f" style="margin-top:12px"><span>Şifre</span><input class="txt" name="pw" type="password" autocomplete="current-password" minlength="8" required></label>
+ <label class="f" style="margin-top:12px"><span>Şifre</span><input class="txt" name="pw" type="password" autocomplete="current-password" required></label>
  <p class="err" id="lerr">${AUTHHASH?.err?(AUTHHASH.err==='otp_expired'?'Bağlantının süresi dolmuş ya da daha önce kullanılmış. Aşağıdan yeniden iste.':'Bağlantı geçersiz: '+esc(AUTHHASH.desc||AUTHHASH.err)):''}</p><div class="acts"><button class="pill pri" value="in">Giriş yap</button><button class="pill" value="up">Hesap oluştur</button></div>
  <button class="linkbtn" value="forgot" formnovalidate style="margin-top:14px">Şifremi unuttum</button></form>
  <p class="sample">İlk oluşturulan hesap otomatik olarak yönetici olur. Sonraki hesapların personel listesine eklenmesi gerekir.</p></div>`;
@@ -1224,7 +1225,8 @@ function vLogin(){
    btn.disabled=true;const {error}=await sb.auth.resetPasswordForEmail(v.email.trim(),{redirectTo:location.href.split('#')[0]});btn.disabled=false;
    if(error){err.textContent=/rate|security purposes/i.test(error.message)?'Çok sık istendi; bir dakika sonra yeniden dene.':error.message;return}
    err.style.color='var(--accent)';err.textContent='Şifre yenileme bağlantısı gönderildi. E-postandaki bağlantıya tıkla; bu sayfa yeni şifre isteyecek.';return}
-  if(!v.email||v.pw.length<8){err.textContent='E-posta ve en az 8 karakterli şifre gir.';return}
+  if(!v.email||!v.pw){err.textContent='E-posta ve şifre gir.';return}
+  if(btn.value==='up'){const m=pwCheck(v.pw);if(m){err.textContent=m;return}}
   btn.disabled=true;err.textContent='';
   const r=btn.value==='up'?await sb.auth.signUp({email:v.email,password:v.pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}}):await sb.auth.signInWithPassword({email:v.email,password:v.pw});
   btn.disabled=false;
@@ -1232,6 +1234,7 @@ function vLogin(){
   if(btn.value==='up'&&!r.data.session){err.style.color='var(--accent)';err.textContent='Hesap oluşturuldu. E-postana gelen bağlantıyla onayla, sonra giriş yap.'}})}
 
 const SATIS=window.AVLU_SATIS||{};
+queueMicrotask(()=>{const e=document.getElementById('lvs');if(e)e.textContent=[SATIS.unvan||'Avlu',SATIS.adres,SATIS.eposta].filter(Boolean).join(' · ')});
 const LEADST={yeni:'Yeni',arandi:'Arandı',kuruldu:'Kuruldu',olmadi:'Olmadı'},PLN={menu:'Menü',pansiyon:'Pansiyon',pro:'Pro',buyuk:'Büyük / çok tesis','':'—'};
 async function loadLeads(){const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false}).limit(100);if(error||view!=='ayarlar')return;
  $('#view').insertAdjacentHTML('beforeend',`<div class="card" id="leadcard" style="margin-top:16px"><h2>Satış talepleri · ${data.filter(x=>x.status==='yeni').length} yeni</h2><p style="color:var(--mute);font-size:14px;margin:0 0 8px">Ana sayfadaki iletişim formundan gelenler. Yalnızca satıcının ana projesinde görünür.</p>
@@ -1248,11 +1251,11 @@ function licBand(){const el=$('#lic');if(!el)return;const show=!!LIC.end&&!isPub
 function roBlock(){toast('Abonelik süresi doldu; panel salt okunur.');if(CLOUD)loadAll();else{S=load();render()}return Promise.resolve(false)}
 function vNewPw(){
  V().innerHTML=`<div class="login card"><div class="mono">${esc(session?.user?.email||'')}</div><h1 style="margin:8px 0 18px;font-size:32px;letter-spacing:-.03em">Yeni şifre belirle</h1>
- <form id="npf" novalidate><label class="f"><span>Yeni şifre</span><input class="txt" name="pw" type="password" autocomplete="new-password" minlength="8" required></label>
- <label class="f" style="margin-top:12px"><span>Yeni şifre (tekrar)</span><input class="txt" name="pw2" type="password" autocomplete="new-password" minlength="8" required></label>
+ <form id="npf" novalidate><label class="f"><span>Yeni şifre</span><input class="txt" name="pw" type="password" autocomplete="new-password" minlength="10" required></label><span class="sample" style="display:block;margin-top:4px">${PW_HINT}</span>
+ <label class="f" style="margin-top:12px"><span>Yeni şifre (tekrar)</span><input class="txt" name="pw2" type="password" autocomplete="new-password" minlength="10" required></label>
  <p class="err" id="nperr"></p><div class="acts"><button class="pill pri">Şifreyi kaydet</button></div></form></div>`;
  $('#npf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),err=$('#nperr');
-  if(v.pw.length<8){err.textContent='Şifre en az 8 karakter olmalı.';return}if(v.pw!==v.pw2){err.textContent='İki şifre aynı değil.';return}
+  {const m=pwCheck(v.pw);if(m){err.textContent=m;return}}if(v.pw!==v.pw2){err.textContent='İki şifre aynı değil.';return}
   const b=e.submitter;b.disabled=true;const {error}=await sb.auth.updateUser({password:v.pw});b.disabled=false;
   if(error){err.textContent=/weak|pwned|leaked/i.test(error.message)?'Bu şifre sızdırılmış şifre listelerinde var; başka bir şifre seç.':/same/i.test(error.message)?'Yeni şifre eskisiyle aynı olamaz.':error.message;return}
   recovering=false;toast('Şifren değişti');render()}}
@@ -1350,20 +1353,18 @@ function vMenu(){
 
 function vSettings(){
  V().innerHTML=head('Yönetici','Ayarlar')+`<div class="cols2" style="align-items:start">
- <form class="card" id="setf" novalidate><h2>İşletme bilgileri</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Hesap dökümünün başında ve misafir menüsünde görünür.</p>
- <label class="f"><span>Pansiyon adı</span><input class="txt" name="hotel" value="${esc(S.hotel)}"></label>
- <label class="f" style="margin-top:12px"><span>Adres</span><input class="txt" name="address" value="${esc(S.address||'')}"></label>
- <label class="f" style="margin-top:12px"><span>Telefon</span><input class="txt" name="phone" type="tel" value="${esc(S.phone||'')}"></label>
- <label class="f" style="margin-top:12px"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(S.taxinfo||'')}"></label>
+ <form class="card" id="setf" novalidate><h2>İşletme bilgileri</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Hesap dökümünde, misafir menüsünde, online rezervasyonda ve KVKK aydınlatma metninde görünür.</p>
+ ${bizFields(S,false)}
  <label class="f" style="margin-top:12px"><span>QR'ların gideceği adres (boşsa bu sayfanın adresi)</span><input class="txt" name="base" value="${esc(S.base||'')}" placeholder="${esc(location.href.split('#')[0])}"></label>
+ <p class="err" id="seterr" role="alert" style="min-height:1.2em;margin:10px 0 0"></p>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>
  <div class="card" id="staffcard"><h2>Personel</h2>${CLOUD?'<p class="loading" style="padding:8px 0">Yükleniyor…</p>':`<p style="color:var(--mute);margin:0 0 12px">Demo modunda roller sol menüdeki "Demo rolü" seçimiyle denenir. Gerçek kullanımda personel e-postayla eklenir.</p>${roleHelp}`}</div></div>${curCard()}${has('pms')?bookCard()+kvkkCard()+waCard()+taxCard():''}${has('kanal')?chanCard():lockCard('Kanallar: Booking.com ve Airbnb','kanal')}${has('odeme')?payCard():lockCard('Online ödeme (QR\'dan kartla)','odeme')}`;
  if($('#chanadd'))$('#chanadd').onsubmit=addChannel;
  if(CLOUD)loadPay();
  bindSettings2();bindCur();
  if(CLOUD&&can('admin'))loadLeads();
- $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(!v.hotel.trim())return toast('Pansiyon adı gerekli');
-  Object.assign(S,{hotel:v.hotel.trim(),address:v.address.trim(),phone:v.phone.trim(),taxinfo:v.taxinfo.trim(),base:v.base.trim()});if(await saveSettings())toast('Kaydedildi')};
+ $('#setf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));
+  const b=bizRead(v),m=bizCheck(b,false);$('#seterr').textContent=m;if(m)return;Object.assign(S,b,{base:v.base.trim(),setup_done:S.setup_done||!!(b.phone&&b.address)});bk.info=undefined;if(await saveSettings())toast('Kaydedildi')};
  if(CLOUD)loadStaff()}
 const expUrl=no=>CLOUD?`${CFG.url}/functions/v1/kanal?oda=${encodeURIComponent(no)}&t=${roomOf(no)?.ical_token||''}`:'';
 function chanCard(){
@@ -1614,7 +1615,7 @@ const catEn={'Kahvaltı':'Breakfast','Sıcak içecekler':'Hot drinks','Soğuk i�
 let gctx={code:null,data:undefined},gorder=null,gpoll=0;
 async function loadGuest(code){
  if(!CLOUD){const room=code.startsWith('oda-')&&roomOf(code.slice(4)),tab=code.startsWith('masa-')&&S.tables.find(t=>t.code===code);
-  return room||tab?{hotel:S.hotel,kvkk:S.kvkk_text,currency:S.currency||'TRY',fx:S.fx||{},kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
+  return room||tab?{hotel:S.hotel,legal_name:S.legal_name,address:S.address,phone:S.phone,whatsapp:S.whatsapp,email:S.email,months:S.retention_mo,kvkk:S.kvkk_text,currency:S.currency||'TRY',fx:S.fx||{},kind:room?'oda':'masa',label:room?room.no:tab.label,items:S.menu.filter(m=>m.on)}:null}
  const {data,error}=await sb.rpc('guest_menu',{p_code:code});if(error)throw error;
  return data&&{...data,items:data.items.map(i=>({...i,price:+i.price}))}}
 async function pollOrder(){
@@ -1651,7 +1652,7 @@ function drawGuest(){
  ${cats.map((c,ci)=>`<h2 id="g${ci}" class="mono" style="margin:22px 0 2px;scroll-margin-top:70px">${esc(tc(c))}</h2>${menu.filter(m=>m.cat===c).map(gItem).join('')}`).join('')}
  ${cartList(ctx)}
  <label class="f" style="margin-top:22px"><span>${L.note}</span><textarea class="txt" id="gnote" maxlength="300">${esc(note)}</textarea></label><p class="err" id="gerr"></p>
- ${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${gmoney(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}${gcur&&gcur!==BASE?' · '+L.payIn.replace('{c}',BASE):''}</span></span><button class="pill pri" data-send ${count&&!closed?'':'disabled'}>${L.send}</button></div></div>`}
+ ${gContact(ctx)}${privacyNote(ctx)}</div><div class="cartbar"><div class="in"><span><b class="num">${gmoney(sum)}</b><br><span style="color:var(--mute);font-size:14px">${count} ${L.items}${gcur&&gcur!==BASE?' · '+L.payIn.replace('{c}',BASE):''}</span></span><button class="pill pri" data-send ${count&&!closed?'':'disabled'}>${L.send}</button></div></div>`}
 async function startPay(btn){
  const code=gctx.code,L=T[lang];btn.disabled=true;btn.textContent=L.paying;
  const {data,error}=await sb.functions.invoke('odeme',{body:{action:'start',order_id:sentId,return_url:location.href.split('#')[0]+'#misafir-'+code,lang}});
@@ -1898,27 +1899,66 @@ function waPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))
 const waUrl=(r,k)=>`https://wa.me/${waPhone(r.phone)}?text=${encodeURIComponent(waText(r,k))}`;
 const waLinks=r=>Object.keys(WA_KIND).filter(k=>k!=='kampanya'||r.mkt).map(k=>`<a class="pill sm" href="${waUrl(r,k)}" target="_blank" rel="noopener">${WA_KIND[k]}</a>`).join('')+(r.mkt?'':'<span class="sample">Kampanya için ticari ileti rızası gerekli.</span>');
 
+const PW_HINT='En az 10 karakter; harf ve rakam içersin.';
+const pwCheck=p=>String(p||'').length<10?'Şifre en az 10 karakter olmalı.':!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p)||!/\d/.test(p)?'Şifrede en az bir harf ve bir rakam olmalı.':'';
+/* ---- ilk kurulum: her yeni işletme kendi bilgilerini girer ---- */
+let setupLater=false;try{setupLater=sessionStorage.getItem('avlu-setup-later')==='1'}catch(_){}
+const bizFields=(x,wiz)=>`<div class="fgrid">
+ <label class="f"><span>İşletmenin adı (misafirin gördüğü)</span><input class="txt" name="hotel" required value="${esc(x.hotel||'')}" placeholder="Ege Taşı Pansiyon"></label>
+ <label class="f"><span>Ticari unvan ya da işletme sahibinin adı soyadı</span><input class="txt" name="legal_name" value="${esc(x.legal_name||'')}" placeholder="Ege Taşı Turizm Ltd. Şti."></label>
+ <label class="f"><span>Telefon</span><input class="txt" name="phone" type="tel" ${wiz?'required':''} value="${esc(x.phone||'')}" placeholder="0266 000 00 00"></label>
+ <label class="f"><span>WhatsApp numarası (boşsa telefon kullanılır)</span><input class="txt" name="whatsapp" type="tel" value="${esc(x.whatsapp||'')}" placeholder="0532 000 00 00"></label>
+ <label class="f"><span>E-posta</span><input class="txt" name="email" type="email" ${wiz?'required':''} value="${esc(x.email||'')}" placeholder="info@isletme.com"></label>
+ <label class="f"><span>Vergi dairesi ve no</span><input class="txt" name="taxinfo" value="${esc(x.taxinfo||'')}" placeholder="Ayvalık VD · 0000000000"></label></div>
+ <label class="f" style="margin-top:12px"><span>Açık adres</span><input class="txt" name="address" ${wiz?'required':''} value="${esc(x.address||'')}" placeholder="Sahil Yolu No: 12, Ayvalık / Balıkesir"></label>`;
+const bizRead=v=>({hotel:v.hotel.trim(),legal_name:(v.legal_name||'').trim(),phone:v.phone.trim(),whatsapp:(v.whatsapp||'').trim(),email:(v.email||'').trim(),address:v.address.trim(),taxinfo:(v.taxinfo||'').trim()});
+function bizCheck(b,wiz){if(!b.hotel)return 'İşletmenin adı gerekli.';
+ if(b.phone&&String(b.phone).replace(/\D/g,'').length<10)return 'Telefonu alan koduyla yaz (en az 10 rakam).';
+ if(b.whatsapp&&String(b.whatsapp).replace(/\D/g,'').length<10)return 'WhatsApp numarasını alan koduyla yaz.';
+ if(b.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.email))return 'E-posta adresini kontrol et.';
+ if(wiz&&(!b.phone||!b.email||!b.address))return 'Telefon, e-posta ve adres gerekli: misafir menüsünde ve KVKK aydınlatma metninde bunlar görünür.';
+ return ''}
+function vSetup(){
+ $$('.side a.tab').forEach(a=>a.removeAttribute('aria-current'));
+ V().innerHTML=head('İlk kurulum','İşletmeni tanıt')+`<p class="intro" style="margin:0 0 20px;max-width:62ch">Bu bilgiler misafir menüsünde (ara ve WhatsApp düğmeleri), online rezervasyon sayfasında, hesap dökümünde ve KVKK aydınlatma metninde kullanılır. Sonradan Ayarlar'dan değiştirebilirsin.</p>
+ <form class="card" id="setupf" novalidate style="max-width:820px">${bizFields(S,true)}
+ <div class="fgrid" style="margin-top:12px"><label class="f"><span>Ana para birimi</span><select class="txt" name="currency">${Object.keys(CNAME).map(c=>`<option value="${c}" ${c===(S.currency||'TRY')?'selected':''}>${c} · ${CNAME[c]}</option>`).join('')}</select></label></div>
+ <p class="err" id="setuperr" role="alert" style="min-height:1.2em;margin:12px 0 0"></p>
+ <div class="acts" style="justify-content:flex-start;margin-top:8px;gap:10px"><button class="pill pri">Kaydet ve başla</button><button class="pill ghost" type="button" id="setuplater">Sonra tamamla</button></div></form>`;
+ $('#setuplater').onclick=()=>{setupLater=true;try{sessionStorage.setItem('avlu-setup-later','1')}catch(_){}render()};
+ $('#setupf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),b=bizRead(v),m=bizCheck(b,true);$('#setuperr').textContent=m;if(m)return;
+  Object.assign(S,b,{currency:v.currency||'TRY',setup_done:true});if(await saveSettings()){toast('Hoş geldin, '+S.hotel);location.hash='#panel'}}}
+const gWa=x=>waPhone(x?.whatsapp||x?.phone);
+function gContact(x){const L=T[lang]||T.en,t0=String(x?.phone||'').replace(/[^\d+]/g,''),tel=t0.replace(/\D/g,'').length>=7?t0:'',w0=gWa(x),wa=w0.length>=11?w0:'';if(!tel&&!wa)return '';
+ return `<div class="gcontact">${tel?`<a class="pill sm ghost" href="tel:${esc(tel)}">${L.callUs}</a>`:''}${wa?`<a class="pill sm ghost" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${x.address?`<span class="sample">${esc(x.address)}</span>`:''}</div>`}
+
 /* ---- KVKK ---- */
-function kvkkText(o){o=o||{};const h=o.hotel||'İşletmemiz',iletisim=[o.address,o.phone,o.email].filter(Boolean).join(' · ');
- return `${h} olarak kişisel verilerinizi 6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun şekilde işliyoruz. Veri sorumlusu ${h}'dir${iletisim?' ('+iletisim+')':''}.
+function kvkkText(o){o=o||{};const h=o.hotel||'İşletmemiz',vs=o.legal||h,iletisim=[o.address,o.phone,o.email].filter(Boolean).join(' · ');
+ return `Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca ${h} misafirlerini bilgilendirmek için hazırlanmıştır.
 
-Hangi verileri işliyoruz: ad soyad, T.C. kimlik ya da pasaport numarası, uyruk, doğum tarihi, cinsiyet, telefon, e-posta, konaklama tarihleri ve oda bilgisi, sipariş ve ödeme kayıtları, fatura bilgileri, verdiyseniz pazarlama iletişimi tercihiniz.
+Veri sorumlusu: ${vs}${iletisim?' · '+iletisim:''}.
 
-Hangi amaçlarla: konaklama sözleşmesinin kurulması ve ifası; 1774 sayılı Kimlik Bildirme Kanunu uyarınca konaklayanların kolluk kuvvetlerine (Kimlik Bildirme Sistemi) bildirilmesi; fatura düzenlenmesi ve vergi mevzuatından doğan saklama yükümlülükleri; ödeme ve muhasebe işlemleri; talep ve şikâyetlerinizin yanıtlanması; açık rızanız varsa kampanya ve bilgilendirme mesajları.
+İşlenen veriler: kimlik (ad soyad, T.C. kimlik ya da pasaport numarası, uyruk, doğum tarihi, cinsiyet; varsa refakatçilerin aynı bilgileri), iletişim (telefon, e-posta), konaklama (giriş ve çıkış tarihleri, oda, kişi sayısı, notlarınız), müşteri işlem (sipariş, adisyon, ödeme ve fatura kayıtları) ve verdiyseniz ticari ileti tercihiniz. Kartla ödemede kart bilgilerinizi ödeme kuruluşunun sayfasına girersiniz; bu bilgiler bize ulaşmaz.
 
-Hukuki sebepler: KVKK m.5/2-a (kanunlarda açıkça öngörülmesi), m.5/2-c (sözleşmenin kurulması ve ifası), m.5/2-ç (hukuki yükümlülük), m.5/2-f (meşru menfaat) ve pazarlama iletişimi için m.5/1 (açık rıza).
+Toplama yöntemi: verileriniz rezervasyon sırasında telefon, WhatsApp, e-posta, online rezervasyon formu ya da aracı rezervasyon platformları (ör. Booking.com, Airbnb) üzerinden; girişte kimlik belgenizden; QR menüden verdiğiniz siparişlerde elektronik ortamda, otomatik ya da kısmen otomatik yollarla toplanır.
 
-Kimlere aktarılır: Kimlik Bildirme Sistemi aracılığıyla Emniyet Genel Müdürlüğü ya da Jandarma Genel Komutanlığı; e-fatura/e-arşiv hizmet sağlayıcısı ve mali müşavir; kartla ödeme yaptıysanız ödeme kuruluşu; verilerin saklandığı bulut barındırma hizmeti; yetkili kamu kurumları talep ettiğinde ilgili kurum.
+Amaçlar ve hukuki sebepler: konaklama ve hizmet sözleşmesinin kurulması ve ifası (KVKK m.5/2-c); 1774 sayılı Kimlik Bildirme Kanunu uyarınca konaklayanların Kimlik Bildirme Sistemi ile kolluğa bildirilmesi ile fatura düzenlenmesi ve vergi ve ticaret mevzuatından doğan saklama yükümlülükleri (m.5/2-a ve m.5/2-ç); ödeme, muhasebe, talep ve şikâyetlerin yanıtlanması ve hukuki uyuşmazlıklarda hakların korunması (m.5/2-e ve m.5/2-f); onay vermişseniz kampanya ve bilgilendirme mesajları (m.5/1 açık rıza ve 6563 sayılı Kanun uyarınca ticari ileti onayı). Ticari ileti onayı vermeniz hizmet almanın şartı değildir ve her zaman geri alınabilir.
 
-Ne kadar saklanır: kanuni süreler boyunca (vergi kayıtlarında 10 yıl), diğer veriler konaklamanızın bitiminden itibaren ${o.months||36} ay; süre dolunca silinir ya da anonim hale getirilir.
+Aktarılan kişiler: Kimlik Bildirme Sistemi aracılığıyla Emniyet Genel Müdürlüğü ya da Jandarma Genel Komutanlığı; e-fatura/e-arşiv hizmet sağlayıcısı ve mali müşavir; kartla ödediyseniz ödeme kuruluşu; rezervasyonu bir platformdan yaptıysanız o platform; yazılım ve barındırma hizmeti sağlayıcılarımız; talep halinde yetkili kamu kurum ve kuruluşları.
 
-Haklarınız (KVKK m.11): verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işleme amacını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlışsa düzeltilmesini, şartları oluşmuşsa silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analizle aleyhinize bir sonuca itiraz etme ve zararınızın giderilmesini talep etme. Başvurularınızı yukarıdaki iletişim bilgilerinden yazılı olarak iletebilirsiniz; en geç 30 gün içinde yanıtlanır.`}
+Yurt dışına aktarım: kayıtlarımızı tuttuğumuz bulut veritabanının sunucuları Avrupa Birliği'nde (Almanya, Frankfurt) bulunur. Bu aktarım KVKK m.9 uyarınca Kişisel Verileri Koruma Kurulu'nun ilan ettiği standart sözleşme güvencesiyle yapılır. Bizimle WhatsApp üzerinden yazışmayı seçerseniz mesajlarınız WhatsApp'ın (Meta) altyapısından geçer.
+
+Saklama süresi: fatura ve muhasebe kayıtları vergi ve ticaret mevzuatındaki süreler boyunca (10 yıla kadar), diğer veriler konaklamanızın bitiminden itibaren ${o.months||36} ay saklanır; süre dolunca silinir ya da anonim hale getirilir.
+
+Haklarınız (KVKK m.11): verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde ya da yurt dışında aktarıldığı kişileri bilme, eksik ya da yanlış işlenmişse düzeltilmesini, şartları oluşmuşsa silinmesini ya da yok edilmesini ve bu işlemlerin aktarılan kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etme, kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme.
+
+Başvuru: taleplerinizi yukarıdaki adrese yazılı olarak, kayıtlı elektronik posta (KEP), güvenli elektronik imza ya da mobil imza ile veya daha önce bize bildirdiğiniz ve kayıtlarımızda bulunan e-posta adresinizden iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır; işlem ayrıca bir maliyet gerektirirse Kurul'un belirlediği tarife uygulanabilir. Başvurunuz reddedilir, yanıtı yetersiz bulursanız ya da süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.`}
 const kvkkOf=o=>(o.custom||'').trim()||kvkkText(o);
 const paras=t=>String(t).split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
-function privacyNote(ctx){const L=T[lang];return `<details class="privacy"><summary>${L.privacy}</summary>${lang!=='tr'?`<p class="sample">${L.privacyTr}</p>`:''}<div class="ptext">${paras(kvkkOf({custom:ctx.kvkk,hotel:ctx.hotel}))}</div></details>`}
+function privacyNote(ctx){const L=T[lang];return `<details class="privacy"><summary>${L.privacy}</summary>${lang!=='tr'?`<p class="sample">${L.privacyTr}</p>`:''}<div class="ptext">${paras(kvkkOf({custom:ctx.kvkk,hotel:ctx.hotel,legal:ctx.legal_name,address:ctx.address,phone:ctx.phone,email:ctx.email,months:ctx.months}))}</div></details>`}
 function printKvkk(name){
  $('#print').innerHTML=`<div class="pf"><header><div><b style="font-size:15pt">${esc(S.hotel)}</b>${S.address?'<br>'+esc(S.address):''}</div><div style="text-align:right"><b>Kişisel verilerin işlenmesine ilişkin aydınlatma metni</b></div></header>
- <div class="kv">${paras(kvkkOf({custom:S.kvkk_text,hotel:S.hotel,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo}))}</div>
+ <div class="kv">${paras(kvkkOf({custom:S.kvkk_text,hotel:S.hotel,legal:S.legal_name,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo}))}</div>
  <table class="pt" style="margin-top:28px"><tr><td>Misafir</td><td>${esc(name||'')}</td><td>Tarih</td><td>${dlong(TODAY)}</td></tr></table>
  <p>Aydınlatma metnini okudum, anladım.</p><p style="margin-top:6px">☐ Kampanya ve bilgilendirme mesajları (WhatsApp, SMS, e-posta) almaya açık rıza veriyorum.</p><p style="margin-top:40px">İmza: ______________________</p></div>`;
  try{window.print()}catch(e){toast('Bu ortamda yazdırılamıyor')}}
@@ -2012,9 +2052,9 @@ const BT={tr:{title:'Online rezervasyon',in:'Giriş',out:'Çıkış',pax:'Kişi'
 let bk={in:addD(TODAY,1),out:addD(TODAY,3),pax:2,list:null,sel:null,done:null,info:undefined,busy:false};
 async function vBooking(){const g=$('#guest'),B=BT[lang]||BT.en;setDocLang(lang);document.title=B.title+(S.hotel?' · '+S.hotel:'');
  if(bk.info===undefined){g.innerHTML='<div class="guest"><p class="loading">…</p></div>';
-  if(CLOUD){const {data,error}=await sb.rpc('booking_info');bk.info=error?null:data}else bk.info={hotel:S.hotel,on:!!S.booking_on,note:S.booking_note,address:S.address,phone:S.phone,email:S.email,kvkk:S.kvkk_text,currency:S.currency||'TRY',fx:S.fx||{}}}
+  if(CLOUD){const {data,error}=await sb.rpc('booking_info');bk.info=error?null:data}else bk.info={hotel:S.hotel,legal_name:S.legal_name,whatsapp:S.whatsapp,months:S.retention_mo,on:!!S.booking_on,note:S.booking_note,address:S.address,phone:S.phone,email:S.email,kvkk:S.kvkk_text,currency:S.currency||'TRY',fx:S.fx||{}}}
  const I=bk.info||{};BASE=I.currency||BASE;const top=`<div class="ghead"><span class="brand" style="font-size:17px"><i></i>${esc(I.hotel||'')}</span><div class="seg" role="group" aria-label="Dil / Language">${LANGS.map(l=>`<button aria-pressed="${lang===l}" data-lang="${l}" lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></div>`;
- if(!I.on||RO){g.innerHTML=`<div class="guest">${top}<h1>${B.closed}</h1>${I.phone?`<p><a class="pill pri" href="tel:${esc(I.phone.replace(/\s/g,''))}">${B.call}: ${esc(I.phone)}</a></p>`:''}</div>`;return}
+ if(!I.on||RO){g.innerHTML=`<div class="guest">${top}<h1>${B.closed}</h1>${I.phone?`<p><a class="pill pri" href="tel:${esc(I.phone.replace(/\s/g,''))}">${B.call}: ${esc(I.phone)}</a></p>`:''}${gContact(I)}</div>`;return}
  if(bk.done){g.innerHTML=`<div class="guest">${top}<h1>${B.done}</h1><p style="font-size:18px">${B.doneP}</p><div class="paybox"><div class="total"><span>${B.ref}</span><b class="num">${esc(bk.done.ref)}</b></div><div class="total"><span>${bk.done.nights} ${B.nights}</span><b class="num">${money(bk.done.total)}</b></div></div>${I.phone?`<p class="sample">${esc(I.phone)}</p>`:''}</div>`;return}
  const dates=`<form class="bkf" id="bksearch"><label class="f"><span>${B.in}</span><input class="txt" type="date" name="in" min="${TODAY}" value="${bk.in}" required></label><label class="f"><span>${B.out}</span><input class="txt" type="date" name="out" min="${addD(TODAY,1)}" value="${bk.out}" required></label><label class="f"><span>${B.pax}</span><input class="txt" type="number" name="pax" min="1" max="20" value="${bk.pax}"></label><button class="pill pri">${B.search}</button></form>`;
  const n=nights(bk.in,bk.out);
@@ -2023,10 +2063,10 @@ async function vBooking(){const g=$('#guest'),B=BT[lang]||BT.en;setDocLang(lang)
   <label class="f full"><span>${B.name}</span><input class="txt" name="name" autocomplete="name" required maxlength="120"></label>
   <label class="f"><span>${B.phone}</span><input class="txt" name="phone" type="tel" autocomplete="tel" required></label><label class="f"><span>${B.email}</span><input class="txt" name="email" type="email" autocomplete="email"></label>
   <label class="f full"><span>${B.note}</span><input class="txt" name="note" maxlength="500"></label></div>
-  <details class="privacy"><summary>${B.kvkkRead}</summary><div class="ptext">${paras(kvkkOf({custom:I.kvkk,hotel:I.hotel,address:I.address,phone:I.phone,email:I.email}))}</div></details>
+  <details class="privacy"><summary>${B.kvkkRead}</summary><div class="ptext">${paras(kvkkOf({custom:I.kvkk,hotel:I.hotel,legal:I.legal_name,address:I.address,phone:I.phone,email:I.email,months:I.months}))}</div></details>
   <label class="chk"><input type="checkbox" name="kvkk" required> ${B.kvkk}</label><label class="chk"><input type="checkbox" name="mkt"> ${B.mkt}</label>
   <p class="err" id="bkerr"></p><div class="acts"><button class="pill" type="button" data-bksel="-1">${B.back}</button><button class="pill pri" ${bk.busy?'disabled':''}>${B.send} · ${gmoney(bk.list[bk.sel].total)}</button></div></form>`;
- g.innerHTML=`<div class="guest bk">${top}<h1>${B.title}</h1>${I.note?`<p class="intro">${esc(I.note)}</p>`:''}${dates}<p class="err" id="bkderr"></p>${results}${form}${CLOUD?'':'<p class="sample">Demo modu: talep, aynı tarayıcıda açık panelde "Onay bekleyen online talepler" olarak görünür.</p>'}</div>`;
+ g.innerHTML=`<div class="guest bk">${top}<h1>${B.title}</h1>${I.note?`<p class="intro">${esc(I.note)}</p>`:''}${dates}<p class="err" id="bkderr"></p>${results}${form}${CLOUD?'':'<p class="sample">Demo modu: talep, aynı tarayıcıda açık panelde "Onay bekleyen online talepler" olarak görünür.</p>'}${gContact(I)}</div>`;
  $('#bksearch').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));bk.in=v.in;bk.out=v.out;bk.pax=Math.max(1,+v.pax||1);bk.sel=null;
   if(!v.in||!v.out||v.out<=v.in||v.in<TODAY||nights(v.in,v.out)>30){$('#bkderr').textContent=B.bad;return}
   if(CLOUD){const {data,error}=await sb.rpc('booking_search',{p_in:bk.in,p_out:bk.out,p_pax:bk.pax});if(error){$('#bkderr').textContent=B.err+': '+error.message;return}bk.list=(data||[]).map(x=>({...x,total:+x.total}))}
@@ -2047,7 +2087,6 @@ const bookUrl=()=>baseUrl()+'#rezervasyon';
 const bookCard=()=>`<form class="card" id="bookf" novalidate style="margin-top:16px"><h2>Online rezervasyon</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Misafir sitenizden ya da Instagram'dan tarih seçip talep gönderir; oda onaylayana kadar ayrılır. Fiyat, Fiyatlar ekranındaki kurallardan hesaplanır.</p>
  <label class="chk"><input type="checkbox" name="booking_on" ${S.booking_on?'checked':''}> Online rezervasyon açık</label>
  <label class="f" style="margin-top:12px"><span>Sayfada görünecek not</span><input class="txt" name="booking_note" maxlength="300" value="${esc(S.booking_note||'')}" placeholder="Kahvaltı dahildir. Giriş 14:00, çıkış 11:00."></label>
- <label class="f" style="margin-top:12px"><span>İşletme e-postası</span><input class="txt" name="email" type="email" value="${esc(S.email||'')}"></label>
  <label class="f" style="margin-top:12px"><span>Rezervasyon sayfası</span><span class="copyrow"><input class="txt" readonly value="${esc(bookUrl())}"><button class="pill sm" type="button" data-copy="${esc(bookUrl())}">Kopyala</button><a class="pill sm" href="#rezervasyon" target="_blank" rel="noopener">Aç</a></span></label>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>`;
 const kvkkCard=()=>`<form class="card" id="kvkkf" novalidate style="margin-top:16px"><h2>KVKK ve misafir verisi</h2><p style="color:var(--mute);font-size:14px;margin:0 0 12px">Aydınlatma metni misafir menüsünde, online rezervasyonda ve yazdırılan formda görünür. Boş bırakırsan işletme bilgilerinle doldurulmuş hazır şablon kullanılır; yayına almadan önce hukuk danışmanına ya da mali müşavirine kontrol ettir.</p>
@@ -2062,7 +2101,7 @@ const taxCard=()=>`<form class="card" id="taxf" novalidate style="margin-top:16p
  <div class="fgrid"><label class="f"><span>Geceleme KDV (%)</span><input class="txt" name="kdv_room" type="number" min="0" max="30" step="1" value="${S.kdv_room}"></label><label class="f"><span>Yiyecek-içecek KDV (%)</span><input class="txt" name="kdv_food" type="number" min="0" max="30" step="1" value="${S.kdv_food}"></label><label class="f"><span>Konaklama vergisi (%)</span><input class="txt" name="acc_tax" type="number" min="0" max="10" step="0.5" value="${S.acc_tax}"></label></div>
  <div style="margin-top:16px"><button class="pill pri">Kaydet</button></div></form>`;
 function bindSettings2(){const sub=(id,fn)=>{const f=$('#'+id);if(f)f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));const m=fn(v,f);if(m===false)return;if(await saveSettings())toast('Kaydedildi')}};
- sub('bookf',v=>{Object.assign(S,{booking_on:!!v.booking_on,booking_note:v.booking_note.trim(),email:v.email.trim()});bk.info=undefined});
+ sub('bookf',v=>{Object.assign(S,{booking_on:!!v.booking_on,booking_note:v.booking_note.trim()});bk.info=undefined});
  sub('kvkkf',v=>{Object.assign(S,{kvkk_text:v.kvkk_text.trim(),retention_mo:Math.min(120,Math.max(6,+v.retention_mo||36))})});
  sub('waf',v=>{const t={};Object.keys(WA_KIND).forEach(k=>{if(v[k].trim())t[k]=v[k].trim()});S.wa_tpl=t});
  sub('taxf',v=>{const n=(x,d,max)=>{const y=num(x);return y>=0&&y<=max?y:d};Object.assign(S,{kdv_room:n(v.kdv_room,10,30),kdv_food:n(v.kdv_food,10,30),acc_tax:n(v.acc_tax,2,10)})})}
@@ -2138,7 +2177,7 @@ if(!CLOUD)S.menu.forEach(m=>{if(!m.photo&&DEMOPH[m.name])m.photo='img/menu/'+DEM
 document.addEventListener('click',e=>{const t=e.target.closest('button,a,input');if(!t)return;const d=t.dataset;
  if('addcomp' in d){$('#comps').insertAdjacentHTML('beforeend',compRow({nation:'TC'}));$('#comps .comp:last-child input').focus()}
  else if('kvkkprint' in d){const f=t.closest('form');printKvkk(f?.guest?.value||'')}
- else if('kvkktpl' in d){const ta=t.closest('form').kvkk_text;ta.value=kvkkText({hotel:S.hotel,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo});ta.focus()}
+ else if('kvkktpl' in d){const ta=t.closest('form').kvkk_text;ta.value=kvkkText({hotel:S.hotel,legal:S.legal_name,address:S.address,phone:S.phone,email:S.email,months:S.retention_mo});ta.focus()}
  else if('anon' in d)anonDlg();
  else if(d.approve)approve(d.approve);
  else if(d.reject){const r=S.res.find(x=>x.id===d.reject);openDlg(`<h2>Talebi reddet</h2><p>${esc(r.guest)} · ${dshort(r.in)}–${dshort(r.out)}. Oda yeniden satışa açılır.${r.phone?' Misafire haber vermeyi unutma.':''}</p><div class="acts"><button class="pill" value="cancel">Vazgeç</button><button class="pill pri" value="ok">Reddet</button></div>`,()=>{r.status='iptal';persist('res',r).then(ok=>ok&&toast('Talep reddedildi'))})}
@@ -2305,11 +2344,11 @@ try{gcur=sessionStorage.getItem('avlu-gcur')}catch(_){}
 const PAY_CURS=['TRY','USD','EUR','GBP','RUB'];
 
 /* Arapça */
-Object.assign(T.tr,{payIn:'ödeme {c} ile',curL:'Para birimi'});
+Object.assign(T.tr,{payIn:'ödeme {c} ile',curL:'Para birimi',callUs:'Bizi arayın'});Object.assign(T.en,{callUs:'Call us'});Object.assign(T.de,{callUs:'Anrufen'});Object.assign(T.ru,{callUs:'Позвонить'});
 Object.assign(T.en,{payIn:'paid in {c}',curL:'Currency'});
 Object.assign(T.de,{payIn:'Zahlung in {c}',curL:'Währung'});
 Object.assign(T.ru,{payIn:'оплата в {c}',curL:'Валюта'});
-T.ar={hi:'أهلًا وسهلًا',q:'ماذا نُحضر لك؟',send:'أرسل الطلب',note:'ملاحظة (اختياري)',items:'عنصر',sent:'طلبك في المطبخ',again:'طلب جديد',st:['تم الاستلام','قيد التحضير','تم التقديم'],bad:'لم يتم التعرف على رمز QR هذا.',room:'الغرفة',bill:'سيُضاف المبلغ إلى حساب غرفتك.',table:'الدفع على الطاولة.',pay:'ادفع بالبطاقة',payRoom:'يمكنك الدفع بالبطاقة الآن، وإلا يُضاف المبلغ إلى حساب غرفتك.',payTable:'ادفع بالبطاقة دون انتظار على الطاولة.',paid:'تم الدفع، شكرًا لك',paying:'جارٍ فتح صفحة الدفع…',payErr:'تعذّر فتح صفحة الدفع.',callW:'استدعِ النادل',callB:'اطلب الفاتورة',seeTab:'عرض الفاتورة',called:'النادل في الطريق إليك.',billCalled:'فاتورتك في الطريق.',already:'تم إرسال طلبك، سيصل أحدهم قريبًا.',tabTitle:'حساب الطاولة',tabEmpty:'لا يوجد حساب مفتوح لهذه الطاولة.',remaining:'المتبقي',paidL:'المدفوع',callErr:'تعذّر الإرسال، حاول مرة أخرى.',secure:'لا تُشارَك بيانات بطاقتك مع المنشأة؛ يتم الدفع في صفحة مزوّد الدفع الآمنة.',sendErr:'تعذّر إرسال الطلب، حاول مرة أخرى.',privacy:'بياناتك الشخصية',privacyTr:'هذا الإشعار منشور باللغة التركية وفق قانون حماية البيانات التركي (KVKK).',closed:'الطلب عبر الإنترنت مغلق حاليًا؛ يمكنك تصفح القائمة والطلب من الموظفين.',contains:'يحتوي على',alg:'مرشّح مسببات الحساسية',algHint:'اختر ما تريد تجنّبه، وستُميَّز الأطباق التي تحتويه.',cartT:'طلبك',add:'أضف إلى الطلب',required:'إلزامي',choose:'اختر',back:'إلغاء',allergens:'مسببات الحساسية',reqErr:'يرجى إجراء الاختيار الإلزامي.',payIn:'الدفع بـ {c}',curL:'العملة'};
+T.ar={hi:'أهلًا وسهلًا',q:'ماذا نُحضر لك؟',send:'أرسل الطلب',note:'ملاحظة (اختياري)',items:'عنصر',sent:'طلبك في المطبخ',again:'طلب جديد',st:['تم الاستلام','قيد التحضير','تم التقديم'],bad:'لم يتم التعرف على رمز QR هذا.',room:'الغرفة',bill:'سيُضاف المبلغ إلى حساب غرفتك.',table:'الدفع على الطاولة.',pay:'ادفع بالبطاقة',payRoom:'يمكنك الدفع بالبطاقة الآن، وإلا يُضاف المبلغ إلى حساب غرفتك.',payTable:'ادفع بالبطاقة دون انتظار على الطاولة.',paid:'تم الدفع، شكرًا لك',paying:'جارٍ فتح صفحة الدفع…',payErr:'تعذّر فتح صفحة الدفع.',callW:'استدعِ النادل',callB:'اطلب الفاتورة',seeTab:'عرض الفاتورة',called:'النادل في الطريق إليك.',billCalled:'فاتورتك في الطريق.',already:'تم إرسال طلبك، سيصل أحدهم قريبًا.',tabTitle:'حساب الطاولة',tabEmpty:'لا يوجد حساب مفتوح لهذه الطاولة.',remaining:'المتبقي',paidL:'المدفوع',callErr:'تعذّر الإرسال، حاول مرة أخرى.',secure:'لا تُشارَك بيانات بطاقتك مع المنشأة؛ يتم الدفع في صفحة مزوّد الدفع الآمنة.',sendErr:'تعذّر إرسال الطلب، حاول مرة أخرى.',privacy:'بياناتك الشخصية',privacyTr:'هذا الإشعار منشور باللغة التركية وفق قانون حماية البيانات التركي (KVKK).',closed:'الطلب عبر الإنترنت مغلق حاليًا؛ يمكنك تصفح القائمة والطلب من الموظفين.',contains:'يحتوي على',alg:'مرشّح مسببات الحساسية',algHint:'اختر ما تريد تجنّبه، وستُميَّز الأطباق التي تحتويه.',cartT:'طلبك',add:'أضف إلى الطلب',required:'إلزامي',choose:'اختر',back:'إلغاء',allergens:'مسببات الحساسية',reqErr:'يرجى إجراء الاختيار الإلزامي.',payIn:'الدفع بـ {c}',curL:'العملة',callUs:'اتصل بنا'};
 Object.assign(CAT18,{ar:{'Kahvaltı':'الإفطار','Sıcak içecekler':'مشروبات ساخنة','Soğuk içecekler':'مشروبات باردة','Atıştırmalık':'وجبات خفيفة','Akşam':'العشاء','Tatlı':'حلويات','Ana yemek':'الأطباق الرئيسية'}});
 const ALG_AR={gluten:'الغلوتين',kabuklu:'القشريات',yumurta:'البيض',balik:'السمك',yerfistigi:'الفول السوداني',soya:'الصويا',sut:'الحليب',kuruyemis:'المكسرات',kereviz:'الكرفس',hardal:'الخردل',susam:'السمسم',sulfit:'الكبريتيت',acibakla:'الترمس',yumusakca:'الرخويات'};
 Object.entries(ALG_AR).forEach(([k,v])=>ALG[k][4]=v);

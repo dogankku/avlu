@@ -29,9 +29,12 @@ window.AVLU_MUSTERILER = {
   // Yeni müşteri eklemenin kolay yolu: python3 tools/yeni_musteri.py --help
 };
 
-// Satıcının iletişim bilgileri: ana sayfadaki İletişim bölümü, abonelik uyarıları ve "Teklif al" bunları kullanır.
+// SENİN (Avlu'yu satanın) bilgilerin: ana sayfadaki İletişim bölümü, teklif formunun aydınlatma metni,
+// müşterilerin abonelik uyarıları bunları kullanır. Her işletmenin kendi telefonu ise ilk girişte panelden girilir.
 // Boş bırakılan alan gösterilmez.
 window.AVLU_SATIS = {
+  unvan: '',        // ana sayfadaki aydınlatma metninde veri sorumlusu olarak görünür: şirket unvanı ya da ad soyad
+  adres: '',        // açık adres (KVKK başvuruları için)
   telefon: '',      // örn. '0532 000 00 00'
   whatsapp: '',     // ülke koduyla, örn. '905320000000'
   eposta: ''        // örn. 'satis@ornek.com'
